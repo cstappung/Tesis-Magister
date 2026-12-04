@@ -63,12 +63,11 @@ Una segunda lecci\'on se refiere a la formulaci\'on. La eliminaci\'on completa d
     1 & Cap.~\ref{ch3}: \'angulo virtual y restricciones lineales de nivel. & Tabla completa con un solver local en $\approx$\SI{45}{\minute} (Sec.~\ref{sec:ch5_solucion}). \\
     2 & Cap.~\ref{ch4}: modelos~\eqref{eq:ch4_pcond} y~\eqref{eq:ch4_psw}. & Identifica al RT-OPP como la estrategia de menores p\'erdidas en los ocho puntos medidos; desviaci\'on media modelo--medici\'on de 1.5 a \SI{7.0}{\watt} (Sec.~\ref{sec:ch7_discrepancias}). \\
     3 & Cap.~\ref{ch5}: problema~\eqref{eq:ch5_nlp} y LUT continua en $M$. & Trayectorias continuas de los \'angulos (Figura~\ref{fig:ch5_angulosM}). \\
-    4 & Cap.~\ref{ch6}: SQP con una iteraci\'on GN por actualizaci\'on y costo fijo por $T_s$. & Proposici\'on~\ref{prop:ch6_pd}; TDD a un tercio del l\'imite (Sec.~\ref{sec:ch7_rt}). \\
+    4 & Cap.~\ref{ch6}: SQP con una iteraci\'on GN por actualizaci\'on y costo fijo por $T_s$. & Proposici\'on~\ref{prop:ch6_pd}; ejecuci\'on en $\approx$30\% de $T_s$ en el OP4510; TDD a un tercio del l\'imite (Sec.~\ref{sec:ch7_rt}). \\
     5 & Cap.~\ref{ch7}: prototipo de \SI{10}{\kilo\watt}. & Reducciones medidas y compensaci\'on de 29.5 a 3.9\% de TDD (Secs.~\ref{sec:ch7_medicion} y~\ref{sec:ch7_compensacion}). \\
     \bottomrule
   \end{tabular}
 \end{table}
-% TODO: agregar en la fila 4 el tiempo de ejecucion medido en el OP4510 cuando se disponga.
 
 %------------------------------------------------------------------------------
 \section{Limitaciones}\label{sec:ch8_limitaciones}
@@ -98,9 +97,9 @@ Las limitaciones anteriores sugieren directamente las siguientes l\'ineas de con
   \item \textbf{Rizado en el modelo de p\'erdidas.} Incluir el rizado de corriente en el modelo de p\'erdidas, de modo que el optimizador lo considere al ubicar las conmutaciones.
   \item \textbf{Rizado en el problema fuera de l\'inea.} Restringir el rizado del lado del convertidor en el problema~\eqref{eq:ch5_nlp}, no solo en la etapa en l\'inea, para cerrar la brecha con PWM observada en las mediciones.
   \item \textbf{Ponderaci\'on de la conmutaci\'on en l\'inea.} Reformular los t\'erminos de p\'erdidas del problema local para que preserven el peso relativo de conducci\'on y conmutaci\'on, sin perder la estructura de m\'inimos cuadrados.
-  \item \textbf{Caracterizaci\'on din\'amica.} Medir el tiempo de ejecuci\'on del optimizador y la respuesta del esquema ante escalones de potencia y cambios de celda de $\varphi$.
+  \item \textbf{Caracterizaci\'on din\'amica.} Medir la respuesta del esquema ante escalones de potencia y cambios de celda de $\varphi$, incluida la magnitud del transitorio que introduce una reinicializaci\'on.
+  \item \textbf{Asignaci\'on de energ\'ias seg\'un el signo de la corriente.} Asignar las energ\'ias de encendido y apagado seg\'un el dispositivo que efectivamente conmuta en cada semiciclo (Secci\'on~\ref{sec:ch4_supuestos}), y considerar su dependencia de la temperatura de juntura.
+  \item \textbf{Continuidad de la tabla en $\varphi$.} Extender la restricci\'on de continuidad a lo largo de $\varphi$, o suavizar el cambio de celda, para reducir la necesidad de reinicializaciones y sus transitorios.
+  \item \textbf{Restricciones t\'ermicas.} Incorporar un modelo t\'ermico del m\'odulo para repartir las p\'erdidas entre dispositivos y limitar la temperatura de juntura, no solo la p\'erdida total.
+  \item \textbf{Otras topolog\'ias y niveles.} Extender la formulaci\'on multipolar y el modelo de p\'erdidas a convertidores de m\'as niveles (por ejemplo, NPC o ANPC de cinco niveles) y validar el esquema a mayor potencia.
 \end{enumerate}
-
-% TODO: agregar otras lineas de trabajo futuro que el autor considere (por
-% ejemplo, extension a mas niveles o a otras topologias, restricciones termicas,
-% continuidad de la tabla en phi, validacion a mayor potencia). No estan en el paper.

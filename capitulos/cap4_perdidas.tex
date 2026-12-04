@@ -4,8 +4,7 @@
 
 \textquestiondown Cu\'anto cuesta, en vatios, mover un \'angulo de conmutaci\'on? El Cap\'itulo~\ref{ch3} dej\'o el patr\'on descrito por el vector continuo $\bgam$. Para que las p\'erdidas puedan ser el objetivo del problema de optimizaci\'on, y no solo una magnitud que se eval\'ua \textit{a posteriori}, deben expresarse como funciones expl\'icitas de $\bgam$, de modo que el solver pueda evaluarlas junto con sus gradientes sin simular el patr\'on en cada iteraci\'on. Este cap\'itulo deriva esas funciones. Tras definir la corriente y el \'angulo de desplazamiento sobre los que se eval\'ua el modelo (Secci\'on~\ref{sec:ch4_corriente}), la p\'erdida total del convertidor se escribe como la suma de un t\'ermino de conducci\'on (Secci\'on~\ref{sec:ch4_conduccion}) y uno de conmutaci\'on (Secci\'on~\ref{sec:ch4_conmutacion}); ambos se obtienen en forma cerrada. La Secci\'on~\ref{sec:ch4_propiedades} discute la regularidad de las expresiones obtenidas y la Secci\'on~\ref{sec:ch4_supuestos} explicita los supuestos del modelo, que se contrastan con mediciones en el Cap\'itulo~\ref{ch7}.
 
-Los modelos se escriben para una rama del convertidor; como las tres ramas operan con el mismo patr\'on desplazado $\pm2\pi/3$ y corrientes sim\'etricas, las p\'erdidas del convertidor trif\'asico son tres veces las de una rama.
-% TODO: confirmar que las cifras del Cap. 7 (6.8, 12.7 W, etc.) son trifasicas, es decir, 3 veces el modelo por rama.
+Los modelos se escriben para una rama del convertidor; como las tres ramas operan con el mismo patr\'on desplazado $\pm2\pi/3$ y corrientes sim\'etricas, las p\'erdidas del convertidor trif\'asico son tres veces las de una rama. Todas las p\'erdidas que se reportan en el Cap\'itulo~\ref{ch7} son trif\'asicas.
 
 %------------------------------------------------------------------------------
 \section{Corriente de fase y \'angulo de desplazamiento}\label{sec:ch4_corriente}
@@ -75,7 +74,7 @@ En~\eqref{eq:ch4_pcond}, $\rds\Icond^2$ es la p\'erdida de la rama con $S_2$ y $
   \label{fig:ch4_conduccion}
 \end{figure}
 
-Con los valores del caso de estudio, el producto $c=\rds\Icond^2$, que es la p\'erdida de conducci\'on de una rama con $S_2$ y $S_3$ conduciendo todo el per\'iodo, vale \SI{4.4}{\watt} para $\Icond=\SI{20}{\ampere}$, lo que corresponde a $\rds=\SI{11}{\milli\ohm}$ (Tabla~\ref{tab:ch4_parametros}). % TODO: verificar que r_ds,on = 11 mOhm corresponde al valor de hoja de datos del CHB011M12GM4T (a la temperatura de juntura considerada).
+Con los valores del caso de estudio, el producto $c=\rds\Icond^2$, que es la p\'erdida de conducci\'on de una rama con $S_2$ y $S_3$ conduciendo todo el per\'iodo, vale \SI{4.4}{\watt} para $\Icond=\SI{20}{\ampere}$, lo que corresponde a $\rds=\SI{11}{\milli\ohm}$ (Tabla~\ref{tab:ch4_parametros}).
 
 %------------------------------------------------------------------------------
 \section{P\'erdidas de conmutaci\'on}\label{sec:ch4_conmutacion}
@@ -112,7 +111,7 @@ En cada transici\'on del T-Type intervienen dos dispositivos: uno que deja de co
 
 Como en cada transici\'on solo contribuye el dispositivo que conmuta bajo tensi\'on, basta contabilizar esos eventos: un encendido por cada transici\'on ascendente $\gamma_i$ y un apagado por cada transici\'on descendente $\gamma_{i+d}$. Al ser la corriente sinusoidal, la corriente conmutada es proporcional a $\sin(\gamma_i-\varphi)$ en el encendido y a $\sin(\gamma_{i+d}-\pi-\varphi)$ en el apagado (Figura~\ref{fig:ch3_patron}).
 
-Las energ\'ias de conmutaci\'on se ajustan, a partir de la hoja de datos del m\'odulo SiC y a la tensi\'on de bloqueo $\Vdc/2$, con una dependencia af\'in de la corriente conmutada, $E = E_0 + E'\,|i|$, y se corrigen seg\'un la resistencia de compuerta $R_G$. Se denotan por $\Eon$ y $\Eoff$ las pendientes $E'$ de encendido y apagado, y por $E_{\mathrm{on},0}$, $E_{\mathrm{off},0}$ las ordenadas en el origen. Sumando sobre los eventos de un per\'iodo, la potencia de conmutaci\'on resulta
+Las energ\'ias de conmutaci\'on se ajustan, a partir de la hoja de datos del m\'odulo SiC y a la tensi\'on de bloqueo $\Vdc/2$, con una dependencia af\'in de la corriente conmutada, $E = E_0 + E'\,|i|$, y se corrigen seg\'un la resistencia de compuerta $R_G$. La correcci\'on multiplica pendiente y ordenada por un factor $k(R_G)$, obtenido de un ajuste cuadr\'atico de la dependencia de la energ\'ia con $R_G$ que entrega la hoja de datos y normalizado a su valor en $R_G=0$; para $R_G=\SI{22}{\ohm}$ resultan los valores de la Tabla~\ref{tab:ch4_parametros}. Se denotan por $\Eon$ y $\Eoff$ las pendientes $E'$ de encendido y apagado, y por $E_{\mathrm{on},0}$, $E_{\mathrm{off},0}$ las ordenadas en el origen. Sumando sobre los eventos de un per\'iodo, la potencia de conmutaci\'on resulta
 \begin{equation}
   \Psw(\bgam) = P_{\mathrm{sw},0} + 2f_1\Icond\sum_{i=1}^{d}\Big(\Eon\big|\sin(\gamma_i-\varphi)\big| + \Eoff\big|\sin(\gamma_{i+d}-\pi-\varphi)\big|\Big),
   \label{eq:ch4_psw}
@@ -121,11 +120,7 @@ donde $f_1$ es la frecuencia fundamental, el factor 2 da cuenta de los dos semic
 \begin{equation}
   P_{\mathrm{sw},0} = 2f_1\,d\,(E_{\mathrm{on},0}+E_{\mathrm{off},0})
 \end{equation}
-es la parte independiente de $\bgam$. El valor absoluto extiende el modelo a los eventos del semiciclo negativo de la corriente, donde conmuta bajo tensi\'on el dispositivo complementario; en esos eventos el modelo conserva la asignaci\'on de $\Eon$ a los ascensos y de $\Eoff$ a los descensos, lo que constituye una aproximaci\'on (Secci\'on~\ref{sec:ch4_supuestos}).
-% TODO: [revisar con el autor] para i<0 la transicion ascendente es un APAGADO
-% del dispositivo complementario (S3 en 0->P) y no un encendido; el modelo
-% asigna E_on a todo evento ascendente. Confirmar que es la intencion (o que
-% E_on y E_off se promedian) y, si corresponde, explicitarlo aqui.
+es la parte independiente de $\bgam$. El valor absoluto extiende el modelo a los eventos del semiciclo negativo de la corriente, donde conmuta bajo tensi\'on el dispositivo complementario; en esos eventos el modelo conserva la asignaci\'on de $\Eon$ a los ascensos y de $\Eoff$ a los descensos, lo que constituye una simplificaci\'on deliberada del modelo (Secci\'on~\ref{sec:ch4_supuestos}).
 
 \subsection{Interpretaci\'on}
 
@@ -144,11 +139,19 @@ La expresi\'on~\eqref{eq:ch4_psw} muestra que cada conmutaci\'on cuesta energ\'i
     P\'erdida de conducci\'on de referencia & $c=\rds\Icond^2$ & \SI{4.4}{\watt} \\
     Tensi\'on conmutada & $\Vdc/2$ & \SI{375}{\volt} \\
     Resistencia de compuerta & $R_G$ & \SI{22}{\ohm} \\
-    Pendientes de energ\'ia & $\Eon$, $\Eoff$ & \todo{valores} \\
-    Ordenadas en el origen & $E_{\mathrm{on},0}$, $E_{\mathrm{off},0}$ & \todo{valores} \\
+    Factores de correcci\'on por $R_G$ & $k_{\mathrm{on}}$, $k_{\mathrm{off}}$ & 18.82, 17.87 \\
+    Pendiente de energ\'ia de encendido & $\Eon$ & \SI{86.0}{\micro\joule\per\ampere} \\
+    Pendiente de energ\'ia de apagado & $\Eoff$ & \SI{4.23}{\micro\joule\per\ampere} \\
+    Ordenada en el origen, encendido & $E_{\mathrm{on},0}$ & \SI{1.931}{\milli\joule} \\
+    Ordenada en el origen, apagado & $E_{\mathrm{off},0}$ & \SI{91.6}{\micro\joule} \\
+    T\'ermino constante ($d=19$, $f_1=\SI{50}{\hertz}$) & $P_{\mathrm{sw},0}$ & \SI{3.84}{\watt} \\
     \bottomrule
   \end{tabular}
-\end{table} % TODO: incluir los valores numericos de E_on,0, E_off,0, E_on y E_off ajustados de la hoja de datos a V_dc/2 y R_G = 22 Ohm, una figura del ajuste y el metodo de correccion por R_G (escalar solo la parte dependiente de R_G, no la capacitiva).
+\end{table}
+% TODO: [verificar] los valores de E y P_sw,0 de la tabla son los del codigo en tiempo
+% real (RTOPP_D19_simple_rip.m). P_sw,0 = 3.84 W por rama no es compatible con las
+% perdidas de conmutacion de ~3 W trifasicas de la Fig. 7.1(e); confirmar contra el
+% modelo usado en Julia para la LUT y las figuras. Opcional: figura del ajuste.
 
 %------------------------------------------------------------------------------
 \section{P\'erdida total y propiedades del modelo}\label{sec:ch4_propiedades}
@@ -164,7 +167,7 @@ Ambos t\'erminos son funciones cerradas de $\bgam$, con evaluaci\'on de costo $\
 
 \begin{itemize}
   \item $t_i$ es suave en $\bgam$, con derivadas $\partial t_i/\partial\gamma_i=-\sin^2(\gamma_i-\varphi)$ y $\partial t_i/\partial\gamma_{i+d}=\sin^2(\gamma_{i+d}-\varphi)$. Como $G$ es mon\'otonamente creciente, $t_i$ solo se anula cuando el pulso tiene ancho nulo, de modo que el valor absoluto de~\eqref{eq:ch4_pcond} solo introduce un quiebre en ese caso degenerado. Las restricciones no excluyen ese punto, porque $\gamma_i$ y $\gamma_{i+d}-\pi$ no est\'an restringidos por ninguna desigualdad de ordenamiento, pero un pulso de ancho nulo no aporta nada al objetivo; en la etapa en tiempo real el quiebre desaparece, porque el t\'ermino de conducci\'on se reescribe con $t_i$ con signo (Cap\'itulo~\ref{ch6}).
-  \item Los t\'erminos de~\eqref{eq:ch4_psw} son continuos y diferenciables excepto cuando una conmutaci\'on coincide exactamente con un cruce por cero de la corriente. Esos puntos tienen medida nula, pero pueden estar activos en el \'optimo, porque el propio objetivo atrae las conmutaciones hacia los cruces por cero (Secci\'on~\ref{sec:ch4_conmutacion}). En la etapa en tiempo real, el signo de la corriente en el instante de cada conmutaci\'on se trata como un dato de la linealizaci\'on (Cap\'itulo~\ref{ch6}). % TODO: indicar como se trato en Ipopt la no diferenciabilidad de |sin| en el cruce por cero (suavizado u otro); no esta en el paper.
+  \item Los t\'erminos de~\eqref{eq:ch4_psw} son continuos y diferenciables excepto cuando una conmutaci\'on coincide exactamente con un cruce por cero de la corriente. Esos puntos tienen medida nula, pero pueden estar activos en el \'optimo, porque el propio objetivo atrae las conmutaciones hacia los cruces por cero (Secci\'on~\ref{sec:ch4_conmutacion}). En la etapa en tiempo real, el signo de la corriente en el instante de cada conmutaci\'on se trata como un dato de la linealizaci\'on (Cap\'itulo~\ref{ch6}).
 \end{itemize}
 
 La descomposici\'on de la Secci\'on~\ref{sec:ch4_conduccion} no cambia la funci\'on de p\'erdidas, que es \'unica, sino su representaci\'on: en lugar de una expresi\'on por tramos sobre los intervalos de conducci\'on de $S_2$ y $S_3$, cuya forma cambiar\'ia cada vez que un pulso invierte su polaridad, se obtiene una \'unica expresi\'on cerrada,~\eqref{eq:ch4_pcond}, en la que toda la no diferenciabilidad queda aislada en el valor absoluto, es decir, en los pulsos de ancho nulo. Esa representaci\'on es la que permite escribir de forma directa los gradientes que usan los solvers de los Cap\'itulos~\ref{ch5} y~\ref{ch6}.
@@ -178,9 +181,9 @@ El modelo descansa en cinco supuestos que conviene hacer expl\'icitos, porque ex
 \begin{enumerate}
   \item \textbf{Corriente sinusoidal.} La corriente~\eqref{eq:ch4_corriente} ignora el rizado de conmutaci\'on. Un patr\'on de baja frecuencia produce un rizado mayor que una modulaci\'on de portadora de mayor frecuencia, y ese rizado aumenta tanto la corriente eficaz, y con ella la conducci\'on, como la corriente en los instantes de conmutaci\'on.
   \item \textbf{Energ\'ias de hoja de datos.} Las energ\'ias de conmutaci\'on provienen de la hoja de datos del m\'odulo y no de ensayos de doble pulso sobre el prototipo. Son menos representativas a corrientes bajas, que es justamente donde un patr\'on de bajas p\'erdidas tiende a ubicar sus conmutaciones.
-  \item \textbf{Par\'ametros constantes.} La resistencia de conducci\'on y las energ\'ias se toman constantes, sin dependencia de la temperatura de juntura. % TODO: confirmar este supuesto (el paper no lo menciona explicitamente).
-  \item \textbf{Asignaci\'on de energ\'ias por sentido de la transici\'on.} El modelo~\eqref{eq:ch4_psw} asigna $\Eon$ a todo ascenso y $\Eoff$ a todo descenso. Con $i<0$, sin embargo, los ascensos son apagados y los descensos encendidos (Tabla~\ref{tab:ch4_zvs}), de modo que en ese semiciclo de la corriente las energ\'ias quedan intercambiadas.
-  \item \textbf{Dispositivos id\'enticos.} Se supone la misma $\rds$ en $S_1$ a $S_4$ y se desprecia la conducci\'on de los diodos durante los tiempos muertos. % TODO: confirmar con la hoja de datos del CHB011M12GM4T.
+  \item \textbf{Par\'ametros constantes.} La resistencia de conducci\'on y las energ\'ias se toman constantes, sin dependencia de la temperatura de juntura, y todos los par\'ametros se toman de la hoja de datos del m\'odulo.
+  \item \textbf{Asignaci\'on de energ\'ias por sentido de la transici\'on.} El modelo~\eqref{eq:ch4_psw} asigna $\Eon$ a todo ascenso y $\Eoff$ a todo descenso. Con $i<0$, sin embargo, los ascensos son apagados y los descensos encendidos (Tabla~\ref{tab:ch4_zvs}), de modo que en ese semiciclo de la corriente las energ\'ias quedan intercambiadas. Se acepta como una limitaci\'on del modelo, que podr\'ia refinarse asignando la energ\'ia seg\'un el signo de la corriente.
+  \item \textbf{Dispositivos id\'enticos.} Se supone la misma $\rds$ en $S_1$ a $S_4$ y se desprecia la conducci\'on de los diodos, que solo ocurre durante los tiempos muertos y cuya duraci\'on es despreciable frente al per\'iodo.
 \end{enumerate}
 
 A pesar de estos supuestos, el modelo cumple el prop\'osito para el que se construy\'o: identificar la estrategia de menores p\'erdidas y proporcionar gradientes que gu\'ien al optimizador. El Cap\'itulo~\ref{ch7} muestra que la estrategia que el modelo predice como de menores p\'erdidas, el RT-OPP, es tambi\'en la de menores p\'erdidas medidas en todos los puntos ensayados; las magnitudes absolutas y las reducciones relativas, en cambio, se desv\'ian de las medidas.

@@ -76,3 +76,16 @@ Hay copias de respaldo de cada paso en el scratchpad de la sesión (`backup_r2` 
 - **Cap. 7:** se quitó el rizado medido sobre 2 kHz (4.75/3.17 A), que el paper ya no reporta.
 - **Conclusiones:** tabla de 34 kB frente a 76 TB, y el margen al que un OPP clásico no accede.
 - **Otros:** argumento QWS/HWS (QWS reduce a la mitad los ángulos libres) y explicación de la ZVS por el tiempo muerto, como en el paper.
+
+## Respuestas del autor al cuestionario de pendientes
+
+- Portada: titulo traducido del paper, supervisor Javier Pereda, fecha enero 2027, copyright MMXXVII, dedicatoria.
+- Agradecimientos escritos (padres, profesor guia, amigos, polola; sin financiamiento).
+- Cap. 1: publicaciones derivadas (IEEE TPEL y conferencia SPEC, nombre pendiente).
+- Cap. 2-3: confirmados PD-PWM y g_n del LCL ideal; C elegido por reactivos.
+- Cap. 4: perdidas del Cap. 7 son trifasicas; asignacion E_on/E_off con i<0 declarada como limitacion; diodos despreciados; parametros de hoja de datos; tabla con E_on, E_off, E_on,0, E_off,0, k(R_G) y P_sw,0 del codigo en tiempo real (pendiente verificar contra el modelo Julia).
+- Cap. 5: LUT de 0.83 a 0.91 (Delta M = 0.01), JuMP, justificacion de d = 19.
+- Cap. 6: el optimizador ocupa ~30 % del periodo de control.
+- Cap. 7: significado del triangulo y el circulo; ahorro con compensacion atribuido al menor rizado.
+- Cap. 8: tiempo de ejecucion en la tabla de objetivos; nuevas lineas de trabajo futuro.
+- PENDIENTES.md regenerado: 30 pendientes.
