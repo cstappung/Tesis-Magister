@@ -1,0 +1,53 @@
+% ============================================================================
+% APENDICE A - DESARROLLOS ANALITICOS COMPLEMENTARIOS
+% ============================================================================
+
+Este anexo re\'une dos desarrollos que se omitieron en el cuerpo de la tesis: la obtenci\'on de los coeficientes de Fourier~\eqref{eq:ch3_fourier_alpha} a partir del patr\'on escalonado y la soluci\'on del paso de Gauss--Newton con la fundamental como restricci\'on de igualdad.
+
+\subsection{Coeficientes de Fourier de un patr\'on con simetr\'ia de media onda}\label{apA_fourier}
+
+Sea $u(\theta)$ un patr\'on que satisface~\eqref{eq:ch3_hws}, con transiciones de sentido $\Delta u_i\in\{-1,+1\}$ en los \'angulos $\alpha_i\in(0,\pi)$, $i=1,\dots,2d$, y con $u(0^+)=0$ (Secci\'on~\ref{sec:ch3_niveles}). En $[0,\pi)$ el patr\'on puede escribirse como suma de escalones,
+\begin{equation*}
+  u(\theta) = \sum_{i=1}^{2d}\Delta u_i\, H(\theta-\alpha_i), \qquad 0\le\theta<\pi,
+\end{equation*}
+donde $H$ es la funci\'on escal\'on unitario. Como hay $d$ transiciones de cada sentido, $\sum_i\Delta u_i=0$.
+
+Bajo HWS los arm\'onicos pares se anulan y, para $n$ impar, los coeficientes de la serie~\eqref{eq:ch3_serie} pueden calcularse sobre medio per\'iodo:
+\begin{equation*}
+  a_n = \frac{2}{\pi}\int_0^{\pi}u(\theta)\cos(n\theta)\,d\theta,\qquad
+  b_n = \frac{2}{\pi}\int_0^{\pi}u(\theta)\sin(n\theta)\,d\theta .
+\end{equation*}
+Sustituyendo la suma de escalones e intercambiando suma e integral,
+\begin{align*}
+  a_n &= \frac{2}{\pi}\sum_{i=1}^{2d}\Delta u_i\int_{\alpha_i}^{\pi}\cos(n\theta)\,d\theta
+       = \frac{2}{n\pi}\sum_{i=1}^{2d}\Delta u_i\big(\sin(n\pi)-\sin(n\alpha_i)\big)
+       = -\frac{2}{n\pi}\sum_{i=1}^{2d}\Delta u_i\sin(n\alpha_i),\\
+  b_n &= \frac{2}{\pi}\sum_{i=1}^{2d}\Delta u_i\int_{\alpha_i}^{\pi}\sin(n\theta)\,d\theta
+       = \frac{2}{n\pi}\sum_{i=1}^{2d}\Delta u_i\big(\cos(n\alpha_i)-\cos(n\pi)\big)
+       = \frac{2}{n\pi}\sum_{i=1}^{2d}\Delta u_i\cos(n\alpha_i),
+\end{align*}
+donde se us\'o $\sin(n\pi)=0$ y, en la segunda l\'inea, $\cos(n\pi)\sum_i\Delta u_i=0$. Estas son las expresiones~\eqref{eq:ch3_fourier_alpha}. El paso a~\eqref{eq:ch3_fourier} se explica en la Secci\'on~\ref{sec:ch3_virtual}: para $n$ impar, $\Delta u_i\sin(n\alpha_i)=\sin(n\gamma_i)$ y $\Delta u_i\cos(n\alpha_i)=\cos(n\gamma_i)$, con $\gamma_i$ definido por~\eqref{eq:ch3_virtual}.
+
+\subsection{Paso de Gauss--Newton con la fundamental como igualdad}\label{apA_schur}
+
+El paso del Cap\'itulo~\ref{ch6} resuelve
+\begin{equation*}
+  \min_{\dgam}\ \frac12\dgam^T\mW\dgam - \vr^T\dgam
+  \quad\text{s.a.}\quad \mJ_1\dgam = \mathbf{h}_1,\qquad \mathbf{h}_1 = \vxr_1-\vx_1,
+\end{equation*}
+que es equivalente a minimizar~\eqref{eq:ch6_qp} sujeto a~\eqref{eq:ch6_fund}. Con el multiplicador $\bm{\nu}\in\mathbb{R}^2$, las condiciones de optimalidad son
+\begin{equation*}
+  \begin{bmatrix}\mW & \mJ_1^T\\ \mJ_1 & \mathbf{0}\end{bmatrix}
+  \begin{bmatrix}\dgam\\ \bm{\nu}\end{bmatrix}
+  =
+  \begin{bmatrix}\vr\\ \mathbf{h}_1\end{bmatrix}.
+\end{equation*}
+De la primera fila, $\dgam=\mW^{-1}(\vr-\mJ_1^T\bm{\nu})$. Sustituyendo en la segunda,
+\begin{equation*}
+  \mathbf{S}\,\bm{\nu} = \mJ_1\mW^{-1}\vr - \mathbf{h}_1,\qquad \mathbf{S} = \mJ_1\mW^{-1}\mJ_1^T\in\mathbb{R}^{2\times2}.
+\end{equation*}
+Como $\mW$ es definida positiva (Proposici\'on~\ref{prop:ch6_pd}) y $\mJ_1$ tiene rango completo cuando las dos filas de la fundamental son linealmente independientes, la matriz $\mathbf{S}$, opuesta del complemento de Schur de $\mW$ en la matriz de optimalidad, es definida positiva y su inversa de $2\times2$ tiene forma cerrada. El procedimiento requiere, por lo tanto, una \'unica factorizaci\'on de $\mW$, que se reutiliza para calcular $\mW^{-1}\vr$ y las dos columnas de $\mW^{-1}\mJ_1^T$, y la inversi\'on de una matriz de $2\times2$. El costo adicional respecto del paso sin restricci\'on es despreciable.
+
+% TODO: si se desea, agregar aqui la forma exacta de la correccion de Newton de
+% la fundamental aplicada en cada muestra y la factorizacion empleada (Cholesky
+% u otra) en la implementacion en el OP4510.

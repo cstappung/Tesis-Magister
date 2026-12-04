@@ -1,0 +1,247 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Tesis de Magister en Ciencias de la Ingenieria - PUC
+%  Patrones de pulsos optimos multipolares con minimizacion de perdidas y
+%  refinamiento en tiempo real para convertidores T-Type conectados a la red
+%
+%  Compilacion: pdflatex main -> bibtex main -> pdflatex main -> pdflatex main
+%  (o latexmk -pdf main). Requiere pucthesis4.cls, apacite.sty/.bst y la
+%  carpeta figures/ (el logo se busca en ./figures/LogoUC.pdf).
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\PassOptionsToPackage{table}{xcolor}
+\documentclass[pdftex,spanish]{pucthesis4}
+
+%------------------------------------------------------------------------------
+%   PAQUETES
+%------------------------------------------------------------------------------
+% Idioma y codificacion: guiones, nombres y bibliografia en espanol
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-nolists,es-tabla,es-nodecimaldot]{babel}
+% babel redefine los nombres al iniciar el documento; se restauran los de la clase
+\addto\captionsspanish{%
+  \def\contentsname{\'INDICE DE CONTENIDOS}%
+  \def\listfigurename{\'INDICE DE FIGURAS}%
+  \def\listtablename{\'INDICE DE TABLAS}%
+  \def\refname{REFERENCIAS}\def\bibname{REFERENCIAS}%
+  \def\appendixname{ANEXO}%
+  \def\figurename{Figura}\def\tablename{Tabla}%
+  \def\proofname{Demostraci\'on}}
+
+% Matematica y tipografia (Times en el texto, igual que la plantilla UC)
+\usepackage{amsmath,amssymb}
+\usepackage{times}
+\usepackage{bm}
+\usepackage{microtype}
+
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\captionsetup{font=small,labelfont=bf}
+\captionsetup[subfigure]{singlelinecheck=off,justification=centering}
+\usepackage{rotating}              % sidewaysfigure para figuras densas
+\usepackage[section]{placeins}     % los floats no cruzan de seccion
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={.}, group-minimum-digits=5}
+\usepackage{booktabs,multirow,makecell}
+\usepackage{enumitem}
+
+% Recuadros destacados (problema, hipotesis, resultados, sintesis)
+\usepackage[most]{tcolorbox}
+\definecolor{acento}{HTML}{1F5A8A}
+\newtcolorbox{destacado}[1][]{enhanced,breakable,colback=acento!5,colframe=acento!5,
+  boxrule=0pt,arc=0pt,left=10pt,right=8pt,top=6pt,bottom=6pt,
+  borderline west={2.5pt}{0pt}{acento},fonttitle=\bfseries,coltitle=acento,
+  title={#1},attach title to upper={\ \ },before skip=10pt,after skip=10pt}
+
+% Evita avisos "underfull" en la bibliografia
+\usepackage{etoolbox}
+\apptocmd{\sloppy}{\hbadness 10000\relax}{}{}
+
+\usepackage[hidelinks,pdfusetitle,pdfdisplaydoctitle]{hyperref}
+\hypersetup{pdftitle={Patrones de pulsos \'optimos multipolares con minimizaci\'on de p\'erdidas y refinamiento en tiempo real para convertidores T-Type conectados a la red},
+            pdfauthor={Carlos Stappung}}
+% algorithm se carga despues de hyperref (recomendacion de hyperref)
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[notocbib]{apacite}
+\usepackage{doi}
+\renewcommand{\doitext}{}
+
+% Nombres en espanol para entornos que la clase no traduce
+\floatname{algorithm}{Algoritmo}
+\renewcommand{\listalgorithmname}{Lista de algoritmos}
+\algrenewcommand\algorithmicrequire{\textbf{Entrada:}}
+\algrenewcommand\algorithmicensure{\textbf{Salida:}}
+
+\newtheorem{proposicion}{Proposici\'on}[chapter]
+\tcolorboxenvironment{proposicion}{enhanced,breakable,colback=acento!5,colframe=acento!5,
+  boxrule=0pt,arc=0pt,left=8pt,right=8pt,top=4pt,bottom=4pt,borderline west={2.5pt}{0pt}{acento}}
+
+%------------------------------------------------------------------------------
+%   NOTACION (usar siempre estas macros para mantener consistencia)
+%------------------------------------------------------------------------------
+\newcommand{\bgam}{\bm{\gamma}}             % vector de angulos virtuales
+\newcommand{\dgam}{\Delta\bm{\gamma}}       % incremento de angulos
+\newcommand{\vx}{\mathbf{x}}                % espectro del patron
+\newcommand{\vxr}{\mathbf{x}^{\star}}       % espectro de referencia
+\newcommand{\vxe}{\mathbf{x}_{e}}           % error espectral
+\newcommand{\mJ}{\mathbf{J}}
+\newcommand{\mQ}{\mathbf{Q}}
+\newcommand{\mW}{\mathbf{W}}
+\newcommand{\mI}{\mathbf{I}}
+\newcommand{\vr}{\mathbf{r}}
+\newcommand{\vt}{\mathbf{t}}
+\newcommand{\ve}{\mathbf{e}}
+\newcommand{\mBt}{\mathbf{B}_{t}}
+\newcommand{\mBe}{\mathbf{B}_{e}}
+\newcommand{\Nset}{\mathcal{N}}
+\newcommand{\ITDD}{I_{\mathrm{TDD}}}
+\newcommand{\Pcond}{P_{\mathrm{cond}}}
+\newcommand{\Psw}{P_{\mathrm{sw}}}
+\newcommand{\Ptot}{P_{\mathrm{tot}}}
+\newcommand{\Icond}{I_{\mathrm{cond}}}
+\newcommand{\Inom}{I_{\mathrm{nom}}}
+\newcommand{\Vdc}{V_{\mathrm{dc}}}
+\newcommand{\rds}{r_{\mathrm{ds,on}}}
+\newcommand{\Eon}{E_{\mathrm{on}}}
+\newcommand{\Eoff}{E_{\mathrm{off}}}
+\newcommand{\epsep}{\epsilon_{\mathrm{sep}}}
+\newcommand{\fres}{f_{\mathrm{res}}}
+\newcommand{\fsw}{f_{\mathrm{sw}}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\diag}{\operatorname{diag}}
+% Marcador visible de contenido pendiente (ademas de los comentarios de pendientes)
+\newcommand{\todo}[1]{\textcolor{red}{[\textbf{PENDIENTE:} #1]}}
+
+% Ajuste de espacio del titulo (titulo largo)
+\makeatletter
+  \setlength{\beftitle}{50\p@\@plus24\p@}
+  \setlength{\afttitle}{55\p@}
+\makeatother
+
+\begin{document}
+
+\mdate{Mes D\'ia, A\~no}   % TODO: fecha del manuscrito
+\version{1}
+
+% TODO: confirmar titulo definitivo con el profesor supervisor
+\title[Patrones de pulsos \'optimos multipolares en tiempo real para convertidores T-Type]
+  {Patrones de Pulsos \'Optimos Multipolares con Minimizaci\'on de P\'erdidas y Refinamiento en Tiempo Real para Convertidores T-Type Conectados a la Red}
+% TODO: nombre completo del autor
+\author[Carlos Stappung]{Carlos Stappung}
+
+\address{Escuela de Ingenier\'ia\\
+         Pontificia Universidad Cat\'olica de Chile\\
+         Vicu\~na Mackenna 4860\\
+         Santiago, Chile}
+\email{correo@uc.cl}          % TODO: correo institucional
+
+\facultyto        {the School of Engineering}
+\faculty          {Faculty of Engineering}
+\degree           {Mag\'ister en Ciencias de la Ingenier\'ia}
+% TODO: completar profesor supervisor, comision, invitado y representante de Postgrado
+\advisor          {Profesor Supervisor}
+\committeememberA {Profesor Comisi\'on}
+\guestmemberA     {Profesor Invitado}
+\ogrsmember       {Representante Direcci\'on de Postgrado}
+\subject          {Electrical Engineering}
+\date             {Mes A\~no}                                 % TODO: mes y a\~no de entrega
+\copyrightname    {Carlos Stappung}
+\copyrightyear    {MMXXVI}
+\dedication       {}                                          % TODO: dedicatoria (opcional)
+
+%------------------------------------------------------------------------------
+%   PRELIMINARES
+%------------------------------------------------------------------------------
+\NoChapterPageNumber
+\pagenumbering{roman}
+\maketitle
+
+\cleardoublepage\phantomsection \label{acknowledgements}
+\chapter*{AGRADECIMIENTOS}
+\input{./capitulos/agradecimientos.tex}
+\cleardoublepage
+
+\pdfbookmark{\contentsname}{toc}
+\tableofcontents
+\phantomsection \label{listoffigures}
+\listoffigures
+\phantomsection \label{listoftables}
+\listoftables
+\cleardoublepage
+
+\cleardoublepage\phantomsection \label{abreviaturas}
+\chapter*{ABREVIATURAS Y S\'IMBOLOS}
+\input{./capitulos/abreviaturas.tex}
+\cleardoublepage
+
+\cleardoublepage\phantomsection \label{abstract}
+\chapter*{ABSTRACT}
+\input{./capitulos/abstract.tex}
+\cleardoublepage
+
+\cleardoublepage\phantomsection \label{resumen}
+\chapter*{RESUMEN}
+\input{./capitulos/resumen.tex}
+\cleardoublepage
+
+%------------------------------------------------------------------------------
+%   CUERPO
+%------------------------------------------------------------------------------
+\pagenumbering{arabic}
+
+\chapter[Introducci\'on]{Introducci\'on}\label{ch1}
+\input{./capitulos/cap1_introduccion.tex}
+
+\chapter[Fundamentos del sistema y patrones programados]{Fundamentos del Sistema y Patrones Programados}\label{ch2}
+\input{./capitulos/cap2_fundamentos.tex}
+
+\chapter[Formulaci\'on continua del patr\'on multipolar]{Formulaci\'on Continua del Patr\'on Multipolar}\label{ch3}
+\input{./capitulos/cap3_formulacion.tex}
+
+\chapter[P\'erdidas del convertidor T-Type en funci\'on de los \'angulos]{P\'erdidas del Convertidor T-Type en Funci\'on de los \'Angulos}\label{ch4}
+\input{./capitulos/cap4_perdidas.tex}
+
+\chapter[S\'intesis fuera de l\'inea y tabla de patrones]{S\'intesis Fuera de L\'inea y Tabla de Patrones}\label{ch5}
+\input{./capitulos/cap5_offline.tex}
+
+\chapter[Optimizador secuencial en tiempo real]{Optimizador Secuencial en Tiempo Real}\label{ch6}
+\input{./capitulos/cap6_tiemporeal.tex}
+
+\chapter[Validaci\'on en simulaci\'on y en el prototipo]{Validaci\'on en Simulaci\'on y en el Prototipo}\label{ch7}
+\input{./capitulos/cap7_resultados.tex}
+
+\chapter[Conclusiones]{Conclusiones}\label{ch8}
+\input{./capitulos/cap8_conclusiones.tex}
+
+%------------------------------------------------------------------------------
+%   REFERENCIAS
+%------------------------------------------------------------------------------
+\cleardoublepage
+\phantomsection \label{references}
+\renewcommand{\bibname}{REFERENCIAS}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\sloppy
+\setlength{\bibleftmargin}{0em}
+\setlength{\bibindent}{0em}
+\setlength{\bibitemsep}{1em}
+\bibliographystyle{apacite}
+\bibliography{Tesis}
+
+%------------------------------------------------------------------------------
+%   APENDICES (en esta clase cada apendice es una \section)
+%------------------------------------------------------------------------------
+\appendix
+
+\newpage
+\section[Desarrollos anal\'iticos complementarios]{Desarrollos Anal\'iticos Complementarios}\label{apA}
+\input{./capitulos/apendiceA.tex}
+
+\newpage
+\section[Resultados por punto de operaci\'on]{Resultados por Punto de Operaci\'on}\label{apB}
+\input{./capitulos/apendiceB.tex}
+
+\end{document}

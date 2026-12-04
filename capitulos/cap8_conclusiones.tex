@@ -1,0 +1,106 @@
+% ============================================================================
+% CAPITULO 8 - CONCLUSIONES
+% ============================================================================
+
+El trabajo se centr\'o en la modulaci\'on de un inversor T-Type de tres niveles con dispositivos SiC conectado a la red, con el prop\'osito de minimizar las p\'erdidas del convertidor sujeto a los l\'imites de distorsi\'on de IEEE~519 y de mantener ese cumplimiento durante la operaci\'on, incluso frente a una red con distorsi\'on arm\'onica de fondo. Este cap\'itulo resume lo realizado, contrasta los resultados con la hip\'otesis y los objetivos planteados en el Cap\'itulo~\ref{ch1}, explicita las limitaciones del trabajo y propone l\'ineas de continuaci\'on.
+
+%------------------------------------------------------------------------------
+\section{S\'intesis del trabajo}\label{sec:ch8_sintesis}
+%------------------------------------------------------------------------------
+
+Se present\'o una formulaci\'on del OPP multipolar con simetr\'ia de media onda para un inversor T-Type SiC, orientada a minimizar directamente las p\'erdidas del convertidor bajo una restricci\'on regulatoria de TDD. El \'angulo virtual, junto con el reemplazo de la restricci\'on entera de nivel por dos familias de desigualdades lineales en los \'angulos, permite plantear el problema como un programa no lineal puramente continuo, apto para solvers basados en gradiente: con Ipopt en Julia, la tabla completa en $(M,\varphi)$ con $d=19$ se obtiene en alrededor de 45 minutos, sin variables enteras ni solvers de optimizaci\'on global.
+
+Sobre esa base se derivaron modelos anal\'iticos de las p\'erdidas de conducci\'on y de conmutaci\'on en funci\'on de los \'angulos virtuales, no disponibles hasta ahora para esta topolog\'ia, con una estrategia de descomposici\'on que resuelve la indeterminaci\'on de los intervalos de conducci\'on de los interruptores interiores y conduce a una expresi\'on cerrada de la conducci\'on cuya \'unica no diferenciabilidad son los pulsos de ancho nulo; la conmutaci\'on, en cambio, no es diferenciable cuando una conmutaci\'on coincide con un cruce por cero de la corriente (Secci\'on~\ref{sec:ch4_propiedades}).
+
+Los patrones fuera de l\'inea se complementaron con un optimizador en tiempo real que realiza una iteraci\'on de Gauss--Newton por per\'iodo de control. Su funci\'on objetivo combina la TDD de corriente y las p\'erdidas, su Hessiano es definido positivo para la elecci\'on de pesos adoptada, y los l\'imites arm\'onicos individuales se imponen mediante pesos adaptativos actualizados en lazo cerrado con el espectro exacto del patr\'on aplicado.
+
+El esquema completo se valid\'o en un prototipo T-Type SiC de \SI{10}{\kilo\watt} y \SI{750}{\volt} conectado a un emulador de red.
+
+%------------------------------------------------------------------------------
+\section{Contraste con la hip\'otesis y los objetivos}\label{sec:ch8_hipotesis}
+%------------------------------------------------------------------------------
+
+La hip\'otesis de la Secci\'on~\ref{sec:ch1_hipotesis} ten\'ia dos partes, y ambas se ven respaldadas por los resultados.
+
+\paragraph{Parte (a): patrones de menores p\'erdidas con igual cumplimiento.} Con $d=19$ pulsos por semiciclo, es decir, \SI{950}{\hertz} por dispositivo, el patr\'on obtenido presenta, seg\'un el modelo, las menores p\'erdidas totales en todo el rango de operaci\'on mientras cumple IEEE~519, con reducciones medias sobre el rango de operaci\'on de 36\% respecto de SV-GDPWM a \SI{4050}{\hertz} y de 34\% respecto de PWM a \SI{2850}{\hertz}. La ganancia proviene principalmente de la conmutaci\'on, y el OPP conduce adem\'as menos en la mayor parte del rango. Las mediciones en el prototipo confirman la reducci\'on respecto de SV-GDPWM, 42\% en promedio, mientras que respecto de PWM es menor, 11\% en promedio y hasta 19\%, principalmente porque el OPP, al conmutar a menor frecuencia, lleva un rizado de corriente mayor, que el modelo simplificado ignora. El RT-OPP fue la estrategia de menores p\'erdidas medidas en todos los puntos ensayados, aunque a baja carga el ahorro absoluto es peque\~no: \SI{0.5}{\watt} respecto de PWM en $I_d=0$, $I_q=\SI{-10}{\ampere}$.
+
+\paragraph{Parte (b): recuperaci\'on del cumplimiento en l\'inea.} Partiendo de la tabla, el optimizador en tiempo real recupera el cumplimiento de los l\'imites individuales de IEEE~519 en aproximadamente un per\'iodo fundamental frente a la distorsi\'on de fondo de la red: con quinto y s\'eptimo arm\'onicos de 8\% y und\'ecimo y decimotercero de 4\% en la tensi\'on de red, la TDD de corriente cae de 29.5 a 3.9\%. En un ensayo independiente a \SI{5}{\kilo\watt}, con un quinto arm\'onico de 8\% en la tensi\'on de red, la compensaci\'on redujo adem\'as las p\'erdidas medidas en 6.3\%.
+
+\paragraph{Lecciones.} Una primera lecci\'on, m\'as all\'a de las cifras, se refiere a la relaci\'on entre calidad de corriente y p\'erdidas: la primera etapa agota el margen regulatorio en favor de las p\'erdidas y la segunda recupera holgura para la distorsi\'on de la red (Secci\'on~\ref{sec:ch7_discusion}). Las dos etapas, por lo tanto, no compiten: la primera fija un patr\'on de bajas p\'erdidas y la segunda lo mantiene en norma.
+
+Una segunda lecci\'on se refiere a la formulaci\'on. La eliminaci\'on completa de las variables enteras es lo que permite usar el mismo solver local en todas las etapas fuera de l\'inea y plantear en l\'inea un problema diferenciable en los \'angulos, cuyo paso es un problema cuadr\'atico con t\'erminos de p\'erdidas dispersos, convexo por la elecci\'on $\lambda_u>2\lambda_\ell c$ (Proposici\'on~\ref{prop:ch6_pd}).
+
+\paragraph{Contribuciones.} La Tabla~\ref{tab:ch8_contribuciones} vincula cada contribuci\'on de la Secci\'on~\ref{sec:ch1_contribuciones} con su evidencia y con su principal limitaci\'on.
+
+\begin{table}[tb]
+  \centering
+  \caption{Contribuciones, evidencia y limitaciones.}
+  \label{tab:ch8_contribuciones}
+  \small
+  \begin{tabular}{p{0.24\textwidth}p{0.36\textwidth}p{0.3\textwidth}}
+    \toprule
+    Contribuci\'on & Evidencia & Limitaci\'on principal \\
+    \midrule
+    Formulaci\'on continua del OPP multipolar & Tabla completa con un solver local en $\approx$\SI{45}{\minute}; 440 de 1000 arranques factibles (Secci\'on~\ref{sec:ch5_solucion}) & Sin garant\'ia de optimalidad global; tabla discontinua en $\varphi$ \\
+    Modelo anal\'itico de p\'erdidas del T-Type SiC & Identifica al RT-OPP como la estrategia de menores p\'erdidas en los ocho puntos (Tabla~\ref{tab:ch7_puntos}) & Ignora el rizado; energ\'ias de hoja de datos; desviaciones de 1.5 a \SI{7.0}{\watt} \\
+    Optimizador en tiempo real & Proposici\'on~\ref{prop:ch6_pd}; TDD a un tercio del l\'imite con menos de 0.4\% de cambio en p\'erdidas; TDD de 29.5 a 3.9\% en $\approx$1 per\'iodo (Secci\'on~\ref{sec:ch7_rt}) & Conmutaci\'on subponderada en l\'inea; tiempo de ejecuci\'on no reportado \\
+    Validaci\'on experimental & Reducciones medidas medias de 42\% y 11\%; 6.3\% menos p\'erdidas al compensar (Secciones~\ref{sec:ch7_medicion} y~\ref{sec:ch7_compensacion}) & Prototipo de laboratorio de \SI{10}{\kilo\watt}; ocho puntos de operaci\'on \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Objetivos espec\'ificos.} La Tabla~\ref{tab:ch8_objetivos} resume d\'onde se desarroll\'o y d\'onde se valid\'o cada objetivo espec\'ifico.
+
+\begin{table}[tb]
+  \centering
+  \caption{Trazabilidad de los objetivos espec\'ificos.}
+  \label{tab:ch8_objetivos}
+  \small
+  \begin{tabular}{p{0.06\textwidth}p{0.37\textwidth}p{0.48\textwidth}}
+    \toprule
+    OE & Desarrollo & Evidencia \\
+    \midrule
+    1 & Cap.~\ref{ch3}: \'angulo virtual y restricciones lineales de nivel. & Tabla completa con un solver local en $\approx$\SI{45}{\minute} (Sec.~\ref{sec:ch5_solucion}). \\
+    2 & Cap.~\ref{ch4}: modelos~\eqref{eq:ch4_pcond} y~\eqref{eq:ch4_psw}. & Identifica al RT-OPP como la estrategia de menores p\'erdidas en los ocho puntos medidos; desviaci\'on media modelo--medici\'on de 1.5 a \SI{7.0}{\watt} (Sec.~\ref{sec:ch7_discrepancias}). \\
+    3 & Cap.~\ref{ch5}: problema~\eqref{eq:ch5_nlp} y LUT continua en $M$. & Trayectorias continuas de los \'angulos (Figura~\ref{fig:ch5_angulosM}). \\
+    4 & Cap.~\ref{ch6}: SQP con una iteraci\'on GN por $T_s$. & Proposici\'on~\ref{prop:ch6_pd}; TDD a un tercio del l\'imite (Sec.~\ref{sec:ch7_rt}). \\
+    5 & Cap.~\ref{ch7}: prototipo de \SI{10}{\kilo\watt}. & Reducciones medidas y compensaci\'on de 29.5 a 3.9\% de TDD (Secs.~\ref{sec:ch7_medicion} y~\ref{sec:ch7_compensacion}). \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+% TODO: agregar en la fila 4 el tiempo de ejecucion medido en el OP4510 cuando se disponga.
+
+%------------------------------------------------------------------------------
+\section{Limitaciones}\label{sec:ch8_limitaciones}
+%------------------------------------------------------------------------------
+
+Las principales limitaciones del trabajo son las siguientes.
+
+\begin{itemize}
+  \item El modelo de p\'erdidas supone corriente sinusoidal y, por lo tanto, ignora el rizado, que es la causa principal de las diferencias entre las reducciones modeladas y medidas respecto de PWM.
+  \item Las energ\'ias de conmutaci\'on provienen de la hoja de datos y no de ensayos sobre el prototipo; son poco representativas a corrientes bajas.
+  \item El problema fuera de l\'inea no restringe el rizado del lado del convertidor; el optimizador en l\'inea solo evita que crezca.
+  \item En la etapa en tiempo real, el t\'ermino de conmutaci\'on queda ponderado muy por debajo de su participaci\'on real en las p\'erdidas, de modo que esa etapa minimiza principalmente la conducci\'on.
+  \item La tabla no es continua respecto de $\varphi$; los cambios de celda se resuelven por reinicializaci\'on, que introduce un transitorio.
+  \item No se reportan el tiempo de ejecuci\'on del optimizador en el OP4510 ni el comportamiento ante cambios del punto de operaci\'on (escalones de potencia, cambios de celda de $\varphi$).
+  \item El observador estima los arm\'onicos de red solo hasta el orden 13; la distorsi\'on de fondo de orden superior no se compensa.
+  \item La validaci\'on se limit\'o a un prototipo de laboratorio de \SI{10}{\kilo\watt}, con distorsi\'on de red impuesta por un emulador.
+\end{itemize}
+
+%------------------------------------------------------------------------------
+\section{Trabajo futuro}\label{sec:ch8_futuro}
+%------------------------------------------------------------------------------
+
+Las limitaciones anteriores sugieren directamente las siguientes l\'ineas de continuaci\'on.
+
+\begin{enumerate}
+  \item \textbf{Caracterizaci\'on de las energ\'ias de conmutaci\'on.} Medir las energ\'ias de encendido y apagado del m\'odulo mediante ensayos de doble pulso, en particular a corrientes bajas, para confirmar la explicaci\'on de la mayor desviaci\'on observada en SV-GDPWM y mejorar la precisi\'on absoluta del modelo.
+  \item \textbf{Rizado en el modelo de p\'erdidas.} Incluir el rizado de corriente en el modelo de p\'erdidas, de modo que el optimizador lo considere al ubicar las conmutaciones.
+  \item \textbf{Rizado en el problema fuera de l\'inea.} Restringir el rizado del lado del convertidor en el problema~\eqref{eq:ch5_nlp}, no solo en la etapa en l\'inea, para cerrar la brecha con PWM observada en las mediciones.
+  \item \textbf{Ponderaci\'on de la conmutaci\'on en l\'inea.} Reformular los t\'erminos de p\'erdidas del problema local para que preserven el peso relativo de conducci\'on y conmutaci\'on, sin perder la estructura de m\'inimos cuadrados.
+  \item \textbf{Caracterizaci\'on din\'amica.} Medir el tiempo de ejecuci\'on del optimizador y la respuesta del esquema ante escalones de potencia y cambios de celda de $\varphi$.
+\end{enumerate}
+
+% TODO: agregar otras lineas de trabajo futuro que el autor considere (por
+% ejemplo, extension a mas niveles o a otras topologias, restricciones termicas,
+% continuidad de la tabla en phi, validacion a mayor potencia). No estan en el paper.

@@ -1,0 +1,154 @@
+% ============================================================================
+% CAPITULO 5 - SINTESIS FUERA DE LINEA Y TABLA DE PATRONES
+% ============================================================================
+
+Un OPP cl\'asico pregunta cu\'al es la menor distorsi\'on alcanzable con un n\'umero dado de conmutaciones. Este cap\'itulo invierte la pregunta: cu\'ales son las menores p\'erdidas alcanzables sin salir de la norma. Con la formulaci\'on continua del Cap\'itulo~\ref{ch3} y el modelo de p\'erdidas del Cap\'itulo~\ref{ch4} se dispone de todas las piezas para plantearla como un problema de optimizaci\'on. El cap\'itulo describe ese problema (Secci\'on~\ref{sec:ch5_problema}), el procedimiento con que se resolvi\'o sobre el rango de operaci\'on (Secci\'on~\ref{sec:ch5_solucion}) y las caracter\'isticas de los patrones obtenidos (Secci\'on~\ref{sec:ch5_patrones}). El esquema de implementaci\'on tiene tres etapas: el patr\'on se dise\~na fuera de l\'inea resolviendo un programa no lineal para cada punto de operaci\'on, se almacena en una tabla y se refina en l\'inea con el optimizador del Cap\'itulo~\ref{ch6}. Este cap\'itulo cubre las dos primeras; la integraci\'on de la tabla en el esquema de control se describe al comienzo del Cap\'itulo~\ref{ch6}.
+
+%------------------------------------------------------------------------------
+\section{Problema de optimizaci\'on fuera de l\'inea}\label{sec:ch5_problema}
+%------------------------------------------------------------------------------
+
+\subsection{Formulaci\'on}
+
+Para cada punto de operaci\'on $(M,\varphi)$ se resuelve
+\begin{subequations}\label{eq:ch5_nlp}
+\begin{align}
+  \min_{\bgam}\quad & \Ptot(\bgam) = \Pcond(\bgam) + \Psw(\bgam) \label{eq:ch5_obj}\\
+  \text{s.a.}\quad  & a_1(\bgam) = 0,\qquad b_1(\bgam) = M \label{eq:ch5_fund}\\
+  & \gamma_{i+d} - \pi \le \gamma_{i+1}, \qquad i=1,\dots,d-1 \label{eq:ch5_nmax}\\
+  & \gamma_i \le \gamma_{i+d+1} - \pi, \qquad i=1,\dots,d-1 \label{eq:ch5_nmin}\\
+  & 0 \le \gamma_1 \le \dots \le \gamma_d \le \pi \label{eq:ch5_ord1}\\
+  & \pi \le \gamma_{d+1} \le \dots \le \gamma_{2d} \le 2\pi \label{eq:ch5_ord2}\\
+  & \ITDD(\bgam) \le 5\% \label{eq:ch5_tdd}\\
+  & I_n(\bgam) \le I_n^{\lim}, \qquad n\le 50 \label{eq:ch5_ind}\\
+  & \big\|\bgam(M) - \bgam(M-\Delta M)\big\|_\infty \le \Delta\gamma_{\max} \label{eq:ch5_cont}
+\end{align}
+\end{subequations}
+donde $\Pcond$ y $\Psw$ son~\eqref{eq:ch4_pcond} y~\eqref{eq:ch4_psw}, $\ITDD$ es~\eqref{eq:ch3_tdd}, $I_n(\bgam)=\hat v_n(\bgam)\,g_n$ es la amplitud del arm\'onico $n$ de la corriente de red e $I_n^{\lim}$ su l\'imite seg\'un la Tabla~\ref{tab:ch2_ieee519}.
+
+\subsection{Significado de cada restricci\'on}
+
+Las igualdades~\eqref{eq:ch5_fund} fijan la amplitud y la fase de la fundamental (Secci\'on~\ref{sec:ch3_virtual}). Las desigualdades~\eqref{eq:ch5_nmax}--\eqref{eq:ch5_nmin} son las restricciones de nivel~\eqref{eq:ch3_niveles} que reemplazan la restricci\'on entera, y las de ordenamiento~\eqref{eq:ch5_ord1}--\eqref{eq:ch5_ord2} separan los \'angulos por semiciclo virtual y garantizan transiciones de un solo nivel.
+
+IEEE~519 se impone en sus dos formas: el l\'imite global de 5\% sobre la TDD~\eqref{eq:ch5_tdd} y los l\'imites individuales hasta $n=50$~\eqref{eq:ch5_ind}, ambos para $I_{\mathrm{sc}}/I_L<20$. Imponer solo la TDD no bastar\'ia, porque un patr\'on puede tener una TDD baja y, sin embargo, concentrar su contenido en un arm\'onico de alto orden con l\'imite estricto; imponer solo los l\'imites individuales tampoco, porque su suma cuadr\'atica puede superar el 5\%: con todos los \'ordenes de $\Nset$ en su l\'imite individual de la Tabla~\ref{tab:ch2_ieee519}, la TDD alcanzar\'ia aproximadamente 6.8\%.
+
+La \'ultima restricci\'on,~\eqref{eq:ch5_cont}, impone continuidad respecto de $M$: acota en $\Delta\gamma_{\max}$ el cambio de cada \'angulo entre \'indices de modulaci\'on consecutivos de la tabla, separados por $\Delta M$. Su motivaci\'on se explica a continuaci\'on. % TODO: indicar los valores de Delta M y Delta gamma_max utilizados.
+
+\subsection{Continuidad de la tabla}\label{sec:ch5_continuidad}
+
+Un punto cr\'itico de la tabla es su continuidad. Los conjuntos de soluciones \'optimas de un OPP presentan discontinuidades respecto de $M$: un peque\~no cambio en el \'indice de modulaci\'on puede hacer que el solver pase a un m\'inimo local distinto, con \'angulos muy diferentes. Un salto abrupto de los \'angulos se traduce en un transitorio de corriente que el controlador $dq$ no puede compensar, porque ocurre en una escala de tiempo menor que la de su lazo. Por eso la continuidad no se impone \textit{a posteriori}, por ejemplo suavizando la tabla, sino dentro de la propia optimizaci\'on, mediante la \'ultima restricci\'on de~\eqref{eq:ch5_nlp}.
+
+A lo largo de $\varphi$, en cambio, la tabla no es continua. Los cambios de $\varphi$ son menos frecuentes que los de $M$, porque responden a cambios en las referencias de potencia y no a la acci\'on continua del controlador de corriente, y se gestionan en la etapa en tiempo real mediante el mecanismo de reinicializaci\'on descrito en la Secci\'on~\ref{sec:ch6_reinicio}.
+
+\subsection{Car\'acter del problema}
+
+El problema~\eqref{eq:ch5_nlp} minimiza las p\'erdidas tratando la TDD y los l\'imites individuales como restricciones duras. Esto es exactamente lo contrario de un OPP cl\'asico, que minimiza la distorsi\'on: aqu\'i la distorsi\'on solo debe quedar bajo la norma, y todo el margen disponible se usa para reducir p\'erdidas. Por eso, como se ver\'a en el Cap\'itulo~\ref{ch7}, los patrones fuera de l\'inea quedan con la TDD en el l\'imite de 5\%.
+
+El problema es no convexo: los coeficientes de Fourier son sumas de senos y cosenos de los \'angulos y las restricciones arm\'onicas definen una regi\'on factible no convexa. Admite, por lo tanto, numerosos m\'inimos locales. Su soluci\'on es un punto de partida de bajas p\'erdidas para la etapa en tiempo real del Cap\'itulo~\ref{ch6}, que impondr\'a los l\'imites arm\'onicos mediante pesos adaptativos en su objetivo mientras sigue minimizando las p\'erdidas.
+
+%------------------------------------------------------------------------------
+\section{Procedimiento de soluci\'on}\label{sec:ch5_solucion}
+%------------------------------------------------------------------------------
+
+\subsection{Herramientas}
+
+El problema~\eqref{eq:ch5_nlp} se implement\'o en Julia y se resolvi\'o con el solver de punto interior Ipopt. % TODO: agregar referencias de Julia, JuMP (si se uso) e Ipopt, y la version empleada.
+Como la formulaci\'on es puramente continua, no se requiere ning\'un solver mixto entero ni de optimizaci\'on global: las tres etapas del procedimiento usan el mismo solver local.
+
+\subsection{Etapas}
+
+La no convexidad del problema hace que la calidad de la soluci\'on dependa fuertemente del punto de partida. Para mitigar este efecto, el problema se resolvi\'o en tres etapas.
+
+\begin{enumerate}
+  \item \textbf{B\'usqueda de factibilidad.} Se generaron aleatoriamente 1000 conjuntos de \'angulos y cada uno se optimiz\'o con la TDD como objetivo. Minimizar la distorsi\'on es, en esta etapa, un medio para llegar a la regi\'on factible: un patr\'on de TDD m\'inima es un punto de partida razonable para satisfacer tambi\'en los l\'imites individuales.
+  \item \textbf{Minimizaci\'on de p\'erdidas.} Los patrones factibles se reoptimizaron con las p\'erdidas totales~\eqref{eq:ch4_ptot} como objetivo y con la TDD y los l\'imites individuales como restricciones.
+  \item \textbf{Barrido de la tabla.} El mejor patr\'on resultante se us\'o como punto de partida del barrido sobre la tabla, en el que cada \'indice de modulaci\'on parte de la soluci\'on del anterior y la restricci\'on de continuidad~\eqref{eq:ch5_cont} se aplica a lo largo de $M$.
+\end{enumerate}
+
+\subsection{Costo computacional}
+
+Sobre 20 procesos en paralelo, 440 de los 1000 arranques convergieron a un patr\'on factible, con un tiempo medio de \SI{3.4}{\second} cada uno, y su reoptimizaci\'on tom\'o \SI{3.8}{\second} por patr\'on. La tabla cubre \'indices de modulaci\'on entre 0.83 y 0.90 y 25 valores de $\varphi$ entre \ang{-180} y \ang{180}. Solo se almacenaron los \'indices de modulaci\'on en torno al punto de operaci\'on de la aplicaci\'on; podr\'ia almacenarse un rango mayor, pero no es necesario en este caso. El procedimiento completo toma alrededor de 45 minutos. La Tabla~\ref{tab:ch5_costo} resume estas cifras.
+
+\begin{table}[tb]
+  \centering
+  \caption{Cifras de la s\'intesis fuera de l\'inea de la tabla de patrones.}
+  \label{tab:ch5_costo}
+  \begin{tabular}{lr}
+    \toprule
+    Magnitud & Valor \\
+    \midrule
+    Arranques aleatorios & 1000 \\
+    Arranques que alcanzan un patr\'on factible & 440 \\
+    Tiempo medio por arranque (etapa 1) & \SI{3.4}{\second} \\
+    Tiempo medio de reoptimizaci\'on (etapa 2) & \SI{3.8}{\second} \\
+    Procesos en paralelo & 20 \\
+    \'Indices de modulaci\'on & 0.83 a 0.90 \\
+    Valores de $\varphi$ & 25, de \ang{-180} a \ang{180} \\
+    Tiempo total & $\approx$\SI{45}{\minute} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+% TODO: la Fig. 5(d) del paper muestra M hasta 0.91; confirmar el rango exacto de la LUT (0.83--0.90 o 0.83--0.91) y el paso Delta M.
+
+El dato de convergencia merece un comentario. Que poco menos de la mitad de los arranques aleatorios alcance un punto factible es coherente con una regi\'on factible no convexa y relativamente estrecha cuando IEEE~519 se impone como restricci\'on dura con $d=19$, y justifica la b\'usqueda multiarranque. El tiempo total, inferior a una hora para toda la tabla, muestra que la formulaci\'on continua es tratable con un solver local. % TODO: si se dispone, comparar con el tiempo de una formulacion entera mixta; justificar tambien la eleccion d = 19 (p. ej., menor d con solucion factible en el rango de la tabla).
+
+%------------------------------------------------------------------------------
+\section{Patrones obtenidos}\label{sec:ch5_patrones}
+% TODO: agregar el espectro o la TDD simulada del OPP de la tabla antes del refinamiento, que respalde que queda en el limite de 5%.
+%------------------------------------------------------------------------------
+
+Las Figuras~\ref{fig:ch5_patron87} a~\ref{fig:ch5_angulosM} resumen los patrones de la tabla. La Figura~\ref{fig:ch5_patron87} muestra el patr\'on obtenido para $M=0.87$ y $\varphi=\ang{0}$ con $d=19$ pulsos por semiciclo.
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_lut_b.pdf}
+  \caption[Patr\'on de la tabla para $M=0.87$ y $\varphi=0$]{Patr\'on de la tabla para $M=0.87$ y $\varphi=\ang{0}$ sobre un per\'iodo (76 conmutaciones, 6 pulsos de polaridad opuesta, marcados con $\blacktriangledown$ y $\blacktriangle$). Azul: nivel $+1$; rojo: nivel $-1$; la curva es la corriente normalizada. Las l\'ineas continuas y punteadas marcan los m\'aximos y los cruces por cero de la corriente. En la figura, $\mu$ designa el \'angulo de red $\theta$ (no confundir con el peso de barrera $\mu_B$ del Cap\'itulo~\ref{ch6}).}
+  \label{fig:ch5_patron87}
+\end{figure}
+
+\subsection{Car\'acter multipolar}
+
+La naturaleza multipolar del patr\'on es evidente en la Figura~\ref{fig:ch5_patron87}: aparecen pulsos de nivel $-1$ en el semiciclo positivo y pulsos de nivel $+1$ en el negativo. Estos pulsos de polaridad opuesta no son un artefacto: son los grados de libertad adicionales que la formulaci\'on de la Secci\'on~\ref{sec:ch3_niveles} pone a disposici\'on del solver y que \'este usa para cumplir los l\'imites arm\'onicos con menos p\'erdidas.
+
+\subsection{Efecto de la minimizaci\'on de p\'erdidas}
+
+El efecto de minimizar~\eqref{eq:ch4_psw} tambi\'en es visible: las conmutaciones se agrupan cerca de los cruces por cero de la corriente y se espacian en torno a sus m\'aximos, que es donde cada evento cuesta m\'as energ\'ia. En torno al m\'aximo de la corriente el patr\'on permanece en un nivel extremo durante un intervalo prolongado, de modo que conduce un \'unico dispositivo, lo que reduce adem\'as la conducci\'on seg\'un~\eqref{eq:ch4_pcond}. La Figura~\ref{fig:ch5_mapas} muestra que este comportamiento se repite para todos los $\varphi$ de la tabla: las bandas de alta densidad de conmutaciones siguen a los cruces por cero de la corriente, que se desplazan diagonalmente con $\varphi$.
+
+\begin{figure}[tb]
+  \centering
+  \begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig_lut_a.pdf}
+    \caption{}\label{fig:ch5_mapas_a}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig_lut_c.pdf}
+    \caption{}\label{fig:ch5_mapas_b}
+  \end{subfigure}
+  \caption[Patrones de la tabla para todos los \'angulos de desplazamiento]{Patrones de la tabla para todos los valores de $\varphi$. (a) Niveles en funci\'on del \'angulo de red (azul: $+1$; rojo: $-1$). (b) N\'umero de conmutaciones por cada \ang{15} del \'angulo de red. Las diagonales continuas y punteadas marcan los m\'aximos y los cruces por cero de la corriente. En la figura, $\mu$ designa el \'angulo de red $\theta$ (no confundir con el peso de barrera $\mu_B$ del Cap\'itulo~\ref{ch6}).}
+  \label{fig:ch5_mapas}
+\end{figure}
+
+Este resultado es coherente con la intuici\'on f\'isica, pero no fue impuesto: surge de la optimizaci\'on. El solver no recibi\'o ninguna indicaci\'on sobre d\'onde ubicar las conmutaciones, solo el modelo de p\'erdidas y las restricciones arm\'onicas.
+
+\subsection{Continuidad respecto del \'indice de modulaci\'on}
+
+La Figura~\ref{fig:ch5_angulosM} traza los \'angulos a lo largo del \'indice de modulaci\'on.
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_lut_d.pdf}
+  \caption[\'Angulos de conmutaci\'on en funci\'on del \'indice de modulaci\'on]{\'Angulos de conmutaci\'on $\gamma_1,\dots,\gamma_{19}$ (azul) y $\gamma_{20},\dots,\gamma_{38}$ (rojo) en funci\'on de $M$, para $\varphi=\ang{0}$. Todas las trayectorias son continuas.}
+  \label{fig:ch5_angulosM}
+\end{figure}
+% TODO: la figura muestra M hasta 0.91; confirmar el rango exacto de la LUT.
+Todas las trayectorias son continuas, de modo que la LUT puede recorrerse a lo largo de $M$ sin introducir transitorios de corriente; la restricci\'on~\eqref{eq:ch5_cont} cumple su funci\'on. A lo largo de $\varphi$, en cambio, los \'angulos \'optimos presentan discontinuidades, como se anticip\'o en la Secci\'on~\ref{sec:ch5_continuidad}.
+
+%------------------------------------------------------------------------------
+\section{Cierre del cap\'itulo}\label{sec:ch5_cierre}
+%------------------------------------------------------------------------------
+
+\begin{destacado}[En s\'intesis.]
+El problema~\eqref{eq:ch5_nlp} produce, para cada punto de operaci\'on, un patr\'on multipolar que minimiza las p\'erdidas del T-Type cumpliendo IEEE~519 con la TDD en su l\'imite. Gracias a la formulaci\'on continua, la tabla completa se obtiene con un solver local en alrededor de 45 minutos. Sin embargo, la tabla solo contiene soluciones en puntos discretos y para una red sin distorsi\'on: entre nodos, o cuando la tensi\'on de red contiene arm\'onicos de fondo, el patr\'on almacenado deja de ser \'optimo y puede incluso violar los l\'imites. El Cap\'itulo~\ref{ch6} desarrolla el optimizador que corrige el patr\'on en l\'inea para enfrentar estas situaciones.
+\end{destacado}

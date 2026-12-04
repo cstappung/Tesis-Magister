@@ -1,0 +1,238 @@
+% ============================================================================
+% CAPITULO 3 - FORMULACION CONTINUA DEL PATRON MULTIPOLAR
+% ============================================================================
+
+Un patr\'on multipolar es, a primera vista, un objeto combinatorio: una secuencia de saltos hacia arriba y hacia abajo cuyo orden importa tanto como su ubicaci\'on. Este cap\'itulo lo convierte en una variable de optimizaci\'on continua, sin perder ninguna de las restricciones f\'isicas del convertidor. El orden de la exposici\'on sigue el de las decisiones de modelado: tras fijar la notaci\'on del patr\'on (Secci\'on~\ref{sec:ch3_descripcion}), se elige su simetr\'ia (Secci\'on~\ref{sec:ch3_simetria}); luego se escriben los coeficientes de Fourier en funci\'on del \'angulo virtual, lo que elimina la variable entera del sentido de cada transici\'on (Secci\'on~\ref{sec:ch3_virtual}); a continuaci\'on se reemplaza la restricci\'on entera de nivel por desigualdades lineales en los \'angulos (Secci\'on~\ref{sec:ch3_niveles}); y finalmente se describe el filtro LCL que pondera cada arm\'onico seg\'un su efecto en la corriente de red y se define la TDD que se usar\'a en el resto de la tesis (Secci\'on~\ref{sec:ch3_lcl}). El resultado es una descripci\'on del patr\'on que contiene solo variables continuas y restricciones lineales, sobre la que el Cap\'itulo~\ref{ch4} construye el modelo de p\'erdidas.
+
+%------------------------------------------------------------------------------
+\section{Descripci\'on del patr\'on de pulsos}\label{sec:ch3_descripcion}
+%------------------------------------------------------------------------------
+
+Sea $\theta$ el \'angulo el\'ectrico de la fundamental y $u(\theta)\in\{-1,0,+1\}$ el nivel normalizado de la tensi\'on de una rama respecto del punto medio del enlace, de modo que la tensi\'on de rama es $(\Vdc/2)\,u(\theta)$. Un patr\'on de pulsos es una funci\'on $u(\theta)$ constante a tramos y $2\pi$-peri\'odica. Queda completamente descrito por los \'angulos $\alpha_i$ en que ocurren las transiciones y por el sentido de cada una, $\Delta u_i = u(\alpha_i^+) - u(\alpha_i^-)$. Como solo se admiten transiciones entre niveles adyacentes, $\Delta u_i\in\{-1,+1\}$.
+
+El patr\'on se aplica igual en las tres fases, desplazado $\pm 2\pi/3$, de modo que basta describir una fase. El n\'umero de pulsos por semiciclo, $d$, fija la frecuencia de conmutaci\'on por dispositivo, $\fsw = d\,f_1$. En el caso de estudio, $d=19$ y $f_1=\SI{50}{\hertz}$, lo que da $\fsw=\SI{950}{\hertz}$.
+
+%------------------------------------------------------------------------------
+\section{Elecci\'on de la simetr\'ia}\label{sec:ch3_simetria}
+%------------------------------------------------------------------------------
+
+Se adopta la simetr\'ia de media onda,
+\begin{equation}
+  u(\theta+\pi) = -u(\theta),
+  \label{eq:ch3_hws}
+\end{equation}
+en lugar de la simetr\'ia de cuarto de onda. Tres argumentos sustentan la elecci\'on.
+
+\begin{enumerate}
+  \item \textbf{Espacio de b\'usqueda.} QWS agrega a~\eqref{eq:ch3_hws} la simetr\'ia respecto de $\theta=\pi/2$, $u(\pi-\theta)=u(\theta)$, lo que restringe el espacio de b\'usqueda e impide alcanzar las soluciones multipolares de menor distorsi\'on reportadas en \citeA{Birth2020Generalized}.
+  \item \textbf{Fase de los arm\'onicos.} Bajo QWS los coeficientes en coseno se anulan y la fase de cada arm\'onico queda fija. Bajo HWS ambos coeficientes, seno y coseno, son libres, lo que es indispensable para generar componentes de fase arbitraria y, con ellas, compensar arm\'onicos de red cuya fase no se conoce de antemano (Cap\'itulo~\ref{ch6}).
+  \item \textbf{Componente continua.} La alternativa sin ninguna simetr\'ia, la de onda completa, se descarta porque admite una componente continua en la tensi\'on de salida, lo que comprometer\'ia el balance del punto medio O del enlace.
+\end{enumerate}
+
+La Tabla~\ref{tab:ch3_simetrias} resume la comparaci\'on.
+
+\begin{table}[tb]
+  \centering
+  \caption[Comparaci\'on de las simetr\'ias del patr\'on]{Comparaci\'on de las simetr\'ias del patr\'on de pulsos.}
+  \label{tab:ch3_simetrias}
+  \small
+  \begin{tabular}{lccc}
+    \toprule
+    & QWS & HWS & Onda completa \\
+    \midrule
+    \'Angulos a determinar & $d$ & $2d$ & todos los del per\'iodo \\
+    Arm\'onicos pares & nulos & nulos & libres \\
+    Fase de los arm\'onicos & fija & libre & libre \\
+    Componente continua & nula & nula & posible \\
+    Compensaci\'on de arm\'onicos de red & no & s\'i & s\'i \\
+    \rowcolor{acento!8} Elecci\'on de esta tesis & & $\checkmark$ & \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+La \'unica desventaja de HWS es que duplica el n\'umero de variables respecto de QWS: hay que determinar $2d$ \'angulos en lugar de $d$. Esta desventaja no altera la estructura del problema ni introduce restricciones adicionales. Una consecuencia inmediata de~\eqref{eq:ch3_hws} es que todos los arm\'onicos pares del patr\'on se anulan id\'enticamente, de modo que la tensi\'on de salida solo contiene arm\'onicos impares.
+
+%------------------------------------------------------------------------------
+\section{\'Angulo virtual y coeficientes de Fourier}\label{sec:ch3_virtual}
+%------------------------------------------------------------------------------
+
+\subsection{Formulaci\'on con variables enteras}
+
+La formulaci\'on habitual describe el semiciclo $[0,\pi)$ mediante los \'angulos continuos $\alpha_i$ y los sentidos enteros $\Delta u_i\in\{-1,+1\}$, o equivalentemente mediante los niveles $u_i\in\{-1,0,1\}$ que el patr\'on toma entre transiciones. El problema de optimizaci\'on que resulta es mixto entero, de dif\'icil soluci\'on: un solver local no puede derivar respecto de una variable entera, y una b\'usqueda combinatoria sobre los sentidos de $2d$ transiciones crece exponencialmente con $d$.
+
+\subsection{Definici\'on del \'angulo virtual}
+
+El \'angulo virtual \cite{PerezBasante2019Universal} codifica el sentido de cada transici\'on en su posici\'on:
+\begin{equation}
+  \gamma_i = \alpha_i + \frac{1-\Delta u_i}{2}\,\pi .
+  \label{eq:ch3_virtual}
+\end{equation}
+Una transici\'on ascendente ($\Delta u_i=+1$) conserva su \'angulo, $\gamma_i=\alpha_i\in[0,\pi)$, mientras que una descendente ($\Delta u_i=-1$) se desplaza medio per\'iodo, $\gamma_i=\alpha_i+\pi\in[\pi,2\pi)$. La regla inversa es inmediata: el sentido de la transici\'on es positivo si $\gamma_i<\pi$ y negativo si $\gamma_i\ge\pi$, y el instante real de la transici\'on es $\gamma_i$ o $\gamma_i-\pi$, respectivamente. El patr\'on queda as\'i descrito por un \'unico vector continuo $\bgam = [\gamma_1,\,\dots,\,\gamma_{2d}]^T \in \mathbb{R}^{2d}$. La Figura~\ref{fig:ch3_virtual} ilustra la correspondencia para un semiciclo con tres transiciones de cada sentido: los ascensos permanecen en $[0,\pi)$ y los descensos se trasladan a $[\pi,2\pi)$.
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_angulo_virtual.pdf}
+  \caption[Correspondencia entre \'angulos reales y virtuales]{Correspondencia entre los \'angulos reales $\alpha_i$ de un semiciclo y los \'angulos virtuales $\gamma_i$. Los ascensos ($\blacktriangle$) conservan su posici\'on; los descensos ($\blacktriangledown$) se desplazan medio per\'iodo, de modo que el sentido de cada transici\'on queda codificado en su posici\'on. Ejemplo ilustrativo.}
+  \label{fig:ch3_virtual}
+\end{figure}
+
+\subsection{Coeficientes de Fourier}
+
+Se escribe la serie de Fourier del nivel normalizado como
+\begin{equation}
+  u(\theta) = \sum_{n\ \text{impar}} \big( a_n \cos(n\theta) + b_n \sin(n\theta) \big).
+  \label{eq:ch3_serie}
+\end{equation}
+Bajo HWS los coeficientes de los arm\'onicos impares pueden calcularse sobre medio per\'iodo. Integrando el patr\'on escal\'on por escal\'on (Anexo~\ref{apA}) se obtiene
+\begin{equation}
+  a_n = -\frac{2}{n\pi}\sum_{i=1}^{2d}\Delta u_i \sin(n\alpha_i),\qquad
+  b_n = \frac{2}{n\pi}\sum_{i=1}^{2d}\Delta u_i \cos(n\alpha_i).
+  \label{eq:ch3_fourier_alpha}
+\end{equation}
+Para $n$ impar se cumple $\sin(n(\alpha+\pi))=-\sin(n\alpha)$ y $\cos(n(\alpha+\pi))=-\cos(n\alpha)$, de modo que el producto $\Delta u_i\sin(n\alpha_i)$ es exactamente $\sin(n\gamma_i)$, y an\'alogamente para el coseno. Los coeficientes se reducen a
+\begin{equation}
+  a_n = -\frac{2}{n\pi}\sum_{i=1}^{2d}\sin(n\gamma_i),\qquad
+  b_n = \frac{2}{n\pi}\sum_{i=1}^{2d}\cos(n\gamma_i),
+  \label{eq:ch3_fourier}
+\end{equation}
+expresiones libres de variables enteras. Conviene advertir que~\eqref{eq:ch3_fourier} solo representa el patr\'on para $n$ impar: evaluada en un $n$ par entrega un valor no nulo que la forma de onda real no tiene, porque sus arm\'onicos pares se anulan por~\eqref{eq:ch3_hws}. Por eso en esta tesis solo se eval\'ua en los \'ordenes de $\Nset$, definidos en~\eqref{eq:ch3_N}. La variable $\Delta u_i$ ha desaparecido y el problema se vuelve no lineal continuo, apto para solvers locales basados en gradiente. Las derivadas de~\eqref{eq:ch3_fourier} respecto de cada \'angulo son, adem\'as, inmediatas, y se usar\'an en el Cap\'itulo~\ref{ch6}.
+
+La amplitud del arm\'onico $n$ de la tensi\'on de salida es
+\begin{equation}
+  \hat v_n = \frac{\Vdc}{2}\sqrt{a_n^2 + b_n^2}.
+  \label{eq:ch3_vn}
+\end{equation}
+Con la convenci\'on de~\eqref{eq:ch3_serie}, una fundamental de fase nula respecto de la referencia corresponde a $a_1=0$ y $b_1=M$, donde $M=\hat v_1/(\Vdc/2)\in[0,\,4/\pi]$ es el \'indice de modulaci\'on. Estas dos igualdades fijan la amplitud y la fase de la fundamental y son las restricciones de igualdad del problema de optimizaci\'on.
+
+%------------------------------------------------------------------------------
+\section{Restricciones lineales de nivel}\label{sec:ch3_niveles}
+%------------------------------------------------------------------------------
+
+\subsection{La restricci\'on entera residual}
+
+El \'angulo virtual elimina la variable entera de los coeficientes de Fourier, pero no garantiza por s\'i solo que el patr\'on permanezca dentro de los tres niveles disponibles. Una secuencia de dos transiciones ascendentes consecutivas llevar\'ia la salida de $0$ a $+2$, un nivel que el convertidor no puede producir. Incluso con el \'angulo virtual, el modelo de \citeA{Koukoula2024Junction} retiene por ello una restricci\'on entera de nivel, $-1\le u_i\le 1$, sobre los niveles reconstruidos a partir de los \'angulos, lo que obliga a reconstruir las posiciones de conmutaci\'on en cada iteraci\'on del solver.
+
+\subsection{Ordenamiento de los \'angulos}
+
+Para eliminar esa restricci\'on se ordenan primero los \'angulos por semiciclo virtual:
+\begin{align}
+  0 \le \gamma_1 \le \gamma_2 \le \dots \le \gamma_d \le \pi, \label{eq:ch3_orden1}\\
+  \pi \le \gamma_{d+1} \le \gamma_{d+2} \le \dots \le \gamma_{2d} \le 2\pi. \label{eq:ch3_orden2}
+\end{align}
+Los primeros $d$ \'angulos son, entonces, las transiciones ascendentes en orden cronol\'ogico, y los \'ultimos $d$, las descendentes, tambi\'en en orden cronol\'ogico una vez restado $\pi$. Que haya exactamente $d$ transiciones de cada sentido asegura que el nivel al final del semiciclo sea igual al del inicio; junto con~\eqref{eq:ch3_hws}, que exige que el nivel al inicio del segundo semiciclo sea el opuesto, y en ausencia de una transici\'on exactamente en $\theta=\pi$, esto implica que el patr\'on parte de $u=0$ en $\theta=0$. En la etapa en tiempo real, adem\'as, $\gamma_d$ y $\gamma_{d+1}$ se mantienen separados de $\pi$ en al menos $\epsep/2$ (Secci\'on~\ref{sec:ch3_sep}), lo que elimina la ambig\"uedad de un \'angulo ubicado exactamente en $\pi$. % fuente: implementacion RT del autor; no esta explicito en el paper.
+
+\subsection{Desigualdades de nivel}
+
+Con este ordenamiento, el nivel en cualquier instante es el n\'umero de transiciones ascendentes ocurridas hasta ese instante menos el n\'umero de descendentes. Mantener $u\le 1$ equivale a exigir que entre dos ascensos consecutivos haya al menos un descenso, es decir, que el $i$-\'esimo descenso ocurra antes del $(i+1)$-\'esimo ascenso. Mantener $u\ge -1$ equivale a la condici\'on sim\'etrica: el $(i+1)$-\'esimo descenso debe ocurrir despu\'es del $i$-\'esimo ascenso. Dicho de otro modo, si $A(\theta)$ y $D(\theta)$ cuentan los ascensos y descensos ocurridos hasta $\theta$, el nivel es $u=A-D$, y las dos escaleras deben mantenerse a distancia de a lo sumo uno (Figura~\ref{fig:ch3_contadores}). En t\'erminos de \'angulos virtuales,
+\begin{subequations}\label{eq:ch3_niveles}
+\begin{align}
+  \gamma_{i+d} - \pi &\le \gamma_{i+1}, & i&=1,\dots,d-1, \label{eq:ch3_nivel_max}\\
+  \gamma_i &\le \gamma_{i+d+1} - \pi,   & i&=1,\dots,d-1. \label{eq:ch3_nivel_min}
+\end{align}
+\end{subequations}
+La desigualdad~\eqref{eq:ch3_nivel_max} impide superar el nivel m\'aximo y~\eqref{eq:ch3_nivel_min} impide bajar del m\'inimo. En el ejemplo infactible de la Figura~\ref{fig:ch3_contadores}, el segundo descenso ocurre despu\'es del tercer ascenso, se viola~\eqref{eq:ch3_nivel_max} con $i=2$ y el nivel alcanza $+2$.
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_contadores.pdf}
+  \caption[Contadores de transiciones y desigualdades de nivel]{Nivel $u(\theta)$ (arriba) y contadores de ascensos $A(\theta)$ y descensos $D(\theta)$ (abajo) en el primer semiciclo de dos patrones con $d=4$. Izquierda: patr\'on factible, con un pulso de nivel $-1$; las escaleras nunca se separan en m\'as de una unidad. Derecha: al adelantar el tercer ascenso respecto del segundo descenso se viola~\eqref{eq:ch3_nivel_max} y el nivel alcanza $+2$ (franja sombreada). Ejemplo ilustrativo.}
+  \label{fig:ch3_contadores}
+\end{figure} Junto con~\eqref{eq:ch3_orden1}--\eqref{eq:ch3_orden2}, el conjunto factible queda descrito exclusivamente por restricciones lineales en $\bgam$: un poliedro. La restricci\'on entera ha desaparecido y el solver ya no necesita reconstruir los niveles en cada iteraci\'on.
+
+\subsection{Interpretaci\'on en t\'erminos de pulsos}
+
+Las desigualdades~\eqref{eq:ch3_niveles} admiten una lectura geom\'etrica que ser\'a \'util en el Cap\'itulo~\ref{ch4}. Los \'angulos se agrupan en pares $(\gamma_i,\gamma_{i+d})$, $i=1,\dots,d$. Cada par delimita un pulso cuyos bordes son $\gamma_i$ y $\gamma_{i+d}-\pi$ (Figura~\ref{fig:ch3_patron}). Si $\gamma_i<\gamma_{i+d}-\pi$, el ascenso precede al descenso y el pulso es de nivel $+1$; si ocurre lo contrario, el descenso precede al ascenso y el pulso es de nivel $-1$. Esta segunda posibilidad es la que caracteriza a la modulaci\'on multipolar: pulsos negativos dentro del semiciclo positivo. Las desigualdades de nivel garantizan que los pulsos no se solapen, y el ordenamiento, que se sucedan en orden.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.7\textwidth]{figures/fig_patron_d5.pdf}
+  \caption[Patr\'on multipolar con $d=5$ en el primer semiciclo]{Patr\'on multipolar con $d=5$ en el primer semiciclo. En azul, los \'angulos de apertura $\gamma_i$; en rojo, los de cierre $\gamma_{i+d}-\pi$. El primer y el \'ultimo pulso son de nivel $-1$ dentro del semiciclo positivo.}
+  \label{fig:ch3_patron}
+\end{figure}
+
+\subsection{Separaci\'on m\'inima}\label{sec:ch3_sep}
+
+Las desigualdades de ordenamiento~\eqref{eq:ch3_orden1}--\eqref{eq:ch3_orden2} admiten igualdad. Si dos transiciones consecutivas del mismo sentido coinciden, el intervalo en el nivel $0$ entre un pulso de nivel $+1$ y uno de nivel $-1$ tiene ancho nulo, lo que equivale a una transici\'on directa entre $+1$ y $-1$; el convertidor no debe realizarla, porque obligar\'ia a conmutar bajo la tensi\'on completa del enlace. Por eso, en la etapa en tiempo real (Cap\'itulo~\ref{ch6}) estas desigualdades se estrechan con una separaci\'on m\'inima $\epsep = \ang{0.2}$ entre instantes de conmutaci\'on consecutivos. La igualdad en~\eqref{eq:ch3_niveles}, en cambio, solo produce una muesca de ancho nulo entre pulsos de igual polaridad, sin transiciones directas entre $\pm1$. Con el mismo prop\'osito, $\gamma_d$ y $\gamma_{d+1}$ se mantienen separados de $\pi$ en al menos $\epsep/2$.
+
+Un fen\'omeno distinto es el pulso de ancho nulo, $\gamma_i=\gamma_{i+d}-\pi$. Ese caso no est\'a restringido por ninguna de las desigualdades anteriores, porque los dos bordes de un mismo pulso pertenecen a familias distintas de \'angulos; no produce transiciones prohibidas, pero s\'i un punto en que el pulso cambia de polaridad, lo que tiene consecuencias para el modelo de p\'erdidas (Secci\'on~\ref{sec:ch4_propiedades}).
+
+\begin{destacado}[Conjunto factible.]
+Re\'uniendo las Secciones~\ref{sec:ch3_virtual} y~\ref{sec:ch3_niveles}, un vector $\bgam\in\mathbb{R}^{2d}$ describe un patr\'on de tres niveles con simetr\'ia de media onda y \'indice de modulaci\'on $M$ si y solo si cumple
+\begin{itemize}[nosep,leftmargin=*]
+  \item el ordenamiento~\eqref{eq:ch3_orden1}--\eqref{eq:ch3_orden2};
+  \item las desigualdades de nivel~\eqref{eq:ch3_nivel_max}--\eqref{eq:ch3_nivel_min};
+  \item las igualdades de la fundamental $a_1(\bgam)=0$ y $b_1(\bgam)=M$, con~\eqref{eq:ch3_fourier}.
+\end{itemize}
+Las dos primeras familias son lineales; solo las igualdades de la fundamental son no lineales. A este conjunto se agregan, en el Cap\'itulo~\ref{ch5}, los l\'imites de IEEE~519.
+\end{destacado}
+
+%------------------------------------------------------------------------------
+\section{Filtro LCL y ponderaci\'on arm\'onica}\label{sec:ch3_lcl}
+%------------------------------------------------------------------------------
+
+\subsection{Elecci\'on de la frecuencia de resonancia}
+
+Los par\'ametros del filtro se resumen en la Tabla~\ref{tab:ch3_parametros}. Con $L_1=L_2=\SI{1}{\milli\henry}$ y $C=\SI{46}{\micro\farad}$, la expresi\'on~\eqref{eq:ch2_fres} da $\fres\approx\SI{1050}{\hertz}$, es decir, el arm\'onico 21. La ubicaci\'on no es casual. Al ser un m\'ultiplo de tres, el arm\'onico 21 no circula por las corrientes de l\'inea de una conexi\'on de tres hilos, y sus vecinos pares, el 20 y el 22, son anulados por la simetr\'ia de media onda. La resonancia queda as\'i en un ``hueco'' del espectro de corriente. Los arm\'onicos 19 y 23, sin embargo, est\'an lo bastante cerca de la resonancia como para ser amplificados por el filtro, lo que los convierte en los \'ordenes m\'as restrictivos del dise\~no. La Figura~\ref{fig:ch3_gn} lo muestra con la ganancia ideal del filtro, calculada con los par\'ametros de la Tabla~\ref{tab:ch3_parametros}: los \'ordenes 19 y 23 son los de mayor ganancia entre los arm\'onicos de $\Nset$ distintos de la fundamental, con $|g_{19}|$ claramente por encima de $|g_5|$, y el 21, donde la ganancia ideal diverge, no circula por las corrientes de l\'inea.
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_lcl_gn.pdf}
+  \caption[Ganancia del filtro LCL por orden arm\'onico]{Ganancia ideal $|g_n|$ del filtro LCL entre la tensi\'on del convertidor y la corriente de red, con $L_1=L_2=\SI{1}{\milli\henry}$ y $C=\SI{46}{\micro\farad}$, sin amortiguamiento ni impedancia de red. La l\'inea discontinua marca la resonancia en el orden 21.}
+  \label{fig:ch3_gn}
+\end{figure}
+% TODO: confirmar que g_n usado en la optimizacion coincide con este modelo ideal (sin resistencias ni impedancia de red); si no, regenerar la figura con el modelo usado.
+
+El condensador se eligi\'o tan peque\~no como fue posible, para minimizar la potencia reactiva que inyecta a frecuencia fundamental, y se eligi\'o $L_1=L_2$, que minimiza la inductancia total para $C$ y $\fres$ dados y, con ella, el volumen del filtro. % TODO: si se dispone del procedimiento de dise\~no del LCL (por ejemplo, el criterio de rizado usado para fijar C), incluirlo aqui o en un apendice.
+
+\begin{table}[t]
+  \centering
+  \caption{Par\'ametros del sistema considerado.}
+  \label{tab:ch3_parametros}
+  \begin{tabular}{llr}
+    \toprule
+    Par\'ametro & S\'imbolo & Valor \\
+    \midrule
+    \multicolumn{3}{l}{\textit{Convertidor}} \\
+    \quad Potencia nominal & $P_{\mathrm{nom}}$ & \SI{10}{\kilo\watt} \\
+    \quad Tensi\'on del enlace de continua & $\Vdc$ & \SI{750}{\volt} \\
+    \quad Pulsos por semiciclo & $d$ & 19 \\
+    \quad Frecuencia de conmutaci\'on por dispositivo & $\fsw$ & \SI{950}{\hertz} \\
+    \quad M\'odulo SiC T-Type & & CHB011M12GM4T \\
+    \addlinespace
+    \multicolumn{3}{l}{\textit{Filtro LCL}} \\
+    \quad Inductancias & $L_1=L_2$ & \SI{1}{\milli\henry} \\
+    \quad Condensador & $C$ & \SI{46}{\micro\farad} \\
+    \quad Frecuencia de resonancia & $\fres$ & \SI{1050}{\hertz} \\
+    \addlinespace
+    \multicolumn{3}{l}{\textit{Red y requisitos}} \\
+    \quad Tensi\'on de red (l\'inea, eficaz) & $V_{LL}$ & \SI{400}{\volt} \\
+    \quad Frecuencia fundamental & $f_1$ & \SI{50}{\hertz} \\
+    \quad Corriente nominal (amplitud) & $\Inom$ & \SI{20}{\ampere} \\
+    \quad L\'imite regulatorio de TDD & --- & 5\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Distorsi\'on de demanda total de la corriente}
+
+Sea $g_n$ la funci\'on de transferencia del filtro LCL desde la tensi\'on del convertidor hasta la corriente de red, evaluada en el arm\'onico $n$. La amplitud del arm\'onico $n$ de la corriente de red es $\hat v_n\,g_n$, y la TDD, normalizada respecto de la amplitud nominal $\Inom$, es
+\begin{equation}
+  \ITDD = \frac{100\%}{\Inom}\sqrt{\sum_{n\in\Nset,\, n\ge5}\big(\hat v_n\,g_n\big)^2},
+  \label{eq:ch3_tdd}
+\end{equation}
+donde
+\begin{equation}
+  \Nset = \{1, 5, 7, 11, 13, \dots, 49\}
+  \label{eq:ch3_N}
+\end{equation}
+es el conjunto de \'ordenes impares no m\'ultiplos de tres menores que 50. Como numerador y denominador de~\eqref{eq:ch3_tdd} son amplitudes, el cociente coincide con el de valores eficaces que usa IEEE~519; con $\Inom=\SI{20}{\ampere}$ de amplitud, el punto nominal $I_d=\SI{20}{\ampere}$ entrega $P_{\mathrm{out}}=\tfrac32\,(400\sqrt{2/3})\cdot 20\approx\SI{9.8}{\kilo\watt}$, en acuerdo con el valor nominal del prototipo. Los m\'ultiplos de tres se excluyen porque no circulan por las corrientes de l\'inea de la conexi\'on de tres hilos, y el l\'imite superior corresponde al orden hasta el cual IEEE~519 acota la distorsi\'on. El conjunto contiene $N_h=17$ \'ordenes, incluida la fundamental.
+
+La expresi\'on~\eqref{eq:ch3_tdd} hace expl\'icito el papel del filtro: no todos los arm\'onicos de tensi\'on cuestan lo mismo. Un arm\'onico de tensi\'on de orden bajo o cercano a la resonancia produce mucha corriente; uno de orden alto, lejos de la resonancia, casi nada. Al ponderar el espectro con $g_n$, el optimizador concentra el contenido arm\'onico inevitable del patr\'on donde el filtro lo aten\'ua mejor.
+
+%------------------------------------------------------------------------------
+\section{Cierre del cap\'itulo}\label{sec:ch3_cierre}
+%------------------------------------------------------------------------------
+
+\begin{destacado}[En s\'intesis.]
+El patr\'on multipolar con simetr\'ia de media onda queda descrito por el vector continuo $\bgam\in\mathbb{R}^{2d}$; sus coeficientes de Fourier~\eqref{eq:ch3_fourier} son funciones suaves de $\bgam$; las restricciones de nivel~\eqref{eq:ch3_niveles} y de ordenamiento~\eqref{eq:ch3_orden1}--\eqref{eq:ch3_orden2} son lineales; y la calidad de la corriente se mide con la TDD~\eqref{eq:ch3_tdd}, que incorpora el filtro LCL. Ninguna de estas piezas contiene variables enteras. Lo que falta para plantear el problema de optimizaci\'on es la funci\'on objetivo: las p\'erdidas del convertidor, expresadas sobre la misma variable $\bgam$. Ese es el contenido del Cap\'itulo~\ref{ch4}.
+\end{destacado}
