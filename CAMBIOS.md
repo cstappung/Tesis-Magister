@@ -89,3 +89,10 @@ Hay copias de respaldo de cada paso en el scratchpad de la sesión (`backup_r2` 
 - Cap. 7: significado del triangulo y el circulo; ahorro con compensacion atribuido al menor rizado.
 - Cap. 8: tiempo de ejecucion en la tabla de objetivos; nuevas lineas de trabajo futuro.
 - PENDIENTES.md regenerado: 30 pendientes.
+
+## Cap. 1 según los comentarios del lector (P01 a P15) y el informe de avance
+
+- P01–P15: redacción revisada. Se quitaron los dos puntos como conector, se cambió "interfaz" por "convertidores" y se agregó la SHE al hilo de la modulación programada. Se aclaró que el OPP clásico (que solo minimiza la distorsión) es el que ignora las pérdidas. La motivación (1.1) se amplió: el T-Type destaca a baja frecuencia y el NPC a alta; las pérdidas de conmutación se igualan con transiciones de un nivel; las familias de modulación se explican con más detalle; el multipolar se presenta como un medio. También se agregó la corrección del patrón conservando las bajas pérdidas.
+- 1.2: párrafo de entrada más largo. El ángulo virtual pasó al punto (ii), que ahora dice que la restricción entera impide usar solvers locales y el tiempo real. Los dispositivos se describen como IGBT e IGCT. El punto (iii) se reordenó según el paper (las LUT inmanejables motivan las alternativas en línea, y Tsekouras trabaja con redes distorsionadas pero no minimiza pérdidas). El enunciado del problema ya no habla del período de control.
+- Hipótesis, objetivo general y OE1–OE5 tomados del informe de avance, con su criterio de cumplimiento y referencias a capítulos.
+- Cap. 8: el contraste con la hipótesis usa el nuevo criterio, y la tabla de trazabilidad usa los nuevos OE. Cap. 7: se ajustó la referencia a la hipótesis.
