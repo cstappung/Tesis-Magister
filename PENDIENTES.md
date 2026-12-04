@@ -64,14 +64,11 @@ Generado automaticamente desde los comentarios `% TODO` y `\todo{}` del codigo L
 - [capitulos/cap6_tiemporeal.tex:20](capitulos/cap6_tiemporeal.tex#L20) describir el modelo de estado del observador (oscilador por arm\'onico), sus matrices de covarianza y su sintonizaci\'on.
 - [capitulos/cap6_tiemporeal.tex:38](capitulos/cap6_tiemporeal.tex#L38) indicar el tiempo de ejecucion medido por iteracion en el OP4510 y la ocupacion del periodo de control.
 - [capitulos/cap6_tiemporeal.tex:113](capitulos/cap6_tiemporeal.tex#L113) precisar la normalizacion de g_c,n (a diferencia de q_n, este peso no lleva el factor V_dc/2).
-- [capitulos/cap6_tiemporeal.tex:228](capitulos/cap6_tiemporeal.tex#L228) indicar el numero de correcciones de Newton por muestra.
 - [capitulos/cap6_tiemporeal.tex:240](capitulos/cap6_tiemporeal.tex#L240) incluir el conteo de operaciones o el tiempo medido por etapa del Algoritmo 1.
-- [capitulos/cap6_tiemporeal.tex:265](capitulos/cap6_tiemporeal.tex#L265) indicar la cota del factor de actualizacion.
 - [capitulos/cap6_tiemporeal.tex:267](capitulos/cap6_tiemporeal.tex#L267) agregar una referencia de optimizacion para las condiciones KKT y para los metodos de penalizacion adaptativa.
-- [capitulos/cap6_tiemporeal.tex:272](capitulos/cap6_tiemporeal.tex#L272) indicar si la correccion de Newton de la fundamental por muestra respeta tambien el poliedro (p. ej., con la misma fraccion de frontera).
-- [capitulos/cap6_tiemporeal.tex:273](capitulos/cap6_tiemporeal.tex#L273) indicar el ancho de la caja en torno a la semilla y el radio de la region de confianza.
-- [capitulos/cap6_tiemporeal.tex:279](capitulos/cap6_tiemporeal.tex#L279) indicar los umbrales y contadores usados en cada criterio.
-- [capitulos/cap6_tiemporeal.tex:280](capitulos/cap6_tiemporeal.tex#L280) cuantificar la frecuencia de reinicializaciones en operacion y la magnitud del transitorio.
+- [capitulos/cap6_tiemporeal.tex:272](capitulos/cap6_tiemporeal.tex#L272) indicar el radio de la region de confianza (DG_MAX, fijado por el resto de Taylor con LIN_FRAC = 0.7).
+- [capitulos/cap6_tiemporeal.tex:281](capitulos/cap6_tiemporeal.tex#L281) indicar los umbrales y contadores usados en cada criterio.
+- [capitulos/cap6_tiemporeal.tex:282](capitulos/cap6_tiemporeal.tex#L282) cuantificar la frecuencia de reinicializaciones en operacion y la magnitud del transitorio.
 
 ## capitulos/cap7_resultados.tex
 
@@ -81,11 +78,10 @@ Generado automaticamente desde los comentarios `% TODO` y `\todo{}` del codigo L
 - [capitulos/cap7_resultados.tex:108](capitulos/cap7_resultados.tex#L108) indicar el significado del triangulo y del circulo de la figura (no se explica en el paper).
 - [capitulos/cap7_resultados.tex:119](capitulos/cap7_resultados.tex#L119) cuantificar P_sw,0 frente a la parte dependiente de la corriente.
 - [capitulos/cap7_resultados.tex:135](capitulos/cap7_resultados.tex#L135) confirmar el significado de los circulos punteados en I_d < 0 de las Figs. 8-9 del paper.
-- [capitulos/cap7_resultados.tex:186](capitulos/cap7_resultados.tex#L186) comentar por que la razon medida (1.5) queda bajo el rango simulado (1.6-2.3): banda de medicion (> 2 kHz), RT-OPP frente a OPP, u otra causa.
-- [capitulos/cap7_resultados.tex:202](capitulos/cap7_resultados.tex#L202) cuantificar la incertidumbre de la medicion diferencial de perdidas; con ahorros medidos de 0.5 W en baja carga, condiciona la afirmacion de menores perdidas en todos los puntos.
-- [capitulos/cap7_resultados.tex:218](capitulos/cap7_resultados.tex#L218) si se dispone, agregar trazas de convergencia del optimizador (TDD, pesos kappa_n y perdidas modeladas por iteracion) y evidencia de reinicializaciones.
-- [capitulos/cap7_resultados.tex:235](capitulos/cap7_resultados.tex#L235) confirmar esta explicacion (por ejemplo, con la corriente eficaz medida con y sin compensacion) y estimar la incertidumbre de la diferencia de 0.83 W.
-- [capitulos/cap7_resultados.tex:281](capitulos/cap7_resultados.tex#L281) si se dispone de resultados adicionales (por ejemplo, transitorios ante escalones de referencia de potencia, cambio de celda de phi con reinicializacion, o tiempo de ejecucion del optimizador), agregarlos aqui; no estan en el paper.
+- [capitulos/cap7_resultados.tex:201](capitulos/cap7_resultados.tex#L201) cuantificar la incertidumbre de la medicion diferencial de perdidas; con ahorros medidos de 0.5 W en baja carga, condiciona la afirmacion de menores perdidas en todos los puntos.
+- [capitulos/cap7_resultados.tex:217](capitulos/cap7_resultados.tex#L217) si se dispone, agregar trazas de convergencia del optimizador (TDD, pesos kappa_n y perdidas modeladas por iteracion) y evidencia de reinicializaciones.
+- [capitulos/cap7_resultados.tex:233](capitulos/cap7_resultados.tex#L233) confirmar esta explicacion (por ejemplo, con la corriente eficaz medida con y sin compensacion) y estimar la incertidumbre de la diferencia de 0.83 W.
+- [capitulos/cap7_resultados.tex:279](capitulos/cap7_resultados.tex#L279) si se dispone de resultados adicionales (por ejemplo, transitorios ante escalones de referencia de potencia, cambio de celda de phi con reinicializacion, o tiempo de ejecucion del optimizador), agregarlos aqui; no estan en el paper.
 
 ## capitulos/cap8_conclusiones.tex
 
