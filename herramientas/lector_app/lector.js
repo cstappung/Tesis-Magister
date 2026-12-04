@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var L = window.LECTOR, B = L.bloques;
-  var CLAVE = 'lector_tesis_cap' + L.capitulo;
+  var CLAVE = 'lector_tesis_cap' + L.capitulo + (L.version ? '_' + L.version : '');
   var MARCA = '=== DATOS PARA CLAUDE (no editar debajo de esta linea) ===';
   var st = { com: {}, actual: 0, voz: (L.voces[0] || {}).id || '', vel: '1', seguir: true };
   var hayStorage = true;
@@ -268,6 +268,7 @@
     var Lx = [], n = B.filter(function (b) { return revisado(b.id); }).length;
     Lx.push('COMENTARIOS DEL LECTOR - Capitulo ' + L.capitulo + ' (' + L.titulo + ')');
     Lx.push('Generado: ' + new Date().toLocaleString());
+    if (L.version) Lx.push('Version del lector: ' + L.version);
     Lx.push('Revisados: ' + n + ' de ' + B.length + ' parrafos');
     Lx.push('');
     var datos = { capitulo: L.capitulo, generado: new Date().toISOString(), parrafos: {} };
