@@ -1,0 +1,180 @@
+% ============================================================================
+% CAPITULO 2 - FUNDAMENTOS Y REVISION DE LA LITERATURA
+% ============================================================================
+
+Entre el transistor que conmuta y la corriente que llega a la red hay tres eslabones que condicionan cada decisi\'on de esta tesis: la topolog\'ia, el filtro y la norma. Este cap\'itulo los presenta y, con ellos como marco, sit\'ua el trabajo respecto de la literatura. El recorrido va desde el semiconductor hacia la red: primero el inversor T-Type y su funcionamiento por estados (Secci\'on~\ref{sec:ch2_ttype}), luego el filtro LCL que lo conecta a la red (Secci\'on~\ref{sec:ch2_lcl}) y la norma que fija la calidad exigida a la corriente (Secci\'on~\ref{sec:ch2_ieee519}). Con ese marco se revisan las familias de modulaci\'on (Secci\'on~\ref{sec:ch2_modulacion}), los patrones de pulsos \'optimos en particular (Secci\'on~\ref{sec:ch2_opp}) y los intentos de utilizarlos en l\'inea (Secci\'on~\ref{sec:ch2_enlinea}). El cap\'itulo cierra con una s\'intesis de la brecha que motiva el trabajo (Secci\'on~\ref{sec:ch2_brecha}).
+
+%------------------------------------------------------------------------------
+\section{El inversor T-Type de tres niveles}\label{sec:ch2_ttype}
+%------------------------------------------------------------------------------
+
+Cada rama del inversor T-Type de tres niveles se compone de cuatro interruptores (Figura~\ref{fig:ch2_ttype}). Los interruptores exteriores $S_1$ y $S_4$ conectan la salida de la rama con los polos positivo (P) y negativo (N) del enlace de continua, como en un medio puente convencional. Los interruptores interiores $S_2$ y $S_3$, conectados en antiserie, forman un interruptor bidireccional entre la salida y el punto medio (O) del enlace, definido por dos condensadores en serie. % TODO: agregar referencia general sobre la topologia T-Type (no esta en el paper base).
+La tensi\'on de salida de la rama respecto del punto medio puede tomar, por lo tanto, tres valores: $+\Vdc/2$, $0$ y $-\Vdc/2$, que en lo sucesivo se representan por el nivel normalizado $u\in\{-1,0,+1\}$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_ttype_estados.pdf}
+  \caption[Rama del inversor T-Type y sus tres estados de conducci\'on]{Rama del inversor T-Type de tres niveles y sus estados de conducci\'on P, O y N. En rojo se destaca el camino que sigue la corriente en cada estado.}
+  \label{fig:ch2_ttype}
+\end{figure}
+
+La Tabla~\ref{tab:ch2_estados} resume qu\'e dispositivos conducen en cada estado. En los estados P y N la corriente atraviesa un \'unico dispositivo, $S_1$ o $S_4$ respectivamente; en el estado O atraviesa la conexi\'on en serie de $S_2$ y $S_3$. Esta asimetr\'ia en el n\'umero de dispositivos en el camino de conducci\'on es la base del modelo de p\'erdidas de conducci\'on del Cap\'itulo~\ref{ch4}: si los cuatro dispositivos tienen la misma resistencia de conducci\'on, mientras la salida permanece en un nivel extremo la corriente encuentra la mitad de la resistencia que en el nivel cero.
+
+\begin{table}[t]
+  \centering
+  \caption{Estados de conducci\'on de una rama del inversor T-Type.}
+  \label{tab:ch2_estados}
+  \begin{tabular}{ccc}
+    \toprule
+    Estado & Nivel $u$ & Dispositivos en conducci\'on \\
+    \midrule
+    P & $+1$ & $S_1$ \\
+    O & $0$  & $S_2 + S_3$ \\
+    N & $-1$ & $S_4$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Frente al convertidor NPC, que tambi\'en produce tres niveles pero en el que la corriente atraviesa dos dispositivos en serie en los estados extremos, el T-Type tiene menos semiconductores en el camino de conducci\'on. A baja frecuencia de conmutaci\'on, donde la conducci\'on domina, esto se traduce en menores p\'erdidas totales \cite{Lee2015NPCTType,Alemi2014TType}. En contrapartida, $S_1$ y $S_4$ deben bloquear la tensi\'on completa del enlace. Como se argument\'o en la Secci\'on~\ref{sec:ch1_motivacion}, con un enlace de \SI{750}{\volt} y MOSFET de SiC de \SI{1.2}{\kilo\volt} esa exigencia se cumple con un \'unico dispositivo. Por otra parte, si la modulaci\'on se restringe a transiciones entre niveles adyacentes ($\pm1 \leftrightarrow 0$), todo dispositivo que conmuta lo hace bajo la mitad de la tensi\'on del enlace, $\Vdc/2$, la misma tensi\'on que conmuta un NPC. Esta restricci\'on, que en la formulaci\'on del Cap\'itulo~\ref{ch3} se impone expl\'icitamente, acerca las p\'erdidas de conmutaci\'on del T-Type a las del NPC y conserva su ventaja de conducci\'on.
+
+Los dispositivos empleados son MOSFET de SiC. Dos de sus propiedades se aprovechan en el modelado. La primera es que su ca\'ida de tensi\'on en conducci\'on es esencialmente resistiva, $v_T = \rds\, i$, lo que permite integrar anal\'iticamente la potencia disipada a lo largo de un pulso. La segunda es que la carga de recuperaci\'on inversa de su diodo es despreciable, de modo que las transiciones en las que el diodo antiparalelo ya conduce no aportan p\'erdidas apreciables. Ambas propiedades se usan en el Cap\'itulo~\ref{ch4}.
+
+%------------------------------------------------------------------------------
+\section{Conexi\'on a la red mediante un filtro LCL}\label{sec:ch2_lcl}
+%------------------------------------------------------------------------------
+
+La tensi\'on que sintetiza el inversor es una sucesi\'on de escalones; su contenido arm\'onico debe atenuarse antes de llegar a la red. El filtro LCL, formado por una inductancia del lado del convertidor $L_1$, un condensador en derivaci\'on $C$ y una inductancia del lado de la red $L_2$, act\'ua como interfaz entre ambos. Su atenuaci\'on de alta frecuencia es de tercer orden: para frecuencias por encima de la resonancia, la corriente de red decae aproximadamente como $1/n^3$ con el orden arm\'onico $n$, mientras que la corriente del lado del convertidor, que solo ve la inductancia $L_1$, decae como $1/n$. Esta diferencia reaparece en el Cap\'itulo~\ref{ch6}, donde el rizado del lado del convertidor se incorpora expl\'icitamente al optimizador. % TODO: agregar referencia general de dise\~no de filtros LCL (no esta en el paper base).
+
+El precio de esa atenuaci\'on es una resonancia, cuya frecuencia es
+\begin{equation}
+  \fres = \frac{1}{2\pi}\sqrt{\frac{L_1+L_2}{L_1 L_2 C}}.
+  \label{eq:ch2_fres}
+\end{equation}
+En torno a $\fres$ la ganancia del filtro entre la tensi\'on del convertidor y la corriente de red es mucho mayor que en el resto del espectro, de modo que los arm\'onicos de tensi\'on cercanos a la resonancia se amplifican en lugar de atenuarse. En un patr\'on programado de baja frecuencia, con pocas conmutaciones por per\'iodo, el contenido arm\'onico que el patr\'on no puede eliminar se reparte entre \'ordenes bajos y medios, y la ubicaci\'on de la resonancia pasa a determinar cu\'ales de ellos son m\'as dif\'iciles de mantener dentro de norma. Por esta raz\'on, en esta tesis la funci\'on de transferencia del filtro se incorpora directamente en el problema de optimizaci\'on, de modo que la distorsi\'on se minimiza sobre la corriente de red y no sobre la tensi\'on del convertidor \cite{Rahmanpour2023LCL}. La elecci\'on concreta de $\fres$ y sus consecuencias se discuten en la Secci\'on~\ref{sec:ch3_lcl}.
+
+%------------------------------------------------------------------------------
+\section{Requisitos de calidad de corriente: IEEE~519}\label{sec:ch2_ieee519}
+%------------------------------------------------------------------------------
+
+La norma IEEE~519 \cite{IEEE519} fija l\'imites a la distorsi\'on de la corriente que un usuario inyecta en el punto de conexi\'on com\'un. Los l\'imites se expresan en por ciento de la corriente de demanda m\'axima $I_L$, que en este trabajo se identifica con la corriente nominal del convertidor, $\Inom$, y dependen de la raz\'on de cortocircuito $I_{\mathrm{sc}}/I_L$ del punto de conexi\'on. La norma impone dos tipos de exigencia simult\'aneas:
+
+\begin{itemize}
+  \item un l\'imite global sobre la distorsi\'on de demanda total, definida como el valor eficaz de las componentes arm\'onicas de la corriente referido a $I_L$; y
+  \item l\'imites individuales para cada componente arm\'onica hasta el orden 50, crecientemente estrictos con el orden.
+\end{itemize}
+
+En esta tesis se adopta la fila m\'as restrictiva de la norma, $I_{\mathrm{sc}}/I_L<20$, que corresponde a una conexi\'on d\'ebil y cubre, por lo tanto, cualquier punto de conexi\'on m\'as robusto. La Tabla~\ref{tab:ch2_ieee519} re\'une los l\'imites de esa fila para los arm\'onicos impares; los arm\'onicos pares est\'an limitados al 25\% del valor del rango impar correspondiente, pero, como se ver\'a en el Cap\'itulo~\ref{ch3}, la simetr\'ia de media onda los anula por construcci\'on. % TODO: verificar los valores de la Tabla y la regla de 25 % para pares con el texto de IEEE Std 519-2022 (Tabla 2, V <= 69 kV); los valores impares coinciden con la escalera de la Fig. 6(b) del paper.
+
+\begin{table}[t]
+  \centering
+  \caption[L\'imites de distorsi\'on de corriente de IEEE~519 para $I_{\mathrm{sc}}/I_L<20$]{L\'imites de distorsi\'on de corriente de IEEE~519 para $I_{\mathrm{sc}}/I_L<20$, en por ciento de $I_L$ (arm\'onicos impares).}
+  \label{tab:ch2_ieee519}
+  \begin{tabular}{cccccc}
+    \toprule
+    $3\le n<11$ & $11\le n<17$ & $17\le n<23$ & $23\le n<35$ & $35\le n\le 50$ & TDD \\
+    \midrule
+    4.0 & 2.0 & 1.5 & 0.6 & 0.3 & 5.0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Consecuencia para la comparaci\'on entre modulaciones}\label{sec:ch2_igualcumpl}
+
+Una observaci\'on de la Tabla~\ref{tab:ch2_ieee519} es central para esta tesis: los l\'imites individuales de alto orden, de 0.6\% y 0.3\%, son mucho m\'as estrictos que lo que el l\'imite global de 5\% exigir\'ia por s\'i solo a un arm\'onico aislado. Una modulaci\'on de portadora concentra su contenido arm\'onico en bandas laterales de alto orden, por lo que en ella la exigencia que decide el cumplimiento no es la TDD sino los l\'imites individuales: las bandas laterales en torno a la portadora deben quedar por encima del orden 50, donde la norma ya no impone l\'imites, y la frecuencia de portadora necesaria para lograrlo deja la TDD muy por debajo de lo permitido. La Figura~\ref{fig:ch2_portadora} lo ilustra: los l\'imites individuales forman una escalera decreciente hasta el orden 50, y la portadora debe ubicarse de modo que sus bandas laterales queden m\'as all\'a de ese orden. Un patr\'on optimizado, en cambio, puede llevar la TDD hasta el l\'imite y convertir el margen restante en una reducci\'on de p\'erdidas. Por esta raz\'on, en esta tesis las modulaciones se comparan \emph{a igual cumplimiento} de IEEE~519 y no a igual frecuencia de conmutaci\'on. Esta asimetr\'ia se cuantifica en el Cap\'itulo~\ref{ch7}.
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig_ieee_portadora.pdf}
+  \caption[L\'imites individuales de IEEE~519 y bandas laterales de portadora]{L\'imites individuales de IEEE~519 (Tabla~\ref{tab:ch2_ieee519}) y posici\'on de las primeras bandas laterales de las dos modulaciones de referencia del Cap\'itulo~\ref{ch7}, con $m_f=57$ y $m_f=81$. Solo las posiciones son representativas; las alturas de las bandas son ilustrativas.}
+  \label{fig:ch2_portadora}
+\end{figure}
+
+%------------------------------------------------------------------------------
+\section{Familias de modulaci\'on}\label{sec:ch2_modulacion}
+%------------------------------------------------------------------------------
+
+La modulaci\'on traduce una referencia de tensi\'on en una secuencia de estados de conmutaci\'on. Las t\'ecnicas existentes se agrupan en tres familias \cite{Edpuganti2015Survey,Zhang2025HPM}.
+
+\subsection{Modulaci\'on basada en portadora}
+
+En la modulaci\'on por ancho de pulso con portadora, la referencia sinusoidal se compara con una o m\'as se\~nales triangulares; en convertidores de tres niveles la variante de disposici\'on de fase (\textit{phase disposition}, PD-PWM) usa dos portadoras desplazadas verticalmente y en fase. El espectro resultante concentra la energ\'ia arm\'onica en bandas laterales en torno a los m\'ultiplos de la frecuencia de portadora, cuya posici\'on fija el \'indice de frecuencia $m_f$, cociente entre la frecuencia de portadora y la fundamental. Si $m_f$ se elige como m\'ultiplo impar de tres, no se generan arm\'onicos pares ni, en las tensiones de l\'inea, m\'ultiplos de tres. % TODO: referencia general sobre PD-PWM y elecci\'on de m_f (no esta en el paper base).
+En el Cap\'itulo~\ref{ch7}, PD-PWM, denotada en adelante simplemente PWM, se usa como primera estrategia de referencia, con $m_f = 57$, es decir, una portadora de \SI{2850}{\hertz}.
+% TODO: confirmar que la portadora de referencia es PD (y no POD) tanto en la simulacion como en la OPAL-RT.
+
+\subsection{Modulaci\'on vectorial y discontinua}
+
+La modulaci\'on vectorial sintetiza el vector de referencia a partir de los vectores de conmutaci\'on m\'as cercanos y ofrece grados de libertad adicionales en la distribuci\'on de los vectores nulos o redundantes. Las variantes discontinuas aprovechan esos grados de libertad para enclavar cada fase en un nivel extremo durante parte del per\'iodo, suprimiendo sus conmutaciones. La modulaci\'on discontinua generalizada (\textit{generalized discontinuous PWM}, GDPWM) de \citeA{Hava1998GDPWM} sit\'ua ese intervalo de enclavamiento en torno al m\'aximo de la corriente de cada fase, que es donde una conmutaci\'on costar\'ia m\'as energ\'ia. En el Cap\'itulo~\ref{ch7} su versi\'on vectorial (\textit{space vector}), SV-GDPWM, se usa como segunda estrategia de referencia, con $m_f=81$ (\SI{4050}{\hertz}).
+
+\subsection{Modulaci\'on programada}
+
+Como se adelant\'o en la Secci\'on~\ref{sec:ch1_motivacion}, a baja frecuencia de conmutaci\'on las dos familias anteriores generan arm\'onicos de bajo orden, y es la modulaci\'on programada la que ofrece mejor desempe\~no arm\'onico \cite{Zhang2025HPM,Tsekouras2026RTOPP}. En ella, los \'angulos de conmutaci\'on dentro del per\'iodo fundamental se calculan de antemano resolviendo un problema matem\'atico, y se almacenan para su uso en l\'inea.
+
+La variante m\'as conocida es la eliminaci\'on selectiva de arm\'onicos (\textit{selective harmonic elimination}, SHE), que fija los \'angulos de modo que un conjunto de arm\'onicos de bajo orden se anule exactamente. Sus variantes relajan ese objetivo: la mitigaci\'on selectiva (SHM) acota los arm\'onicos en lugar de anularlos, para cumplir c\'odigos de red con menos conmutaciones \cite{Franquelo2007SHM}, y el control selectivo (SHC) les asigna valores prescritos, por ejemplo para compensar arm\'onicos presentes en la red \cite{Zhou2014SHC}. Todas ellas exigen resolver sistemas de ecuaciones trascendentes, cuya soluci\'on puede no existir, no ser \'unica o ser discontinua respecto de la referencia \cite{Wang2024SHEReview}.
+
+%------------------------------------------------------------------------------
+\section{Patrones de pulsos \'optimos}\label{sec:ch2_opp}
+%------------------------------------------------------------------------------
+
+\subsection{Del cumplimiento de ecuaciones a la optimizaci\'on}
+
+Los patrones de pulsos \'optimos cambian el planteamiento: en lugar de imponer ecuaciones sobre unos pocos arm\'onicos, minimizan el espectro arm\'onico completo, ponderado seg\'un su efecto en la corriente, sujeto a que la componente fundamental tenga la amplitud y la fase deseadas. El resultado es un problema de programaci\'on no lineal, que hoy se resuelve con solvers num\'ericos generales \cite{Birth2020Generalized,Geyer2024Bounded}. Como la funci\'on objetivo es no convexa, el problema admite m\'ultiples m\'inimos locales y su soluci\'on suele combinar un solver local con alguna estrategia de b\'usqueda de puntos de partida.
+
+En convertidores conectados a la red, la funci\'on de transferencia del filtro LCL puede incluirse en el problema OPP para que la distorsi\'on se minimice directamente sobre la corriente de red \cite{Rahmanpour2023LCL}. Esa es la ponderaci\'on adoptada en esta tesis.
+
+\subsection{Simetr\'ias del patr\'on}
+
+Un patr\'on definido sobre el per\'iodo completo tiene tantos grados de libertad como conmutaciones. Es habitual imponer simetr\'ias que reducen ese n\'umero y anulan por construcci\'on ciertas familias de arm\'onicos. La simetr\'ia de cuarto de onda (QWS) exige antisimetr\'ia entre semiciclos y, adem\'as, simetr\'ia respecto de $\theta=\pi/2$, $u(\pi-\theta)=u(\theta)$; solo hay que determinar los \'angulos de un cuarto de per\'iodo, pero la fase de cada arm\'onico queda fija. La simetr\'ia de media onda (HWS) exige \'unicamente que el segundo semiciclo sea el negativo del primero; duplica el n\'umero de variables respecto de QWS pero deja libre la fase de cada arm\'onico. La elecci\'on entre ambas, y su relevancia para compensar arm\'onicos de red, se discute en la Secci\'on~\ref{sec:ch3_simetria}.
+
+\subsection{Patrones multipolares}
+
+En la formulaci\'on tradicional de un patr\'on de tres niveles, durante el semiciclo positivo solo se permiten transiciones entre $0$ y $+1$, y durante el negativo solo entre $0$ y $-1$. El OPP generalizado de \citeA{Birth2020Generalized} elimina esa restricci\'on: admite pulsos de nivel $-1$ en el semiciclo positivo y de nivel $+1$ en el negativo. Esta formulaci\'on, conocida como modulaci\'on multipolar, ampl\'ia significativamente el espacio factible y permite reducciones de la TDD de hasta un tercio respecto de la formulaci\'on tradicional con el mismo n\'umero de \'angulos.
+
+El costo de la generalizaci\'on es que el problema mezcla variables continuas (los \'angulos) con variables enteras (los niveles o los sentidos de cada transici\'on). El concepto de \'angulo virtual \cite{PerezBasante2019Universal} resuelve parte de esa dificultad codificando el sentido de cada transici\'on en la posici\'on del \'angulo, de modo que la variable entera desaparece de las expresiones de los coeficientes de Fourier. El Cap\'itulo~\ref{ch3} desarrolla esa idea y completa la eliminaci\'on de variables enteras.
+
+\subsection{Patrones con conocimiento de p\'erdidas y temperatura}
+
+Una l\'inea reciente incorpora magnitudes del convertidor en el problema OPP. En \citeA{Geyer2024Bounded} y \citeA{Koukoula2023Loss} se acotan las p\'erdidas de conducci\'on y de conmutaci\'on de los semiconductores dentro del problema, y en \citeA{Dorfling2024Thermal} y \citeA{Koukoula2024Junction} se acotan las temperaturas de juntura; el \'ultimo usa el \'angulo virtual para eliminar las variables enteras asociadas a las posiciones de conmutaci\'on. Sin embargo, est\'an orientados a convertidores NPC de media tensi\'on con IGCT, y el modelo de \citeA{Koukoula2024Junction} conserva una restricci\'on entera de nivel, $-1\le u_i\le 1$, que obliga a reconstruir las posiciones de conmutaci\'on en cada iteraci\'on del solver.
+
+%------------------------------------------------------------------------------
+\section{Patrones programados en l\'inea}\label{sec:ch2_enlinea}
+%------------------------------------------------------------------------------
+
+Un OPP almacenado es \'optimo solo para las condiciones con que se calcul\'o. Cuando la red presenta arm\'onicos de fondo, un patr\'on calculado para una red limpia puede dejar de cumplir la norma, y precalcular patrones para distorsiones conocidas \cite{Rahmanpour2024Distorted} no resuelve el problema, porque la distorsi\'on real es desconocida y var\'ia en el tiempo \cite{David2022Aggregation}. El costo computacional del OPP es, adem\'as, la principal barrera para resolverlo completo en l\'inea \cite{Zhang2025HPM}. Las propuestas para llevar los patrones programados a la operaci\'on en l\'inea pueden ordenarse seg\'un d\'onde se ubica el c\'omputo: en el propio controlador, en un aproximador entrenado o en la correcci\'on de un patr\'on almacenado.
+
+\begin{description}[style=nextline, leftmargin=1.5em]
+  \item[Resoluci\'on simplificada en tiempo real.] Se resuelven en l\'inea versiones simplificadas de las ecuaciones SHE o SHC \cite{Yang2019RealTime,Buccella2023Recursive}, mayoritariamente bajo QWS. Esa simetr\'ia fija la fase de cada arm\'onico y, por lo tanto, impide compensar arm\'onicos de red de fase arbitraria \cite{Tsekouras2026RTOPP}.
+  \item[Aproximaci\'on con redes neuronales.] El solver se reemplaza por una red neuronal artificial entrenada fuera de l\'inea con soluciones del problema \cite{Filho2011ANN,IbanezHidalgo2024ANN}. El costo en l\'inea es bajo, a cambio de depender de la cobertura del conjunto de entrenamiento.
+  \item[Correcci\'on en lazo cerrado de un patr\'on precalculado.] El patr\'on almacenado se modifica en l\'inea, como en el control predictivo de patrones de pulsos \cite{Geyer2012MP3C,Dorfling2022MP3C}. Para redes distorsionadas, el OPP se ha recalculado en l\'inea a partir de los arm\'onicos estimados de la red \cite{Tsekouras2024ECCE}, y sus \'angulos se han ajustado en cada muestra mediante un programa cuadr\'atico con actualizaci\'on anal\'itica \cite{Tsekouras2026RTOPP}.
+\end{description}
+
+La tercera familia es la que sigue esta tesis: los patrones se calculan fuera de l\'inea con el modelo no lineal completo y una b\'usqueda extensa de puntos de partida, y un optimizador en l\'inea con costo acotado por muestra los refina durante la operaci\'on. Ninguno de los esquemas en l\'inea citados considera las p\'erdidas del convertidor, y el \'ultimo se aplica a patrones con una secuencia de conmutaci\'on alternada fija.
+
+%------------------------------------------------------------------------------
+\section{S\'intesis y brecha}\label{sec:ch2_brecha}
+%------------------------------------------------------------------------------
+
+La Tabla~\ref{tab:ch2_sintesis} resume las l\'ineas revisadas y lo que a cada una le falta respecto del problema planteado en la Secci\'on~\ref{sec:ch1_problema}. % TODO: ampliar la revision con trabajos adicionales (por ejemplo, de los ultimos dos a\~nos) si el comite lo solicita; el paper base cita 30 referencias.
+
+\begin{table}[t]
+  \centering
+  \caption{S\'intesis de la revisi\'on y aspectos no cubiertos respecto del problema de la tesis.}
+  \label{tab:ch2_sintesis}
+  \small
+  \begin{tabular}{p{0.30\textwidth}p{0.62\textwidth}}
+    \toprule
+    L\'inea de trabajo & Aspecto no cubierto \\
+    \midrule
+    OPP multipolar \cite{Birth2020Generalized} & Minimiza la distorsi\'on; las p\'erdidas no forman parte del objetivo. \\
+    OPP con filtro LCL \cite{Rahmanpour2023LCL,Rahmanpour2024Distorted} & Patrones calculados fuera de l\'inea; no se adaptan a una distorsi\'on de red desconocida y variable en el tiempo. \\
+    OPP con p\'erdidas o temperatura \cite{Geyer2024Bounded,Koukoula2023Loss,Dorfling2024Thermal,Koukoula2024Junction} & Orientados a NPC con IGCT; sin modelo del T-Type con SiC; restricci\'on entera de nivel en \citeA{Koukoula2024Junction}. \\
+    SHE/SHC en tiempo real \cite{Yang2019RealTime,Buccella2023Recursive} & Mayoritariamente bajo QWS, que impide compensar arm\'onicos de fase arbitraria. \\
+    Redes neuronales \cite{Filho2011ANN,IbanezHidalgo2024ANN} & Sin p\'erdidas en el objetivo; la calidad queda acotada por el conjunto de entrenamiento. \\
+    OPP en l\'inea para red distorsionada \cite{Tsekouras2024ECCE,Tsekouras2026RTOPP} & Sin p\'erdidas en el objetivo; secuencia alternada fija en \citeA{Tsekouras2026RTOPP}. \\
+    \midrule
+    \rowcolor{acento!8}
+    \textbf{Esta tesis} & Patr\'on multipolar continuo con las p\'erdidas del T-Type SiC como objetivo, refinado en l\'inea para cumplir IEEE~519 con red distorsionada. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+De la tabla se desprenden las tres piezas que faltan y que esta tesis aporta. Falta, primero, una formulaci\'on multipolar puramente continua, sin variables enteras residuales, que permita usar un solver local est\'andar. Falta, segundo, un modelo de p\'erdidas del T-Type con dispositivos SiC expresado en funci\'on de los \'angulos, para que las p\'erdidas puedan ser el objetivo y no solo una restricci\'on. Y falta, tercero, un mecanismo en l\'inea que refine un patr\'on multipolar con conocimiento de p\'erdidas para recuperar el cumplimiento de IEEE~519 frente a una red distorsionada. Los Cap\'itulos~\ref{ch3} y~\ref{ch4} aportan las dos primeras, el Cap\'itulo~\ref{ch5} las integra en el dise\~no fuera de l\'inea y el Cap\'itulo~\ref{ch6} aporta la tercera.

@@ -1,0 +1,67 @@
+% ============================================================================
+% ABREVIATURAS Y SIMBOLOS PRINCIPALES
+% ============================================================================
+
+\section*{Abreviaturas}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lp{0.72\textwidth}@{}}
+  GDPWM   & Modulaci\'on discontinua generalizada (\textit{generalized discontinuous PWM}) \\
+  GN      & Gauss--Newton \\
+  HWS     & Simetr\'ia de media onda (\textit{half-wave symmetry}) \\
+  IGBT    & Transistor bipolar de compuerta aislada \\
+  IGCT    & Tiristor conmutado por compuerta integrada \\
+  KKT     & Condiciones de Karush--Kuhn--Tucker \\
+  LCL     & Filtro inductivo--capacitivo--inductivo \\
+  LUT     & Tabla de consulta (\textit{lookup table}) \\
+  MOSFET  & Transistor de efecto de campo metal--\'oxido--semiconductor \\
+  NPC     & Convertidor con punto neutro enclavado (\textit{neutral point clamped}) \\
+  OPP     & Patr\'on de pulsos \'optimo (\textit{optimal pulse pattern}) \\
+  PD-PWM  & PWM con disposici\'on de fase (\textit{phase disposition}); en el texto, PWM \\
+  PI      & Regulador proporcional-integral \\
+  PLL     & Lazo de seguimiento de fase (\textit{phase-locked loop}) \\
+  PWM     & Modulaci\'on por ancho de pulso (\textit{pulse width modulation}) \\
+  QWS     & Simetr\'ia de cuarto de onda (\textit{quarter-wave symmetry}) \\
+  RT-OPP  & OPP refinado en tiempo real por el optimizador del Cap\'itulo~\ref{ch6} \\
+  SHC     & Control selectivo de arm\'onicos (\textit{selective harmonic control}) \\
+  SHE     & Eliminaci\'on selectiva de arm\'onicos (\textit{selective harmonic elimination}) \\
+  SHM     & Mitigaci\'on selectiva de arm\'onicos (\textit{selective harmonic mitigation}) \\
+  SiC     & Carburo de silicio \\
+  SQP     & Programaci\'on cuadr\'atica secuencial \\
+  SV-GDPWM & GDPWM en su versi\'on vectorial (\textit{space vector}) \\
+  TDD     & Distorsi\'on de demanda total (\textit{total demand distortion}) \\
+  ZVS     & Conmutaci\'on a tensi\'on cero (\textit{zero voltage switching}) \\
+\end{tabular}
+\end{center}
+
+\section*{S\'imbolos principales}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lp{0.72\textwidth}@{}}
+  $d$                    & N\'umero de pulsos por semiciclo \\
+  $\alpha_i$, $\Delta u_i$ & \'Angulo real y sentido de la transici\'on $i$ \\
+  $\gamma_i$, $\bgam$    & \'Angulo virtual y vector de \'angulos virtuales, $\bgam\in\mathbb{R}^{2d}$ \\
+  $\theta$               & \'Angulo de red \\
+  $u$                    & Nivel normalizado de la tensi\'on de salida, $u\in\{-1,0,1\}$ \\
+  $a_n$, $b_n$           & Coeficientes de Fourier del arm\'onico $n$ \\
+  $M$                    & \'Indice de modulaci\'on \\
+  $\varphi$              & \'Angulo de desplazamiento de la corriente \\
+  $\Nset$, $N_h$         & Conjunto de \'ordenes arm\'onicos considerados y su cardinalidad \\
+  $g_n$                  & Ganancia del filtro LCL entre tensi\'on del convertidor y corriente de red \\
+  $\Inom$                & Corriente nominal (amplitud) \\
+  $\ITDD$                & Distorsi\'on de demanda total de la corriente \\
+  $\epsep$               & Separaci\'on m\'inima entre conmutaciones \\
+  $\Pcond$, $\Psw$, $\Ptot$ & P\'erdidas de conducci\'on, de conmutaci\'on y totales \\
+  $c$                    & P\'erdida de conducci\'on de referencia, $c=\rds\Icond^2$ \\
+  $t_i$                  & Peso de conducci\'on con signo del pulso $i$ \\
+  $\Eon$, $\Eoff$        & Pendientes de las energ\'ias de encendido y apagado \\
+  $T_s$                  & Per\'iodo de control \\
+  $\mJ$, $\mQ$, $\mW$    & Jacobiana del espectro, matriz de ponderaci\'on y Hessiano del problema local \\
+  $\lambda_\ell$, $\lambda_u$, $\lambda_r$ & Pesos de p\'erdidas, proximal y de rizado \\
+  $\kappa_n$, $\kappa_T$ & Pesos adaptativos de los l\'imites arm\'onicos y de la TDD \\
+  $\rho$, $\rho_T$       & M\'argenes de seguridad de los l\'imites arm\'onicos y de la TDD \\
+  $\mu_B$, $\tau_B$      & Peso de la barrera logar\'itmica y fracci\'on de frontera \\
+\end{tabular}
+\end{center}
