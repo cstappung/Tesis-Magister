@@ -2,7 +2,7 @@
 % CAPITULO 6 - OPTIMIZADOR SECUENCIAL EN TIEMPO REAL
 % ============================================================================
 
-Un patr\'on \'optimo para una red limpia deja de serlo en cuanto la red se distorsiona: a \SI{5}{\kilo\watt}, con quinto y s\'eptimo arm\'onicos de 8\% y und\'ecimo y decimotercero de 4\% en la tensi\'on de red, el patr\'on sin compensaci\'on lleva la TDD de corriente a 29.5\% (Secci\'on~\ref{sec:ch7_compensacion}). Como se indic\'o al cerrar el Cap\'itulo~\ref{ch5}, la tabla solo contiene soluciones de~\eqref{eq:ch5_nlp} en puntos discretos y para una red sin distorsi\'on. Este cap\'itulo desarrolla el optimizador que refina los \'angulos en l\'inea; el patr\'on resultante se denomina en adelante RT-OPP. Primero se describe la arquitectura en l\'inea en que se inserta (Secci\'on~\ref{sec:ch6_arquitectura}) y su principio de funcionamiento (Secci\'on~\ref{sec:ch6_principio}); luego se construye, t\'ermino a t\'ermino, la funci\'on objetivo del problema local: el modelo arm\'onico linealizado (Secci\'on~\ref{sec:ch6_lineal}), el t\'ermino de distorsi\'on (Secci\'on~\ref{sec:ch6_tdd}) y los t\'erminos de p\'erdidas (Secci\'on~\ref{sec:ch6_perdidas}); despu\'es se resuelve el problema cuadr\'atico resultante y se demuestra que su Hessiano es definido positivo (Secci\'on~\ref{sec:ch6_qp}); se explica c\'omo se manejan las restricciones sin recurrir a proyecciones (Secci\'on~\ref{sec:ch6_restricciones}) y, por \'ultimo, cu\'ando y c\'omo se reinicializa el patr\'on (Secci\'on~\ref{sec:ch6_reinicio}). La Secci\'on~\ref{sec:ch6_algoritmo} re\'une el procedimiento completo y sus par\'ametros.
+Un patr\'on \'optimo para una red limpia deja de serlo en cuanto la red se distorsiona: a \SI{5}{\kilo\watt}, con quinto y s\'eptimo arm\'onicos de 8\% y und\'ecimo y decimotercero de 4\% en la tensi\'on de red, el patr\'on sin compensaci\'on lleva la TDD de corriente a 29.5\% (Secci\'on~\ref{sec:ch7_compensacion}). Como se indic\'o al cerrar el Cap\'itulo~\ref{ch5}, la tabla solo contiene soluciones de~\eqref{eq:ch5_nlp} en puntos discretos y para una red sin distorsi\'on. Almacenar patrones que cubran tambi\'en la distorsi\'on de fondo de la red no es viable: con los 38 \'angulos de cada patr\'on en precisi\'on simple, una tabla de 25 \'angulos de desplazamiento y 200 \'indices de modulaci\'on ocupa \SI{760}{\kilo\byte}, pero agregar como dimensiones las amplitudes del quinto, s\'eptimo, und\'ecimo y decimotercer arm\'onico con una resoluci\'on de 0.01 multiplica su tama\~no por $10^8$, hasta unos \SI{76}{\tera\byte}. El optimizador en l\'inea, en cambio, solo necesita la tabla gruesa del Cap\'itulo~\ref{ch5}, de \SI{34}{\kilo\byte}. Este cap\'itulo desarrolla el optimizador que refina los \'angulos en l\'inea; el patr\'on resultante se denomina en adelante RT-OPP. Primero se describe la arquitectura en l\'inea en que se inserta (Secci\'on~\ref{sec:ch6_arquitectura}) y su principio de funcionamiento (Secci\'on~\ref{sec:ch6_principio}); luego se construye, t\'ermino a t\'ermino, la funci\'on objetivo del problema local: el modelo arm\'onico linealizado (Secci\'on~\ref{sec:ch6_lineal}), el t\'ermino de distorsi\'on (Secci\'on~\ref{sec:ch6_tdd}) y los t\'erminos de p\'erdidas (Secci\'on~\ref{sec:ch6_perdidas}); despu\'es se resuelve el problema cuadr\'atico resultante y se demuestra que su Hessiano es definido positivo (Secci\'on~\ref{sec:ch6_qp}); se explica c\'omo se maneja cada restricci\'on seg\'un su naturaleza (Secci\'on~\ref{sec:ch6_restricciones}) y, por \'ultimo, cu\'ando y c\'omo se reinicializa el patr\'on (Secci\'on~\ref{sec:ch6_reinicio}). La Secci\'on~\ref{sec:ch6_algoritmo} re\'une el procedimiento completo y sus par\'ametros.
 
 %------------------------------------------------------------------------------
 \section{Arquitectura en l\'inea}\label{sec:ch6_arquitectura}
@@ -24,14 +24,14 @@ Cada componente estimada se convierte en la tensi\'on del convertidor que cancel
 \section{Principio de funcionamiento}\label{sec:ch6_principio}
 %------------------------------------------------------------------------------
 
-\subsection{Una iteraci\'on por per\'iodo de control}
+\subsection{Una iteraci\'on por actualizaci\'on}
 
-Los \'angulos se refinan en l\'inea mediante un programa cuadr\'atico secuencial (SQP). En cada iteraci\'on, el espectro arm\'onico y el modelo de p\'erdidas se linealizan en torno a los \'angulos actuales $\bgam$, se calcula un \'unico paso de Gauss--Newton (GN) $\dgam$ y el resultado se conserva como punto de partida de la iteraci\'on siguiente. La convergencia, por lo tanto, no se busca dentro de un per\'iodo de control sino a trav\'es del tiempo: cada per\'iodo de control ejecuta exactamente una iteraci\'on, con un costo fijo y conocido, y el patr\'on converge a lo largo de sucesivos per\'iodos. Esta decisi\'on acota el c\'omputo por per\'iodo de control $T_s$, que es la condici\'on indispensable para ejecutar el optimizador en una plataforma de tiempo real. La Figura~\ref{fig:ch6_tiempo} ilustra la idea: cada per\'iodo hereda los \'angulos del anterior y les aplica un paso.
+Los \'angulos se refinan en l\'inea mediante un programa cuadr\'atico secuencial (SQP). En cada iteraci\'on, el espectro arm\'onico y el modelo de p\'erdidas se linealizan en torno a los \'angulos actuales $\bgam$, se calcula un \'unico paso de Gauss--Newton (GN) $\dgam$ y el resultado se conserva como punto de partida de la iteraci\'on siguiente. La convergencia, por lo tanto, no se busca dentro de una llamada al optimizador sino a trav\'es del tiempo: cada actualizaci\'on ejecuta exactamente una iteraci\'on, con un costo fijo y conocido, y el patr\'on converge a lo largo de sucesivas actualizaciones. En la implementaci\'on, el c\'alculo de cada iteraci\'on se reparte en cinco tramos de costo similar, uno por per\'iodo de control, de modo que una iteraci\'on GN se completa cada $5T_s=\SI{1}{\milli\second}$; entre tanto se sigue aplicando el \'ultimo patr\'on v\'alido. Esta decisi\'on acota el c\'omputo por per\'iodo de control $T_s$, que es la condici\'on indispensable para ejecutar el optimizador en una plataforma de tiempo real. La Figura~\ref{fig:ch6_tiempo} ilustra la idea: cada iteraci\'on hereda los \'angulos de la anterior y les aplica un paso.
 
 \begin{figure}[tb]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_rt_tiempo.pdf}
-  \caption[Convergencia a trav\'es del tiempo]{Convergencia a trav\'es del tiempo: en cada per\'iodo de control se linealiza en torno a los \'angulos vigentes, se calcula un \'unico paso de Gauss--Newton y el resultado es el punto de partida del per\'iodo siguiente. Con $T_s=\SI{200}{\micro\second}$, un per\'iodo fundamental de \SI{20}{\milli\second} contiene 100 iteraciones.}
+  \caption[Convergencia a trav\'es del tiempo]{Convergencia a trav\'es del tiempo: en cada iteraci\'on se linealiza en torno a los \'angulos vigentes, se calcula un \'unico paso de Gauss--Newton y el resultado es el punto de partida de la iteraci\'on siguiente. El c\'alculo de cada iteraci\'on se reparte en cinco per\'iodos de control; con $T_s=\SI{200}{\micro\second}$, un per\'iodo fundamental de \SI{20}{\milli\second} contiene 20 iteraciones.}
   \label{fig:ch6_tiempo}
 \end{figure}
 
@@ -50,11 +50,11 @@ Los l\'imites arm\'onicos no se proyectan sobre el modelo linealizado, sino que 
     \midrule
     Objetivo & P\'erdidas totales~\eqref{eq:ch4_ptot} & Referencia espectral, TDD y p\'erdidas~\eqref{eq:ch6_qp} \\
     TDD y l\'imites individuales & Restricciones duras & Pesos adaptativos sobre el espectro exacto \\
-    Restricciones de \'angulos & Lineales, tratadas por el solver & Barrera logar\'itmica y fracci\'on de frontera \\
+    Restricciones de \'angulos & Lineales, tratadas por el solver & Caja, regi\'on de confianza y proyecciones euclidianas \\
     Modelo de conducci\'on & Con $|t_i|$ & Residuo cuadr\'atico con $t_i$ con signo \\
     Red supuesta & Sin distorsi\'on & Arm\'onicos estimados por el observador \\
     Herramienta & Julia e Ipopt & Bloque MATLAB Function en OP4510 \\
-    Costo & $\approx$\SI{45}{\minute} para toda la tabla & Una iteraci\'on GN cada \SI{200}{\micro\second} \\
+    Costo & $\approx$\SI{45}{\minute} para toda la tabla & Una iteraci\'on GN cada \SI{1}{\milli\second}, repartida en cinco per\'iodos de \SI{200}{\micro\second} \\
     TDD resultante & En el l\'imite de 5\% & En torno a un tercio del l\'imite \\
     \bottomrule
   \end{tabular}
@@ -156,10 +156,10 @@ donde $\sigma_i=\sgn\big(\sin(\gamma_i-\varphi)\big)$ es el signo de la corrient
 
 Las p\'erdidas entran en la funci\'on objetivo como residuos cuadr\'aticos, lo que mantiene el problema local cuadr\'atico y elimina los valores absolutos no diferenciables. El incremento se obtiene de
 \begin{equation}
-  \min_{\dgam}\ \ \frac12\big\|\vxe-\mJ\dgam\big\|^2_{\mQ}
-  - \frac{\lambda_\ell\, c}{2}\big\|\vt^0-\mBt\dgam\big\|^2
-  + \frac{\lambda_\ell}{2}\big\|\ve^0-\mBe\dgam\big\|^2
-  + \frac{\lambda_u}{2}\big\|\dgam\big\|^2,
+  \min_{\dgam}\ \ \big\|\vxe-\mJ\dgam\big\|^2_{\mQ}
+  - \lambda_\ell\, c\,\big\|\vt^0-\mBt\dgam\big\|^2
+  + \lambda_\ell\big\|\ve^0-\mBe\dgam\big\|^2
+  + \lambda_u\big\|\dgam\big\|^2,
   \label{eq:ch6_qp}
 \end{equation}
 donde $c=\rds\Icond^2$, $\lambda_\ell$ pondera las p\'erdidas frente a la TDD y $\lambda_u$ es un t\'ermino proximal que limita el paso para que la linealizaci\'on~\eqref{eq:ch6_lineal} siga siendo v\'alida. El t\'ermino de conducci\'on lleva signo negativo porque las p\'erdidas disminuyen cuando $\vt$ crece en magnitud. La Tabla~\ref{tab:ch6_terminos} resume los t\'erminos del problema local y su efecto sobre el Hessiano, que se analiza a continuaci\'on.
@@ -225,7 +225,7 @@ A diferencia de los l\'imites arm\'onicos, que se tratan en la Secci\'on~\ref{se
   \mJ_1\dgam = \vxr_1-\vx_1,
   \label{eq:ch6_fund}
 \end{equation}
-donde $\mJ_1$ re\'une las dos filas de $\mJ$ correspondientes a $n=1$. Resolver~\eqref{eq:ch6_normales} sujeto a~\eqref{eq:ch6_fund} solo agrega un sistema de $2\times2$, asociado al complemento de Schur, a la soluci\'on del sistema (Anexo~\ref{apA}). Adem\'as, en cada muestra se aplican unas pocas correcciones de Newton sobre la fundamental exacta, de modo que el patr\'on siempre entrega la tensi\'on solicitada, aun cuando la linealizaci\'on no sea perfecta. % TODO: indicar el numero de correcciones de Newton por muestra.
+donde $\mJ_1$ re\'une las dos filas de $\mJ$ correspondientes a $n=1$. Resolver~\eqref{eq:ch6_normales} sujeto a~\eqref{eq:ch6_fund} solo agrega un sistema de $2\times2$, asociado al complemento de Schur, a la soluci\'on del sistema (Anexo~\ref{apA}). Adem\'as, en cada muestra se aplican hasta cuatro correcciones de Newton de norma m\'inima sobre la fundamental exacta, que mueven los \'angulos lo menos posible y mantienen la tensi\'on entregada igual a la referencia aun cuando la linealizaci\'on no sea perfecta.
 
 El paso resulta, entonces, de un sistema de optimalidad con matriz $\left[\begin{smallmatrix}\mW & \mJ_1^T\\ \mJ_1 & \mathbf{0}\end{smallmatrix}\right]$. Por la Proposici\'on~\ref{prop:ch6_pd}, $\mW$ es definida positiva, y lo sigue siendo al sumarle el Hessiano semidefinido positivo de la barrera de la Secci\'on~\ref{sec:ch6_restricciones}; si, adem\'as, las dos filas de $\mJ_1$ son linealmente independientes, ese sistema es no singular y el paso est\'a bien definido. Las filas de $\mJ_1$ son proporcionales a $(\cos\gamma_i)_i$ y $(\sin\gamma_i)_i$, que solo son dependientes si todos los \'angulos coinciden m\'odulo $\pi$, situaci\'on que el ordenamiento con separaci\'on m\'inima excluye.
 
@@ -243,7 +243,7 @@ $\mQ$ es diagonal, y $\mBt$ y $\mBe$ est\'an formadas por dos bloques diagonales
 \section{Manejo de restricciones}\label{sec:ch6_restricciones}
 %------------------------------------------------------------------------------
 
-El paso de~\eqref{eq:ch6_qp} se apoya en el modelo linealizado~\eqref{eq:ch6_lineal}, de modo que un patr\'on que cumple los l\'imites arm\'onicos en ese modelo puede violarlos en el espectro exacto. Cada restricci\'on se maneja, por ello, de acuerdo con su naturaleza y sin proyecciones.
+El paso de~\eqref{eq:ch6_qp} se apoya en el modelo linealizado~\eqref{eq:ch6_lineal}, de modo que un patr\'on que cumple los l\'imites arm\'onicos en ese modelo puede violarlos en el espectro exacto. Cada restricci\'on se maneja, por ello, de acuerdo con su naturaleza: los l\'imites arm\'onicos no se proyectan sobre el modelo linealizado, sino que entran en la funci\'on objetivo como pesos que se adaptan al espectro exacto; la fundamental se impone como igualdad, y las restricciones de \'angulos, que son lineales y exactas, mediante cotas y proyecciones.
 
 \subsection{L\'imites arm\'onicos y TDD: pesos adaptativos}
 
@@ -262,22 +262,24 @@ donde $\varepsilon_n$ es el l\'imite de IEEE~519 del arm\'onico $n$ en unidades 
   \label{fig:ch6_pesos}
 \end{figure}
 
-El factor de cada actualizaci\'on est\'a acotado y los pesos se mantienen dentro de $[\kappa_{\min},\kappa_{\max}]$. % TODO: indicar la cota del factor de actualizacion.
+El factor de cada actualizaci\'on se limita al intervalo $[0.9,\,4]$ y los pesos se mantienen dentro de $[\kappa_{\min},\kappa_{\max}]$.
 
 Tomando logaritmos, $\ln\kappa_n\gets\ln\kappa_n+\ln\big(\|\vx_n-\vxr_n\|/(\rho\varepsilon_n)\big)$: cada peso es un integrador discreto en escala logar\'itmica, que crece mientras su arm\'onico supera el l\'imite afectado por el margen, $\rho\varepsilon_n$, y decrece mientras hay holgura. En r\'egimen permanente, un peso puede estar en una de tres situaciones: mantiene su arm\'onico exactamente en $\rho\varepsilon_n$ (restricci\'on activa, con el peso en un valor interior), descansa en $\kappa_{\min}$ (restricci\'on inactiva, con holgura) o queda saturado en $\kappa_{\max}$ con el arm\'onico a\'un sobre $\rho\varepsilon_n$, lo que indica que el l\'imite no es alcanzable desde el punto actual y es una de las situaciones que activan la reinicializaci\'on. Las dos primeras reproducen, de forma aproximada, las condiciones de complementariedad de Karush--Kuhn--Tucker del problema con restricciones, con el peso en el papel del multiplicador de Lagrange; la analog\'ia no es exacta porque $\kappa_{\min}>0$. % TODO: agregar una referencia de optimizacion para las condiciones KKT y para los metodos de penalizacion adaptativa.
 Como el lazo se cierra con el espectro exacto y no con el linealizado, el error de linealizaci\'on puede retrasar la convergencia de los pesos, pero, si el lazo converge, no altera el punto en que se detienen: el cumplimiento en r\'egimen permanente no depende de la exactitud de~\eqref{eq:ch6_lineal}, aunque s\'i de la del modelo del filtro $g_n$ y de la estimaci\'on de $\vxr_h$.
 
-\subsection{\'Angulos: barrera logar\'itmica y fracci\'on de frontera}
+\subsection{\'Angulos: cotas y proyecciones euclidianas}
 
-El ordenamiento de los \'angulos, el cruce por $\pi$ y las restricciones de nivel~\eqref{eq:ch3_niveles}, estrechados con la separaci\'on m\'inima $\epsep$ de la Secci\'on~\ref{sec:ch3_sep}, definen un poliedro, al que se agrega una caja en torno a la semilla de la LUT. Estas restricciones entran en la funci\'on objetivo como una barrera logar\'itmica de peso $\mu_B$, cuyo gradiente se suma a $\vr$ y cuyo Hessiano se suma a $\mW$. Como el Hessiano de una barrera logar\'itmica sobre restricciones lineales es semidefinido positivo, esta adici\'on preserva la Proposici\'on~\ref{prop:ch6_pd}. Luego, el paso se acorta de modo que consuma a lo sumo una fracci\'on $\tau_B$ de la holgura de cada restricci\'on, lo que garantiza que el paso GN nunca haga colapsar ni solapar los pulsos. % TODO: indicar si la correccion de Newton de la fundamental por muestra respeta tambien el poliedro (p. ej., con la misma fraccion de frontera).
-Una regi\'on de confianza acota adem\'as la norma de $\dgam$ para mantener la precisi\'on de~\eqref{eq:ch6_lineal}. % TODO: indicar el ancho de la caja en torno a la semilla y el radio de la region de confianza.
+Cada \'angulo se acota a una caja de $\pm\SI{0.6}{\radian}$ en torno a su semilla de la LUT, y una regi\'on de confianza acota la norma de $\dgam$ para mantener la precisi\'on de~\eqref{eq:ch6_lineal}. % TODO: indicar el radio de la region de confianza (DG_MAX, fijado por el resto de Taylor con LIN_FRAC = 0.7).
+Despu\'es de cada paso, el ordenamiento de los \'angulos, el cruce por $\pi$ y las restricciones de nivel~\eqref{eq:ch3_niveles} se imponen mediante proyecciones euclidianas alternadas, cada una sobre una restricci\'on, con la separaci\'on m\'inima $\epsep$ de la Secci\'on~\ref{sec:ch3_sep} entre instantes de conmutaci\'on consecutivos, que evita los pulsos de ancho nulo. De este modo los pulsos nunca colapsan ni se solapan. Las mismas proyecciones se alternan con las correcciones de Newton de la fundamental en cada muestra.
+
+Como complemento, la implementaci\'on agrega estas restricciones a la funci\'on objetivo como una barrera logar\'itmica de peso muy peque\~no, $\mu_B$, cuyo gradiente se suma a $\vr$ y cuyo Hessiano se suma a $\mW$, y acorta el paso para que consuma a lo sumo una fracci\'on $\tau_B$ de la holgura de cada restricci\'on. As\'i, dos pulsos que se acercan se frenan antes de chocar y las proyecciones act\'uan solo como salvaguarda. Como el Hessiano de una barrera logar\'itmica sobre restricciones lineales es semidefinido positivo, esta adici\'on preserva la Proposici\'on~\ref{prop:ch6_pd}.
 
 %------------------------------------------------------------------------------
 \section{Reinicializaci\'on}\label{sec:ch6_reinicio}
 %------------------------------------------------------------------------------
 
 El problema~\eqref{eq:ch5_nlp} es no convexo y la iteraci\'on puede estancarse en un m\'inimo local. El patr\'on se reinicializa desde la LUT en tres situaciones: cuando $\varphi$ pasa a otra celda de la tabla, con hist\'eresis; cuando el error de la fundamental persiste durante varias muestras; y cuando el patr\'on permanece fuera de norma durante muchas iteraciones sin mejorar. En este \'ultimo caso la semilla alterna entre la celda propia y las dos celdas adyacentes en $\varphi$, para explorar m\'inimos locales distintos. Los pesos se reinician a $\kappa_{\min}$ en cada reinicializaci\'on. % TODO: indicar los umbrales y contadores usados en cada criterio.
-Como una reinicializaci\'on sustituye el patr\'on de forma abrupta, introduce un transitorio de corriente, del mismo tipo que el que la continuidad de la tabla evita a lo largo de $M$ (Secci\'on~\ref{sec:ch5_continuidad}). Con los criterios anteriores se espera que ocurra con poca frecuencia, principalmente al cambiar de celda en $\varphi$. % TODO: cuantificar la frecuencia de reinicializaciones en operacion y la magnitud del transitorio.
+Como una reinicializaci\'on sustituye el patr\'on de forma abrupta, introduce un transitorio de corriente, del mismo tipo que el que la continuidad de la tabla evita a lo largo de $M$ (Secci\'on~\ref{sec:ch5_continuidad}). Sin embargo, solo ocurre cuando cambia el punto de operaci\'on, lo que es poco frecuente, por lo que su transitorio no afecta al lazo de control de corriente. % TODO: cuantificar la frecuencia de reinicializaciones en operacion y la magnitud del transitorio.
 
 %------------------------------------------------------------------------------
 \section{S\'intesis del algoritmo}\label{sec:ch6_algoritmo}
@@ -301,6 +303,7 @@ El Algoritmo~\ref{alg:ch6_rtopp} re\'une los elementos desarrollados en este cap
       \State resolver para $\dgam$ con la fundamental como igualdad
       \State limitar $\dgam$ a la regi\'on de confianza y a la fracci\'on de frontera
       \State $\bgam \gets \bgam + \dgam$ \Comment{punto de partida de la iteraci\'on siguiente}
+      \State proyectar $\bgam$ sobre las restricciones de \'angulos
       \State \emph{en cada muestra:} correcci\'on de Newton de la fundamental; aplicar $\bgam$
     \EndLoop
   \end{algorithmic}
@@ -316,6 +319,7 @@ El Algoritmo~\ref{alg:ch6_rtopp} re\'une los elementos desarrollados en este cap
     \midrule
     \multicolumn{3}{l}{\textit{Ejecuci\'on}} \\
     \quad Per\'iodo de control & $T_s$ & \SI{200}{\micro\second} \\
+    \quad Per\'iodos de control por iteraci\'on GN & --- & 5 \\
     \quad Pulsos por semiciclo & $d$ & 19 \\
     \quad Arm\'onicos controlados & $N_h$ & 17 \\
     \addlinespace
@@ -332,6 +336,7 @@ El Algoritmo~\ref{alg:ch6_rtopp} re\'une los elementos desarrollados en este cap
     \quad Peso de barrera & $\mu_B$ & $10^{-6}$ \\
     \quad Fracci\'on de frontera & $\tau_B$ & 0.9 \\
     \quad Separaci\'on m\'inima & $\epsep$ & \ang{0.2} \\
+    \quad Caja en torno a la semilla & --- & $\pm\SI{0.6}{\radian}$ \\
     \addlinespace
     \multicolumn{3}{l}{\textit{Modelo de p\'erdidas}} \\
     \quad Corriente & $\Icond$ & \SI{20}{\ampere} \\
@@ -346,5 +351,5 @@ El Algoritmo~\ref{alg:ch6_rtopp} re\'une los elementos desarrollados en este cap
 %------------------------------------------------------------------------------
 
 \begin{destacado}[En s\'intesis.]
-El optimizador en tiempo real completa el esquema propuesto. Parte de un patr\'on de bajas p\'erdidas de la tabla y, con una iteraci\'on de Gauss--Newton por per\'iodo de control, lo corrige para seguir la referencia espectral, que incluye la compensaci\'on de los arm\'onicos de red, sin perder de vista las p\'erdidas. Con los pesos elegidos su Hessiano es definido positivo para cualquier patr\'on, su costo por iteraci\'on es fijo, y los l\'imites de IEEE~519 se imponen mediante pesos adaptativos que se cierran sobre el espectro exacto. El Cap\'itulo~\ref{ch7} eval\'ua el desempe\~no del esquema completo en simulaci\'on y en el prototipo.
+El optimizador en tiempo real completa el esquema propuesto. Parte de un patr\'on de bajas p\'erdidas de la tabla y, con una iteraci\'on de Gauss--Newton por actualizaci\'on y un costo fijo por per\'iodo de control, lo corrige para seguir la referencia espectral, que incluye la compensaci\'on de los arm\'onicos de red, sin perder de vista las p\'erdidas. Con los pesos elegidos su Hessiano es definido positivo para cualquier patr\'on, su costo por per\'iodo de control es fijo, y los l\'imites de IEEE~519 se imponen mediante pesos adaptativos que se cierran sobre el espectro exacto. El Cap\'itulo~\ref{ch7} eval\'ua el desempe\~no del esquema completo en simulaci\'on y en el prototipo.
 \end{destacado}

@@ -56,3 +56,23 @@ Fuente única de contenido: `paper.pdf` (versión actualizada, Figs. 8–9 nueva
 - **Ritmo y extensión:** la tabla y la figura por punto pasan al Anexo B. Se eliminaron la tabla de rizado y la figura de estructura de W. La tabla de etapas se adelantó al inicio del Cap. 6.
 
 Hay copias de respaldo de cada paso en el scratchpad de la sesión (`backup_r2` … `backup_r6`).
+
+## Actualización según el paper (repositorio `Paper-Magister`, versión del 3 de diciembre de 2026)
+- **Figuras reemplazadas por las del paper:**
+  - Patrones de la LUT (Figs. 5.1 a 5.3): son los paneles de la Fig. 5 nueva, recortados sin los rótulos (a)–(d).
+  - Montaje experimental, con los subíndices corregidos.
+  - TDD y espectro simulados, en alta resolución.
+  - Mapas de pérdidas, comparaciones con SV-GDPWM y PWM, y compensación de armónicos (ahora una sola imagen).
+  - Patrón d = 5 y topología T-Type (en PDF vectorial).
+- **Fig. 6.1 regenerada:** una iteración Gauss–Newton se reparte en cinco períodos de control (1 ms; `M_CYC = 5` en el código), así que un período fundamental tiene 20 iteraciones, no 100. El texto ahora dice "una iteración por actualización con costo fijo por período de control" (Caps. 1, 6, 7 y 8, resumen y abstract).
+- **SV-GDPWM:** se describe como adaptación de la DPWM de Park y Lee (2018), generalizada para centrar el enclavamiento en el máximo de la corriente. La cita de Hava (1998) se reemplazó por Park y Lee (2018).
+- **Cap. 6:**
+  - Nuevo argumento del tamaño de la tabla: 34 kB frente a 760 kB y 76 TB.
+  - Restricciones de ángulos: caja de ±0.6 rad, región de confianza y proyecciones euclidianas alternadas. La barrera logarítmica y la fracción de frontera quedan como complemento, como en el código.
+  - Hasta cuatro correcciones de Newton de norma mínima por muestra.
+  - Factor de actualización de los pesos limitado a [0.9, 4].
+  - Función objetivo sin los factores 1/2.
+- **Contribuciones y OE4:** ya no prometen el Hessiano definido positivo (el paper lo sacó). La Proposición sigue en el Cap. 6.
+- **Cap. 7:** se quitó el rizado medido sobre 2 kHz (4.75/3.17 A), que el paper ya no reporta.
+- **Conclusiones:** tabla de 34 kB frente a 76 TB, y el margen al que un OPP clásico no accede.
+- **Otros:** argumento QWS/HWS (QWS reduce a la mitad los ángulos libres) y explicación de la ZVS por el tiempo muerto, como en el paper.

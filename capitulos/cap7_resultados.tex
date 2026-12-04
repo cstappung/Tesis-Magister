@@ -4,7 +4,7 @@
 
 Los cap\'itulos anteriores construyeron un patr\'on que, sobre el papel, cumple la norma con menos p\'erdidas que las modulaciones convencionales. Este cap\'itulo lo pone a prueba en simulaci\'on y en un prototipo de \SI{10}{\kilo\watt}. Primero se describen el montaje experimental y el m\'etodo de medici\'on de p\'erdidas (Secci\'on~\ref{sec:ch7_setup}) y se definen las estrategias de referencia y el criterio que las hace comparables (Secci\'on~\ref{sec:ch7_referencias}). Luego se analizan el cumplimiento arm\'onico (Secci\'on~\ref{sec:ch7_armonicos}), las p\'erdidas predichas por el modelo (Secci\'on~\ref{sec:ch7_modelo}), las p\'erdidas medidas (Secci\'on~\ref{sec:ch7_medicion}) y las razones de las desviaciones entre ambas (Secci\'on~\ref{sec:ch7_discrepancias}). La Secci\'on~\ref{sec:ch7_rt} eval\'ua la etapa en tiempo real, en r\'egimen y frente a arm\'onicos de red, y la Secci\'on~\ref{sec:ch7_discusion} discute el conjunto.
 
-En lo que sigue, OPP designa el patr\'on fuera de l\'inea de la tabla y RT-OPP el patr\'on refinado en l\'inea por el optimizador del Cap\'itulo~\ref{ch6}. Las p\'erdidas \emph{modeladas} se calculan con los modelos anal\'iticos del Cap\'itulo~\ref{ch4} y los par\'ametros de las Tablas~\ref{tab:ch3_parametros} y~\ref{tab:ch4_parametros}; las p\'erdidas \emph{medidas} se obtienen en el prototipo en ocho puntos de operaci\'on. Las figuras de este cap\'itulo tomadas del art\'iculo asociado a la tesis conservan sus r\'otulos en ingl\'es; en ellas, \emph{Conduction}, \emph{Switching} y \emph{Total} corresponden a conducci\'on, conmutaci\'on y p\'erdidas totales, \emph{Reduction} a reducci\'on relativa, \emph{Model} y \emph{Measurement} a modelo y medici\'on, PD-PWM a la estrategia PWM y $D$ al n\'umero de pulsos por semiciclo $d$.
+En lo que sigue, OPP designa el patr\'on fuera de l\'inea de la tabla y RT-OPP el patr\'on refinado en l\'inea por el optimizador del Cap\'itulo~\ref{ch6}. Las p\'erdidas \emph{modeladas} se calculan con los modelos anal\'iticos del Cap\'itulo~\ref{ch4} y los par\'ametros de las Tablas~\ref{tab:ch3_parametros} y~\ref{tab:ch4_parametros}; las p\'erdidas \emph{medidas} se obtienen en el prototipo en ocho puntos de operaci\'on. Las figuras de este cap\'itulo tomadas del art\'iculo asociado a la tesis conservan sus r\'otulos en ingl\'es; en ellas, \emph{Conduction}, \emph{Switching} y \emph{Total} corresponden a conducci\'on, conmutaci\'on y p\'erdidas totales, \emph{Reduction} a reducci\'on relativa, \emph{Model} y \emph{Measurement} a modelo y medici\'on, \emph{Lowest loss} a la estrategia de menores p\'erdidas, PD-PWM a la estrategia PWM y $D$ al n\'umero de pulsos por semiciclo $d$. En las Figuras~\ref{fig:ch7_perdidas_modelo} a~\ref{fig:ch7_med_pwm}, el r\'otulo OPP corresponde al RT-OPP.
 
 %------------------------------------------------------------------------------
 \section{Montaje experimental}\label{sec:ch7_setup}
@@ -42,7 +42,7 @@ Las p\'erdidas se obtienen como la diferencia entre la potencia continua de entr
 \section{Estrategias de referencia y criterio de comparaci\'on}\label{sec:ch7_referencias}
 %------------------------------------------------------------------------------
 
-Se usan como referencia dos estrategias basadas en portadora (Secci\'on~\ref{sec:ch2_modulacion}): PWM, con disposici\'on de fase, a \SI{2850}{\hertz}, y SV-GDPWM \cite{Hava1998GDPWM} a \SI{4050}{\hertz}, que enclava cada fase en P o N en torno al m\'aximo de su corriente.
+Se usan como referencia dos estrategias basadas en portadora (Secci\'on~\ref{sec:ch2_modulacion}): PWM, con disposici\'on de fase, a \SI{2850}{\hertz}, y SV-GDPWM a \SI{4050}{\hertz}. SV-GDPWM adapta la modulaci\'on discontinua de \citeA{Park2018DPWM}, que suma a las referencias de la portadora un desplazamiento con sexto arm\'onico para que cada fase se enclave de forma suave en P o en N, y la generaliza para que el intervalo de enclavamiento quede centrado en el m\'aximo de la corriente de fase.
 
 La elecci\'on de las frecuencias responde a un criterio de comparaci\'on equitativa. En ambos casos, $m_f$ se restringi\'o a m\'ultiplos impares de tres, para que no se generen arm\'onicos pares ni m\'ultiplos de tres, y se fij\'o en el menor valor de ese tipo que cumple IEEE~519: $m_f=57$ y $m_f=81$, respectivamente. Como se explic\'o en la Secci\'on~\ref{sec:ch2_igualcumpl}, en las portadoras el cumplimiento lo deciden los l\'imites individuales. El OPP, por su parte, conmuta cada dispositivo a \SI{950}{\hertz}, lo que equivale a \SI{1900}{\hertz} en t\'erminos de frecuencia de portadora. Como cada referencia usa la menor portadora que cumple IEEE~519, todas las estrategias se comparan con igual cumplimiento arm\'onico: cualquier diferencia de p\'erdidas es atribuible a la modulaci\'on y no a una diferencia en la calidad de corriente exigida. La Tabla~\ref{tab:ch7_estrategias} resume las tres estrategias.
 
@@ -76,12 +76,12 @@ La comparaci\'on cubre el rango de operaci\'on en el plano $(I_d,I_q)$, con ampl
   \centering
   \begin{subfigure}[b]{0.40\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{figures/fig_tdd_a.pdf}
+    \includegraphics[width=\textwidth]{figures/fig_tdd_a.png}
     \caption{}\label{fig:ch7_tdd_a}
   \end{subfigure}\hfill
   \begin{subfigure}[b]{0.58\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{figures/fig_tdd_b.pdf}
+    \includegraphics[width=\textwidth]{figures/fig_tdd_b.png}
     \caption{}\label{fig:ch7_tdd_b}
   \end{subfigure}
   \caption[Resultados de simulaci\'on: TDD y espectro de la corriente de red]{Resultados de simulaci\'on. (a) TDD de corriente en funci\'on de la potencia entregada, frente al l\'imite de 5\%. (b) Espectro arm\'onico de la corriente de red en el punto nominal, en por ciento de $\Inom$, frente a los l\'imites de IEEE~519 (escalera sombreada); la zona gris corresponde a $n>50$. Verde: RT-OPP; azul: PWM a \SI{2850}{\hertz}; naranja: SV-GDPWM a \SI{4050}{\hertz}.}
@@ -102,7 +102,7 @@ Los espectros en el punto nominal (Figura~\ref{fig:ch7_tdd_b}) confirman que tod
 
 \begin{sidewaysfigure}
   \centering
-  \includegraphics[width=0.95\textheight]{figures/fig_perdidas_idiq.pdf}
+  \includegraphics[width=0.95\textheight]{figures/fig_perdidas_idiq.png}
   \caption[P\'erdidas modeladas en el plano $(I_d,I_q)$]{P\'erdidas modeladas en el plano $(I_d,I_q)$ para el OPP con $d=19$, PWM a \SI{2850}{\hertz} y SV-GDPWM a \SI{4050}{\hertz}: conducci\'on (a)--(c), conmutaci\'on (e)--(g) y totales (i)--(k), en vatios. La \'ultima columna indica la estrategia de menores p\'erdidas en cada punto: (d), (h) y (l). El anillo corresponde a amplitudes de corriente entre 10 y \SI{20}{\ampere}; el punto nominal ($I_d=\SI{20}{\ampere}$, $I_q=0$) est\'a en el borde derecho del anillo. Las p\'erdidas modeladas del RT-OPP difieren en menos de 0.4\% de las del OPP de la tabla.}
   \label{fig:ch7_perdidas_modelo}
   % TODO: indicar el significado del triangulo y del circulo de la figura (no se explica en el paper).
@@ -128,7 +128,7 @@ Las Figuras~\ref{fig:ch7_med_gdpwm} y~\ref{fig:ch7_med_pwm} comparan el modelo c
 
 \begin{figure}[tbp]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig_medicion_gdpwm.pdf}
+  \includegraphics[width=\textwidth]{figures/fig_medicion_gdpwm.png}
   \caption[P\'erdidas totales del RT-OPP y de SV-GDPWM]{P\'erdidas totales del RT-OPP y de SV-GDPWM: modelo (a)--(d) y medici\'on (e)--(h). De izquierda a derecha: p\'erdidas de SV-GDPWM, p\'erdidas del RT-OPP, diferencia absoluta y reducci\'on relativa. Los c\'irculos marcan los puntos de operaci\'on y $\mu$, r\'otulo de la figura, es el valor medio sobre los ocho puntos ensayados.}
   \label{fig:ch7_med_gdpwm}
 \end{figure}
@@ -136,7 +136,7 @@ Las Figuras~\ref{fig:ch7_med_gdpwm} y~\ref{fig:ch7_med_pwm} comparan el modelo c
 
 \begin{figure}[tbp]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig_medicion_pwm.pdf}
+  \includegraphics[width=\textwidth]{figures/fig_medicion_pwm.png}
   \caption[P\'erdidas totales del RT-OPP y de PWM]{P\'erdidas totales del RT-OPP y de PWM: modelo (a)--(d) y medici\'on (e)--(h). De izquierda a derecha: p\'erdidas de PWM, p\'erdidas del RT-OPP (iguales a las de la Figura~\ref{fig:ch7_med_gdpwm}), diferencia absoluta y reducci\'on relativa. Notaci\'on como en la Figura~\ref{fig:ch7_med_gdpwm}.}
   \label{fig:ch7_med_pwm}
 \end{figure}
@@ -183,8 +183,7 @@ Las p\'erdidas medidas exceden las del modelo en una desviaci\'on aproximadament
 
 \subsection{Rizado de corriente}
 
-La causa principal es el rizado. El modelo supone corriente sinusoidal, mientras que el OPP, con una frecuencia de portadora equivalente menor que la de PWM, lleva un rizado mayor. En simulaci\'on, el rizado eficaz de la corriente del convertidor en el punto nominal es de \SI{5.66}{\ampere} para el OPP y de \SI{3.00}{\ampere} para PWM, 1.9 veces mayor, y esta raz\'on se mantiene entre 1.6 y 2.3 en todo el rango de operaci\'on. En el prototipo, el rizado medido por encima de \SI{2}{\kilo\hertz} es de \SI{4.75}{\ampere} para el RT-OPP y de \SI{3.17}{\ampere} para PWM, una raz\'on de 1.5. % TODO: comentar por que la razon medida (1.5) queda bajo el rango simulado (1.6-2.3): banda de medicion (> 2 kHz), RT-OPP frente a OPP, u otra causa.
-La corriente de red simulada tambi\'en lo refleja: en la Figura~\ref{fig:ch7_tdd_b}, las componentes del RT-OPP por encima de $n=50$ superan a las de PWM.
+La causa principal es el rizado. El modelo supone corriente sinusoidal, mientras que el OPP, con una frecuencia de portadora equivalente menor que la de PWM, lleva un rizado mayor. En simulaci\'on, el rizado eficaz de la corriente del convertidor en el punto nominal es de \SI{5.66}{\ampere} para el OPP y de \SI{3.00}{\ampere} para PWM, 1.9 veces mayor, y esta raz\'on se mantiene entre 1.6 y 2.3 en todo el rango de operaci\'on. El espectro simulado de la corriente de red muestra la misma tendencia: en la Figura~\ref{fig:ch7_tdd_b}, las componentes del RT-OPP por encima de $n=50$ superan a las de PWM.
 
 El rizado eleva la corriente eficaz, y con ella la conducci\'on, y la corriente en los instantes de conmutaci\'on, y con ella la conmutaci\'on. El problema fuera de l\'inea no lo restringe; solo el optimizador en tiempo real incluye arm\'onicos hasta el 97 (Secci\'on~\ref{sec:ch6_tdd}), con el prop\'osito de que no crezca con el tiempo, pero no de reducirlo por debajo del de la tabla. Como resultado, la desviaci\'on del RT-OPP excede la de PWM en \SI{1.9}{\watt} en promedio, lo que reduce el ahorro medio entre ambas estrategias desde los \SI{3.3}{\watt} del modelo hasta los \SI{1.4}{\watt} medidos.
 
@@ -221,15 +220,14 @@ A diferencia del problema fuera de l\'inea, donde la TDD y los l\'imites individ
 
 \begin{figure}[tbp]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig_comp_tiempo.pdf}\\[4pt]
-  \includegraphics[width=\textwidth]{figures/fig_comp_espectro.pdf}
+  \includegraphics[width=\textwidth]{figures/fig_compensacion.png}
   \caption[Compensaci\'on de arm\'onicos de red medida en el prototipo]{Compensaci\'on de arm\'onicos de red medida con el RT-OPP a \SI{5}{\kilo\watt}, con quinto y s\'eptimo arm\'onicos de 8\% y und\'ecimo y decimotercero de 4\% en la tensi\'on de red. Arriba: tensi\'on de red $v_g$, corriente de red $i_g$ y tensi\'on del convertidor; la compensaci\'on se habilita en $t=\SI{0.3}{\second}$. Abajo: espectro de la corriente de red sin compensaci\'on (naranja) y con compensaci\'on (verde), en por ciento de $\Inom$, frente a los l\'imites de IEEE~519.}
   \label{fig:ch7_comp}
 \end{figure}
 
 La Figura~\ref{fig:ch7_comp} muestra una medici\'on en el prototipo con el RT-OPP a \SI{5}{\kilo\watt}, con quinto y s\'eptimo arm\'onicos de 8\% y und\'ecimo y decimotercero de 4\% en la tensi\'on de red, impuestos con el emulador. Hasta $t=\SI{0.3}{\second}$ la compensaci\'on est\'a deshabilitada y los arm\'onicos de la red impulsan corrientes arm\'onicas a trav\'es del filtro LCL: la TDD es de 29.5\%, con componentes de quinto y s\'eptimo orden de 25.3\% y 14.2\%. Este punto de partida ilustra el problema planteado en el Cap\'itulo~\ref{ch1}: el patr\'on refinado para una red limpia ($\vxr_h=\mathbf{0}$) queda muy lejos de la norma frente a una distorsi\'on de fondo moderada.
 
-Cuando se habilita la compensaci\'on, el optimizador toma los arm\'onicos de red estimados por el observador de la Secci\'on~\ref{sec:ch6_arquitectura} como referencia $\vxr_h$ y remodela el patr\'on para que la tensi\'on del convertidor los cancele. Al cabo de aproximadamente un per\'iodo fundamental la corriente se vuelve casi sinusoidal, la TDD cae a 3.9\% y toda componente hasta $n=50$ queda dentro de su l\'imite de IEEE~519; las componentes por encima de $n=50$, fuera del alcance de la norma, no se ven afectadas. Un per\'iodo fundamental equivale a 100 iteraciones del optimizador con $T_s=\SI{200}{\micro\second}$ (Figura~\ref{fig:ch6_tiempo}): la estrategia de una iteraci\'on por per\'iodo de control converge a trav\'es del tiempo con la rapidez suficiente para esta aplicaci\'on.
+Cuando se habilita la compensaci\'on, el optimizador toma los arm\'onicos de red estimados por el observador de la Secci\'on~\ref{sec:ch6_arquitectura} como referencia $\vxr_h$ y remodela el patr\'on para que la tensi\'on del convertidor los cancele. Al cabo de aproximadamente un per\'iodo fundamental la corriente se vuelve casi sinusoidal, la TDD cae a 3.9\% y toda componente hasta $n=50$ queda dentro de su l\'imite de IEEE~519; las componentes por encima de $n=50$, fuera del alcance de la norma, no se ven afectadas. Un per\'iodo fundamental equivale a 20 iteraciones del optimizador, cada una repartida en cinco per\'iodos de control de \SI{200}{\micro\second} (Figura~\ref{fig:ch6_tiempo}): la estrategia de una iteraci\'on por actualizaci\'on converge a trav\'es del tiempo con la rapidez suficiente para esta aplicaci\'on.
 
 En un ensayo separado a \SI{5}{\kilo\watt}, con un quinto arm\'onico de 8\% en la tensi\'on de red, la compensaci\'on redujo la corriente de quinto arm\'onico de 3.90 a \SI{1.43}{\ampere} y las p\'erdidas medidas de 13.23 a \SI{12.40}{\watt}, una reducci\'on de 6.3\%. En este ensayo, por lo tanto, compensar no tuvo un costo en p\'erdidas sino que las redujo. Una explicaci\'on coherente con el modelo del Cap\'itulo~\ref{ch4} es que, al eliminar la corriente arm\'onica que impon\'ia la red, disminuye el valor eficaz de la corriente del convertidor y, con \'el, la conducci\'on. La Tabla~\ref{tab:ch7_comp} re\'une las cifras de ambos ensayos.
 % TODO: confirmar esta explicacion (por ejemplo, con la corriente eficaz medida con y sin compensacion) y estimar la incertidumbre de la diferencia de 0.83 W.

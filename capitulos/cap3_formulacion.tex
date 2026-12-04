@@ -24,7 +24,7 @@ Se adopta la simetr\'ia de media onda,
 en lugar de la simetr\'ia de cuarto de onda. Tres argumentos sustentan la elecci\'on.
 
 \begin{enumerate}
-  \item \textbf{Espacio de b\'usqueda.} QWS agrega a~\eqref{eq:ch3_hws} la simetr\'ia respecto de $\theta=\pi/2$, $u(\pi-\theta)=u(\theta)$, lo que restringe el espacio de b\'usqueda e impide alcanzar las soluciones multipolares de menor distorsi\'on reportadas en \citeA{Birth2020Generalized}.
+  \item \textbf{Espacio de b\'usqueda.} QWS agrega a~\eqref{eq:ch3_hws} la simetr\'ia respecto de $\theta=\pi/2$, $u(\pi-\theta)=u(\theta)$, lo que reduce a la mitad el n\'umero de \'angulos libres y excluye los patrones asim\'etricos que HWS s\'i puede alcanzar.
   \item \textbf{Fase de los arm\'onicos.} Bajo QWS los coeficientes en coseno se anulan y la fase de cada arm\'onico queda fija. Bajo HWS ambos coeficientes, seno y coseno, son libres, lo que es indispensable para generar componentes de fase arbitraria y, con ellas, compensar arm\'onicos de red cuya fase no se conoce de antemano (Cap\'itulo~\ref{ch6}).
   \item \textbf{Componente continua.} La alternativa sin ninguna simetr\'ia, la de onda completa, se descarta porque admite una componente continua en la tensi\'on de salida, lo que comprometer\'ia el balance del punto medio O del enlace.
 \end{enumerate}
@@ -145,7 +145,7 @@ Las desigualdades~\eqref{eq:ch3_niveles} admiten una lectura geom\'etrica que se
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.7\textwidth]{figures/fig_patron_d5.pdf}
+  \includegraphics[width=0.7\textwidth]{figures/fig_patron_d5.png}
   \caption[Patr\'on multipolar con $d=5$ en el primer semiciclo]{Patr\'on multipolar con $d=5$ en el primer semiciclo. En azul, los \'angulos de apertura $\gamma_i$; en rojo, los de cierre $\gamma_{i+d}-\pi$. El primer y el \'ultimo pulso son de nivel $-1$ dentro del semiciclo positivo.}
   \label{fig:ch3_patron}
 \end{figure}
