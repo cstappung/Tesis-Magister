@@ -26,7 +26,8 @@
   }
   var RES = B.map(textoPlano);
   function voz() { for (var i = 0; i < L.voces.length; i++) if (L.voces[i].id === st.voz) return L.voces[i]; return L.voces[0]; }
-  var NOMBRE_VOZ = { 'es_MX-claude-high': 'Claude (México)', 'es_AR-daniela-high': 'Daniela (Argentina)' };
+  var NOMBRE_VOZ = { 'kokoro-ef_dora': 'Dora (Kokoro, natural)', 'kokoro-em_alex': 'Alex (Kokoro, natural)',
+    'kokoro-em_santa': 'Santa (Kokoro)', 'es_MX-claude-high': 'Claude (Piper, México)', 'es_AR-daniela-high': 'Daniela (Piper, Argentina)' };
 
   // ---------------------------------------------------------------- lista
   function pintarLista() {

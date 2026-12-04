@@ -9,21 +9,28 @@ se publica como artifact **solo cuando el autor la pide**.
 
 1. Compilar la tesis en el scratchpad: se necesita `main.aux` para los números de capítulos,
    secciones y figuras.
-2. Instalar el motor de voz y descargar las voces Piper desde las versiones publicadas de
-   sherpa-onnx en GitHub. Hugging Face y el servicio de voz de Microsoft están bloqueados en
-   este entorno.
-   ```bash
-   pip install piper-tts
-   for v in es_MX-claude-high es_AR-daniela-high; do
-     curl -sL https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-$v.tar.bz2 | tar xj -C VOCES
-   done
-   ```
-3. Generar los bloques, el audio (MP3 por párrafo, por voz) y las figuras en PNG:
+2. Instalar los motores de voz y descargar los modelos desde GitHub. Hugging Face y el servicio
+   de voz de Microsoft están bloqueados en este entorno.
+   - **Kokoro-82M** (recomendado: más natural), con las voces `ef_dora`, `em_alex` y `em_santa`:
+     ```bash
+     pip install kokoro-onnx
+     curl -sLO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+     curl -sLO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+     ```
+   - **Piper** (VITS), por ejemplo `es_AR-daniela-high`:
+     ```bash
+     pip install piper-tts
+     curl -sL https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-es_AR-daniela-high.tar.bz2 | tar xj
+     ```
+3. Generar los bloques, el audio (MP3 por párrafo, por voz) y las figuras en PNG. `--voz` se repite
+   una vez por cada voz:
    ```bash
    python3 -I herramientas/lector_app/generar.py --tex capitulos/cap1_introduccion.tex --cap 1 \
-     --titulo "Introducción" --aux BUILD/main.aux --bib Tesis.bib --figs . --voces VOCES --out SALIDA
+     --titulo "Introducción" --aux BUILD/main.aux --bib Tesis.bib --figs . --out SALIDA \
+     --voz kokoro:DIR_KOKORO:ef_dora --voz kokoro:DIR_KOKORO:em_alex \
+     --voz piper:DIR_PIPER/es_AR-daniela-high.onnx
    ```
-   El capítulo 1 tarda unos 4 minutos con las dos voces. `--sin-audio` sirve para revisar el
+   El capítulo 1 tarda unos 4 minutos por voz con 4 CPU. `--sin-audio` sirve para revisar el
    texto rápido.
 4. Copiar `index.html`, `lector.js` y `lector.css` a SALIDA, y también `../revision_app/vendor`
    como `vendor/`.
@@ -45,3 +52,10 @@ El botón **Generar comentarios para Claude**, seguido de **Copiar**, entrega un
 párrafo comentado. Cada párrafo trae su comienzo, el comentario general y los fragmentos
 comentados, más un bloque JSON `=== DATOS PARA CLAUDE ===`. Los IDs (P01, P02, …) corresponden
 al orden de los bloques del capítulo cuando se generó la app.
+
+## Voces de mejor calidad en local
+
+En un computador con acceso a Hugging Face (por ejemplo, con VoiceStudio) se pueden usar motores
+más pesados (XTTS-v2, F5-TTS, Chatterbox u OmniVoice) o clonar una voz. Para eso hay que agregar a
+`generar.py` una clase con un método `sintetizar(texto) -> (pcm_int16_bytes, sample_rate)` y un `id`,
+igual que `VozKokoro`, y registrarla en `cargar_voz`. El resto (frases, tiempos y MP3) no cambia.
