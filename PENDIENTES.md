@@ -1,14 +1,14 @@
 # Pendientes (TODO) de la tesis
 
 Generado automaticamente desde los comentarios `% TODO` del codigo LaTeX.
-Total: 30 pendientes.
+Total: 29 pendientes.
 
 
 ## main.tex
 
-- [main.tex:133](main.tex#L133) nombre completo del autor
-- [main.tex:140](main.tex#L140) correo institucional
-- [main.tex:145](main.tex#L145) completar comision, invitado y representante de Postgrado
+- [main.tex:140](main.tex#L140) nombre completo del autor
+- [main.tex:147](main.tex#L147) correo institucional
+- [main.tex:152](main.tex#L152) completar comision, invitado y representante de Postgrado
 
 ## capitulos/apendiceA.tex
 
@@ -17,7 +17,6 @@ Total: 30 pendientes.
 ## capitulos/cap1_introduccion.tex
 
 - [capitulos/cap1_introduccion.tex:5](capitulos/cap1_introduccion.tex#L5) agregar referencias de contexto sobre la penetracion de convertidores conectados a la red (no estan en el paper base).
-- [capitulos/cap1_introduccion.tex:56](capitulos/cap1_introduccion.tex#L56) validar la redaccion de la hipotesis con el profesor supervisor; se formulo a partir de las contribuciones y resultados del paper.
 - [capitulos/cap1_introduccion.tex:109](capitulos/cap1_introduccion.tex#L109) indicar el estado de envio del articulo de revista y los coautores.
 
 ## capitulos/cap2_fundamentos.tex
