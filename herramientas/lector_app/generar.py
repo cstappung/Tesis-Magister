@@ -4,11 +4,11 @@
 Uso:
   python3 generar.py --tex capitulos/cap1_introduccion.tex --cap 1 \
       --aux BUILD/main.aux --bib Tesis.bib --figs . \
-      --voces DIR_VOCES --out DIR_SALIDA
+      --voz kokoro:DIR_KOKORO:ef_dora --voz piper:RUTA.onnx --out DIR_SALIDA
 
 Escribe en DIR_SALIDA: datos.js (bloques, frases y tiempos), audio/<voz>/bNN.mp3
 e img/*.png (figuras). La app (index.html, lector.js, lector.css, vendor/) se copia
-aparte. Las voces son modelos Piper (.onnx + .onnx.json) en DIR_VOCES/<nombre>/.
+aparte. Motores: Kokoro-82M (kokoro-onnx, mas natural) y Piper (VITS).
 """
 import argparse, glob, html, json, os, re, subprocess, tempfile, wave
 
@@ -355,17 +355,48 @@ def partes_de(b, lab, bib):
 
 
 # --------------------------------------------------------------------------- audio
-def cargar_voz(onnx):
-    from piper import PiperVoice
-    return PiperVoice.load(onnx)
+class VozPiper:
+    """Voz Piper (VITS): modelo .onnx con su .onnx.json al lado."""
+    def __init__(self, onnx):
+        from piper import PiperVoice
+        self.v = PiperVoice.load(onnx)
+        self.id = os.path.splitext(os.path.basename(onnx))[0]
+
+    def sintetizar(self, texto):
+        from piper import SynthesisConfig
+        pcm, sr = b'', 22050
+        for ch in self.v.synthesize(texto, SynthesisConfig(length_scale=1.0)):
+            pcm += ch.audio_int16_bytes; sr = ch.sample_rate
+        return pcm, sr
 
 
-def sintetizar(voz, texto):
-    from piper import SynthesisConfig
-    pcm, sr = b'', 22050
-    for ch in voz.synthesize(texto, SynthesisConfig(length_scale=1.0)):
-        pcm += ch.audio_int16_bytes; sr = ch.sample_rate
-    return pcm, sr
+class VozKokoro:
+    """Voz Kokoro-82M (kokoro-onnx): carpeta con kokoro-v1.0.onnx y voices-v1.0.bin."""
+    _modelos = {}
+
+    def __init__(self, carpeta, voz, velocidad=1.0):
+        from kokoro_onnx import Kokoro
+        if carpeta not in self._modelos:
+            self._modelos[carpeta] = Kokoro(os.path.join(carpeta, 'kokoro-v1.0.onnx'),
+                                            os.path.join(carpeta, 'voices-v1.0.bin'))
+        self.k, self.voz, self.vel = self._modelos[carpeta], voz, velocidad
+        self.id = 'kokoro-' + voz
+
+    def sintetizar(self, texto):
+        import numpy as np
+        a, sr = self.k.create(texto, voice=self.voz, speed=self.vel, lang='es')
+        return (np.clip(a, -1, 1) * 32767).astype('<i2').tobytes(), sr
+
+
+def cargar_voz(spec):
+    """'piper:RUTA.onnx' o 'kokoro:CARPETA:voz' (voces en castellano: ef_dora, em_alex, em_santa)."""
+    motor, resto = spec.split(':', 1)
+    if motor == 'piper':
+        return VozPiper(resto)
+    if motor == 'kokoro':
+        carpeta, voz = resto.rsplit(':', 1)
+        return VozKokoro(carpeta, voz)
+    raise ValueError('motor desconocido: ' + motor)
 
 
 def audio_bloque(voz, textos, destino):
@@ -374,7 +405,7 @@ def audio_bloque(voz, textos, destino):
     for k, t in enumerate(textos):
         if not t.strip():
             t0.append(len(pcm) / 2 / sr); continue
-        a, sr = sintetizar(voz, t)
+        a, sr = voz.sintetizar(t)
         if not pcm:
             pcm = b'\x00\x00' * int(0.15 * sr)
         t0.append(round(len(pcm) / 2 / sr, 3))
@@ -394,7 +425,9 @@ def main():
     ap.add_argument('--tex', required=True); ap.add_argument('--cap', type=int, required=True)
     ap.add_argument('--titulo', default='')
     ap.add_argument('--aux', required=True); ap.add_argument('--bib', required=True)
-    ap.add_argument('--figs', default='.'); ap.add_argument('--voces', required=True)
+    ap.add_argument('--figs', default='.'); ap.add_argument('--voces', default='',
+                                                    help='carpeta con voces Piper (cada una en su subcarpeta)')
+    ap.add_argument('--voz', action='append', default=[], help="'piper:RUTA.onnx' o 'kokoro:CARPETA:ef_dora' (repetible)")
     ap.add_argument('--out', required=True); ap.add_argument('--sin-audio', action='store_true')
     a = ap.parse_args()
     lab, bib = leer_aux(a.aux), leer_bib(a.bib)
@@ -437,9 +470,11 @@ def main():
                                  if k in b} | {k: b[k] for k in ('titulo', 'etiqueta', 'img', 'num') if k in b} |
                                 {'tex': b['tex']})
     if not a.sin_audio:
-        for d in sorted(glob.glob(os.path.join(a.voces, '*', '*.onnx'))):
-            nombre = os.path.splitext(os.path.basename(d))[0]
-            voz = cargar_voz(d)
+        specs = list(a.voz) + (['piper:' + d for d in sorted(glob.glob(os.path.join(a.voces, '*', '*.onnx')))]
+                               if a.voces else [])
+        for spec in specs:
+            voz = cargar_voz(spec)
+            nombre = voz.id
             os.makedirs(os.path.join(a.out, 'audio', nombre), exist_ok=True)
             tiempos, durs = {}, {}
             for b in datos['bloques']:
