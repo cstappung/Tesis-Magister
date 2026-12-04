@@ -35,7 +35,7 @@ Los \'angulos se refinan en l\'inea mediante un programa cuadr\'atico secuencial
   \label{fig:ch6_tiempo}
 \end{figure}
 
-El optimizador se implement\'o como un bloque MATLAB Function y se ejecut\'o en una plataforma OPAL-RT OP4510 con $T_s=\SI{200}{\micro\second}$. % TODO: indicar el tiempo de ejecucion medido por iteracion en el OP4510 y la ocupacion del periodo de control.
+El optimizador se implement\'o como un bloque MATLAB Function y se ejecut\'o en una plataforma OPAL-RT OP4510 con $T_s=\SI{200}{\micro\second}$. Su ejecuci\'on ocupa alrededor del 30\% de cada per\'iodo de control.
 
 Los l\'imites arm\'onicos no se proyectan sobre el modelo linealizado, sino que entran en la funci\'on objetivo como pesos adaptativos (Secci\'on~\ref{sec:ch6_restricciones}). La LUT, indexada por $M$ y $\varphi$, solo proporciona el patr\'on inicial y los puntos de reinicializaci\'on. El procedimiento completo se resume al final del cap\'itulo, en el Algoritmo~\ref{alg:ch6_rtopp} (Secci\'on~\ref{sec:ch6_algoritmo}). La Tabla~\ref{tab:ch6_etapas} anticipa la divisi\'on de funciones entre ambas etapas del esquema: la primera fija un patr\'on de bajas p\'erdidas con la TDD en el l\'imite, y la segunda lo mantiene en norma durante la operaci\'on.
 

@@ -32,7 +32,7 @@ Las igualdades~\eqref{eq:ch5_fund} fijan la amplitud y la fase de la fundamental
 
 IEEE~519 se impone en sus dos formas: el l\'imite global de 5\% sobre la TDD~\eqref{eq:ch5_tdd} y los l\'imites individuales hasta $n=50$~\eqref{eq:ch5_ind}, ambos para $I_{\mathrm{sc}}/I_L<20$. Imponer solo la TDD no bastar\'ia, porque un patr\'on puede tener una TDD baja y, sin embargo, concentrar su contenido en un arm\'onico de alto orden con l\'imite estricto; imponer solo los l\'imites individuales tampoco, porque su suma cuadr\'atica puede superar el 5\%: con todos los \'ordenes de $\Nset$ en su l\'imite individual de la Tabla~\ref{tab:ch2_ieee519}, la TDD alcanzar\'ia aproximadamente 6.8\%.
 
-La \'ultima restricci\'on,~\eqref{eq:ch5_cont}, impone continuidad respecto de $M$: acota en $\Delta\gamma_{\max}$ el cambio de cada \'angulo entre \'indices de modulaci\'on consecutivos de la tabla, separados por $\Delta M$. Su motivaci\'on se explica a continuaci\'on. % TODO: indicar los valores de Delta M y Delta gamma_max utilizados.
+La \'ultima restricci\'on,~\eqref{eq:ch5_cont}, impone continuidad respecto de $M$: acota en $\Delta\gamma_{\max}$ el cambio de cada \'angulo entre \'indices de modulaci\'on consecutivos de la tabla, separados por $\Delta M=0.01$. Su motivaci\'on se explica a continuaci\'on. % TODO: indicar el valor de Delta gamma_max (no se reporta en el paper).
 
 \subsection{Continuidad de la tabla}\label{sec:ch5_continuidad}
 
@@ -52,7 +52,7 @@ El problema es no convexo: los coeficientes de Fourier son sumas de senos y cose
 
 \subsection{Herramientas}
 
-El problema~\eqref{eq:ch5_nlp} se implement\'o en Julia y se resolvi\'o con el solver de punto interior Ipopt. % TODO: agregar referencias de Julia, JuMP (si se uso) e Ipopt, y la version empleada.
+El problema~\eqref{eq:ch5_nlp} se implement\'o en Julia y se resolvi\'o con el solver de punto interior Ipopt. El modelo se formul\'o con el lenguaje de modelado JuMP. % TODO: agregar referencias bibliograficas de Julia, JuMP e Ipopt.
 Como la formulaci\'on es puramente continua, no se requiere ning\'un solver mixto entero ni de optimizaci\'on global: las tres etapas del procedimiento usan el mismo solver local.
 
 \subsection{Etapas}
@@ -82,15 +82,16 @@ Sobre 20 procesos en paralelo, 440 de los 1000 arranques convergieron a un patr\
     Tiempo medio por arranque (etapa 1) & \SI{3.4}{\second} \\
     Tiempo medio de reoptimizaci\'on (etapa 2) & \SI{3.8}{\second} \\
     Procesos en paralelo & 20 \\
-    \'Indices de modulaci\'on & 0.83 a 0.90 \\
+    \'Indices de modulaci\'on & 9, de 0.83 a 0.91 ($\Delta M=0.01$) \\
     Valores de $\varphi$ & 25, de \ang{-180} a \ang{180} \\
     Tiempo total & $\approx$\SI{45}{\minute} \\
     \bottomrule
   \end{tabular}
 \end{table}
-% TODO: la Fig. 5(d) del paper muestra M hasta 0.91; confirmar el rango exacto de la LUT (0.83--0.90 o 0.83--0.91) y el paso Delta M.
 
-El dato de convergencia merece un comentario. Que poco menos de la mitad de los arranques aleatorios alcance un punto factible es coherente con una regi\'on factible no convexa y relativamente estrecha cuando IEEE~519 se impone como restricci\'on dura con $d=19$, y justifica la b\'usqueda multiarranque. El tiempo total, inferior a una hora para toda la tabla, muestra que la formulaci\'on continua es tratable con un solver local. % TODO: si se dispone, comparar con el tiempo de una formulacion entera mixta; justificar tambien la eleccion d = 19 (p. ej., menor d con solucion factible en el rango de la tabla).
+El dato de convergencia merece un comentario. Que poco menos de la mitad de los arranques aleatorios alcance un punto factible es coherente con una regi\'on factible no convexa y relativamente estrecha cuando IEEE~519 se impone como restricci\'on dura con $d=19$, y justifica la b\'usqueda multiarranque. El tiempo total, inferior a una hora para toda la tabla, muestra que la formulaci\'on continua es tratable con un solver local.
+
+La elecci\'on $d=19$ responde al n\'umero de grados de libertad necesarios. Con $d=17$, el patr\'on tiene los \'angulos justos para fijar la fundamental y controlar todos los arm\'onicos limitados por la norma, pero en la fila m\'as restrictiva de IEEE~519 la regi\'on factible resulta muy estrecha y queda poco margen para compensar arm\'onicos de red en la etapa en tiempo real. Los dos pulsos adicionales por semiciclo dan esa holgura con un aumento moderado de la frecuencia de conmutaci\'on, de 850 a \SI{950}{\hertz} por dispositivo.
 
 %------------------------------------------------------------------------------
 \section{Patrones obtenidos}\label{sec:ch5_patrones}
@@ -142,7 +143,6 @@ La Figura~\ref{fig:ch5_angulosM} traza los \'angulos a lo largo del \'indice de 
   \caption[\'Angulos de conmutaci\'on en funci\'on del \'indice de modulaci\'on]{\'Angulos de conmutaci\'on $\gamma_1,\dots,\gamma_{19}$ (azul) y $\gamma_{20},\dots,\gamma_{38}$ (rojo) en funci\'on de $M$, para $\varphi=\ang{0}$. Todas las trayectorias son continuas.}
   \label{fig:ch5_angulosM}
 \end{figure}
-% TODO: la figura muestra M hasta 0.91; confirmar el rango exacto de la LUT.
 Todas las trayectorias son continuas, de modo que la LUT puede recorrerse a lo largo de $M$ sin introducir transitorios de corriente; la restricci\'on~\eqref{eq:ch5_cont} cumple su funci\'on. A lo largo de $\varphi$, en cambio, los \'angulos \'optimos presentan discontinuidades, como se anticip\'o en la Secci\'on~\ref{sec:ch5_continuidad}.
 
 %------------------------------------------------------------------------------

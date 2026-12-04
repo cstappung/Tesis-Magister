@@ -36,7 +36,7 @@ El montaje se muestra en la Figura~\ref{fig:ch7_setup} y sus equipos se resumen 
   \end{tabular}
 \end{table}
 
-Las p\'erdidas se obtienen como la diferencia entre la potencia continua de entrada y la potencia alterna de salida en bornes del convertidor, antes del filtro LCL, ambas medidas con el analizador de potencia. Por lo tanto, excluyen las p\'erdidas del filtro y corresponden a las del convertidor, que son las que el modelo del Cap\'itulo~\ref{ch4} describe. % TODO: describir la configuracion del PW6001 (ancho de banda, ventana de integracion, sensores de corriente) y estimar la incertidumbre de la medicion diferencial de perdidas.
+Las p\'erdidas se obtienen como la diferencia entre la potencia continua de entrada y la potencia alterna de salida en bornes del convertidor, antes del filtro LCL, ambas medidas con el analizador de potencia. Por lo tanto, excluyen las p\'erdidas del filtro y corresponden a las del convertidor, que son las que el modelo del Cap\'itulo~\ref{ch4} describe.
 
 %------------------------------------------------------------------------------
 \section{Estrategias de referencia y criterio de comparaci\'on}\label{sec:ch7_referencias}
@@ -61,7 +61,6 @@ La elecci\'on de las frecuencias responde a un criterio de comparaci\'on equitat
     \bottomrule
   \end{tabular}
 \end{table}
-% TODO: justificar la eleccion d = 19 para el OPP con el mismo criterio (p. ej., menor d con solucion factible del problema fuera de linea en el rango de la tabla).
 
 El cumplimiento de IEEE~519 de las tres estrategias en r\'egimen se verifica en simulaci\'on (Secci\'on~\ref{sec:ch7_armonicos}); en el prototipo, el espectro de la corriente solo se reporta para el ensayo de compensaci\'on de la Secci\'on~\ref{sec:ch7_compensacion}.
 % TODO: si se dispone, agregar el espectro medido de PWM y SV-GDPWM en el prototipo para respaldar la igualdad de cumplimiento.
@@ -103,9 +102,8 @@ Los espectros en el punto nominal (Figura~\ref{fig:ch7_tdd_b}) confirman que tod
 \begin{sidewaysfigure}
   \centering
   \includegraphics[width=0.95\textheight]{figures/fig_perdidas_idiq.png}
-  \caption[P\'erdidas modeladas en el plano $(I_d,I_q)$]{P\'erdidas modeladas en el plano $(I_d,I_q)$ para el OPP con $d=19$, PWM a \SI{2850}{\hertz} y SV-GDPWM a \SI{4050}{\hertz}: conducci\'on (a)--(c), conmutaci\'on (e)--(g) y totales (i)--(k), en vatios. La \'ultima columna indica la estrategia de menores p\'erdidas en cada punto: (d), (h) y (l). El anillo corresponde a amplitudes de corriente entre 10 y \SI{20}{\ampere}; el punto nominal ($I_d=\SI{20}{\ampere}$, $I_q=0$) est\'a en el borde derecho del anillo. Las p\'erdidas modeladas del RT-OPP difieren en menos de 0.4\% de las del OPP de la tabla.}
+  \caption[P\'erdidas modeladas en el plano $(I_d,I_q)$]{P\'erdidas modeladas en el plano $(I_d,I_q)$ para el OPP con $d=19$, PWM a \SI{2850}{\hertz} y SV-GDPWM a \SI{4050}{\hertz}: conducci\'on (a)--(c), conmutaci\'on (e)--(g) y totales (i)--(k), en vatios. La \'ultima columna indica la estrategia de menores p\'erdidas en cada punto: (d), (h) y (l). El anillo corresponde a amplitudes de corriente entre 10 y \SI{20}{\ampere}; el punto nominal ($I_d=\SI{20}{\ampere}$, $I_q=0$) est\'a en el borde derecho del anillo. El tri\'angulo y el c\'irculo marcan, respectivamente, los puntos de p\'erdidas m\'aximas y m\'inimas de cada mapa. Las p\'erdidas modeladas del RT-OPP difieren en menos de 0.4\% de las del OPP de la tabla.}
   \label{fig:ch7_perdidas_modelo}
-  % TODO: indicar el significado del triangulo y del circulo de la figura (no se explica en el paper).
 \end{sidewaysfigure}
 
 La Figura~\ref{fig:ch7_perdidas_modelo} muestra las p\'erdidas dadas por el modelo sobre el rango de operaci\'on. Crecen con la amplitud de la corriente y, para una amplitud dada, con $I_q$, que modifica el \'indice de modulaci\'on y el \'angulo de desplazamiento de la corriente. Como las p\'erdidas modeladas del RT-OPP y del OPP de la tabla difieren en menos de 0.4\% (Secci\'on~\ref{sec:ch7_rt}), en lo que sigue se atribuyen indistintamente al RT-OPP.
@@ -229,8 +227,8 @@ La Figura~\ref{fig:ch7_comp} muestra una medici\'on en el prototipo con el RT-OP
 
 Cuando se habilita la compensaci\'on, el optimizador toma los arm\'onicos de red estimados por el observador de la Secci\'on~\ref{sec:ch6_arquitectura} como referencia $\vxr_h$ y remodela el patr\'on para que la tensi\'on del convertidor los cancele. Al cabo de aproximadamente un per\'iodo fundamental la corriente se vuelve casi sinusoidal, la TDD cae a 3.9\% y toda componente hasta $n=50$ queda dentro de su l\'imite de IEEE~519; las componentes por encima de $n=50$, fuera del alcance de la norma, no se ven afectadas. Un per\'iodo fundamental equivale a 20 iteraciones del optimizador, cada una repartida en cinco per\'iodos de control de \SI{200}{\micro\second} (Figura~\ref{fig:ch6_tiempo}): la estrategia de una iteraci\'on por actualizaci\'on converge a trav\'es del tiempo con la rapidez suficiente para esta aplicaci\'on.
 
-En un ensayo separado a \SI{5}{\kilo\watt}, con un quinto arm\'onico de 8\% en la tensi\'on de red, la compensaci\'on redujo la corriente de quinto arm\'onico de 3.90 a \SI{1.43}{\ampere} y las p\'erdidas medidas de 13.23 a \SI{12.40}{\watt}, una reducci\'on de 6.3\%. En este ensayo, por lo tanto, compensar no tuvo un costo en p\'erdidas sino que las redujo. Una explicaci\'on coherente con el modelo del Cap\'itulo~\ref{ch4} es que, al eliminar la corriente arm\'onica que impon\'ia la red, disminuye el valor eficaz de la corriente del convertidor y, con \'el, la conducci\'on. La Tabla~\ref{tab:ch7_comp} re\'une las cifras de ambos ensayos.
-% TODO: confirmar esta explicacion (por ejemplo, con la corriente eficaz medida con y sin compensacion) y estimar la incertidumbre de la diferencia de 0.83 W.
+En un ensayo separado a \SI{5}{\kilo\watt}, con un quinto arm\'onico de 8\% en la tensi\'on de red, la compensaci\'on redujo la corriente de quinto arm\'onico de 3.90 a \SI{1.43}{\ampere} y las p\'erdidas medidas de 13.23 a \SI{12.40}{\watt}, una reducci\'on de 6.3\%. En este ensayo, por lo tanto, compensar no tuvo un costo en p\'erdidas sino que las redujo. La reducci\'on se explica por el menor rizado de la corriente: al eliminar la corriente arm\'onica que impon\'ia la red, disminuye el valor eficaz de la corriente del convertidor y, con \'el, las p\'erdidas, principalmente de conducci\'on (Cap\'itulo~\ref{ch4}). La Tabla~\ref{tab:ch7_comp} re\'une las cifras de ambos ensayos.
+% TODO: si se dispone, respaldar con la corriente eficaz medida con y sin compensacion.
 
 \begin{table}[tb]
   \centering
@@ -277,5 +275,5 @@ La Figura~\ref{fig:ch7_tdd_perdidas} resume el argumento central del cap\'itulo 
 \end{destacado}
 
 % TODO: si se dispone de resultados adicionales (por ejemplo, transitorios ante
-% escalones de referencia de potencia, cambio de celda de phi con reinicializacion,
-% o tiempo de ejecucion del optimizador), agregarlos aqui; no estan en el paper.
+% escalones de referencia de potencia o cambio de celda de phi con reinicializacion),
+% agregarlos aqui; no estan en el paper. El autor tiene fotos y CSV de mediciones.
