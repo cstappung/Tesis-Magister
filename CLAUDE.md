@@ -11,3 +11,9 @@ Solo cuando el autor lo pida explícitamente ("usa la app", "hagamos una revisi�
 preparar la revisión con `herramientas/revision_app/` y publicarla como artifact. El
 procedimiento está en su `LEEME.md`. Si no lo pide, seguir trabajando como siempre
 (cambios directos y preguntas en el chat).
+
+## Lector de capítulos
+
+Cuando el autor pida leer o escuchar un capítulo párrafo a párrafo, usar
+`herramientas/lector_app/`. Genera el texto y el audio con voces Piper y se publica como
+artifact; el procedimiento está en su `LEEME.md`.
