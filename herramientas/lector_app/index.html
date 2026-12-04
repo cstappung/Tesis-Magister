@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lector de la tesis</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="lector.css">
+</head>
+<body>
+<header id="barra">
+  <button id="bIndice" class="sec solo-movil" aria-label="Indice">Índice</button>
+  <div class="titulo">
+    <strong id="titulo">Lector de la tesis</strong>
+    <span id="subtitulo">Lee o escucha párrafo a párrafo y deja tus comentarios</span>
+  </div>
+  <div class="progreso" title="Párrafos revisados">
+    <div class="pbar"><div id="pfill"></div></div>
+    <span id="ptexto"></span>
+  </div>
+  <div class="acciones">
+    <button id="bResumen" class="sec">Resumen</button>
+    <label class="sec boton">Importar<input id="fImport" type="file" accept=".txt,.json" hidden></label>
+    <button id="bExport" class="prim">Generar comentarios<span class="largo"> para Claude</span></button>
+  </div>
+</header>
+
+<div id="cuerpo">
+  <nav id="lista" aria-label="Párrafos">
+    <div class="filtros">
+      <select id="fEstado" aria-label="Filtrar">
+        <option value="todos">Todos</option>
+        <option value="sin">Sin revisar</option>
+        <option value="com">Con comentarios</option>
+      </select>
+      <input id="fBuscar" type="search" placeholder="Buscar...">
+    </div>
+    <ul id="items"></ul>
+  </nav>
+  <main id="panel"></main>
+</div>
+
+<div id="reproductor">
+  <div class="linea">
+    <button id="bPrev" class="icono" aria-label="Párrafo anterior" title="Párrafo anterior (←)">&#9198;</button>
+    <button id="bPlay" class="icono grande" aria-label="Reproducir" title="Reproducir / pausa (espacio)">&#9654;</button>
+    <button id="bNext" class="icono" aria-label="Párrafo siguiente" title="Párrafo siguiente (→)">&#9197;</button>
+    <div id="tbar" title="Ir a un punto del audio"><div id="tfill"></div></div>
+    <span id="ttexto">0:00</span>
+  </div>
+  <div class="linea opciones">
+    <label>Voz <select id="sVoz"></select></label>
+    <label>Velocidad <select id="sVel">
+      <option>0.8</option><option>0.9</option><option selected>1</option><option>1.1</option>
+      <option>1.2</option><option>1.3</option><option>1.5</option><option>1.75</option>
+    </select></label>
+    <label class="chk"><input type="checkbox" id="cSeguir" checked> Seguir con el siguiente</label>
+  </div>
+</div>
+
+<button id="bSel" class="prim oculto">Comentar lo seleccionado</button>
+<div id="aviso" class="oculto" role="status"></div>
+<audio id="au" preload="auto"></audio>
+
+<script src="vendor/katex/katex.min.js"></script>
+<script src="datos.js"></script>
+<script src="lector.js"></script>
+</body>
+</html>
