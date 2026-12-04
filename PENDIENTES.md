@@ -1,7 +1,7 @@
 # Pendientes (TODO) de la tesis
 
 Generado automaticamente desde los comentarios `% TODO` del codigo LaTeX.
-Total: 29 pendientes.
+Total: 30 pendientes.
 
 
 ## main.tex
@@ -50,9 +50,10 @@ Total: 29 pendientes.
 ## capitulos/cap7_resultados.tex
 
 - [capitulos/cap7_resultados.tex:66](capitulos/cap7_resultados.tex#L66) si se dispone, agregar el espectro medido de PWM y SV-GDPWM en el prototipo para respaldar la igualdad de cumplimiento.
-- [capitulos/cap7_resultados.tex:117](capitulos/cap7_resultados.tex#L117) cuantificar P_sw,0 frente a la parte dependiente de la corriente.
-- [capitulos/cap7_resultados.tex:133](capitulos/cap7_resultados.tex#L133) confirmar el significado de los circulos punteados en I_d < 0 de las Figs. 8-9 del paper.
-- [capitulos/cap7_resultados.tex:199](capitulos/cap7_resultados.tex#L199) cuantificar la incertidumbre de la medicion diferencial de perdidas; con ahorros medidos de 0.5 W en baja carga, condiciona la afirmacion de menores perdidas en todos los puntos.
-- [capitulos/cap7_resultados.tex:215](capitulos/cap7_resultados.tex#L215) si se dispone, agregar trazas de convergencia del optimizador (TDD, pesos kappa_n y perdidas modeladas por iteracion) y evidencia de reinicializaciones.
-- [capitulos/cap7_resultados.tex:231](capitulos/cap7_resultados.tex#L231) si se dispone, respaldar con la corriente eficaz medida con y sin compensacion.
-- [capitulos/cap7_resultados.tex:277](capitulos/cap7_resultados.tex#L277) si se dispone de resultados adicionales (por ejemplo, transitorios ante escalones de referencia de potencia o cambio de celda de phi con reinicializacion), agregarlos aqui; no estan en el paper. El autor tiene fotos y CSV de mediciones.
+- [capitulos/cap7_resultados.tex:72](capitulos/cap7_resultados.tex#L72) agregar la validacion en PLECS (modelo de simulacion, que se valido y como se compara con el prototipo); el autor la agregara mas adelante.
+- [capitulos/cap7_resultados.tex:118](capitulos/cap7_resultados.tex#L118) cuantificar P_sw,0 frente a la parte dependiente de la corriente.
+- [capitulos/cap7_resultados.tex:134](capitulos/cap7_resultados.tex#L134) confirmar el significado de los circulos punteados en I_d < 0 de las Figs. 8-9 del paper.
+- [capitulos/cap7_resultados.tex:200](capitulos/cap7_resultados.tex#L200) cuantificar la incertidumbre de la medicion diferencial de perdidas; con ahorros medidos de 0.5 W en baja carga, condiciona la afirmacion de menores perdidas en todos los puntos.
+- [capitulos/cap7_resultados.tex:216](capitulos/cap7_resultados.tex#L216) si se dispone, agregar trazas de convergencia del optimizador (TDD, pesos kappa_n y perdidas modeladas por iteracion) y evidencia de reinicializaciones.
+- [capitulos/cap7_resultados.tex:232](capitulos/cap7_resultados.tex#L232) si se dispone, respaldar con la corriente eficaz medida con y sin compensacion.
+- [capitulos/cap7_resultados.tex:278](capitulos/cap7_resultados.tex#L278) si se dispone de resultados adicionales (por ejemplo, transitorios ante escalones de referencia de potencia o cambio de celda de phi con reinicializacion), agregarlos aqui; no estan en el paper. El autor tiene fotos y CSV de mediciones.
