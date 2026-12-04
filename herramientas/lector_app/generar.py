@@ -433,7 +433,9 @@ def main():
     lab, bib = leer_aux(a.aux), leer_bib(a.bib)
     bloques = bloques_capitulo(open(a.tex, encoding='utf8').read(), a.cap, lab)
     os.makedirs(os.path.join(a.out, 'img'), exist_ok=True)
-    datos = {'capitulo': a.cap, 'titulo': a.titulo, 'voces': [], 'bloques': []}
+    import datetime
+    datos = {'capitulo': a.cap, 'titulo': a.titulo, 'version': datetime.datetime.now().strftime('%Y%m%d%H%M'),
+             'voces': [], 'bloques': []}
     sec_prev = None
     for n, b in enumerate(bloques, 1):
         b['id'] = 'P%02d' % n
