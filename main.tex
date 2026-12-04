@@ -115,6 +115,13 @@
 % Marcador visible de contenido pendiente (ademas de los comentarios de pendientes)
 \newcommand{\todo}[1]{\textcolor{red}{[\textbf{PENDIENTE:} #1]}}
 
+% Corrige \paragraph de pucthesis4.cls (le falta un argumento de \@startsection
+% y genera "Illegal unit of measure"): titulo en negrita, en linea con el texto.
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+  {1ex \@plus .5ex}{-1em}{\normalfont\bfseries}}
+\makeatother
+
 % Ajuste de espacio del titulo (titulo largo)
 \makeatletter
   \setlength{\beftitle}{50\p@\@plus24\p@}
