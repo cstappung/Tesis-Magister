@@ -7,9 +7,10 @@ aplicables y las traduce a reglas concretas para este repositorio.
 
 1. *Normalización de las Tesis de grado o titulación*, Bibliotecas UC, 2025 (22 p.).
    Es la guía de https://guiastematicas.bibliotecas.uc.cl/normalizaciontesis/inicio.
-   Las presentaciones Genially embebidas en esa página no se pudieron abrir desde el
-   entorno, pero el PDF cubre las mismas secciones (partes de la tesis, páginas
-   preliminares, texto y páginas finales).
+   Las láminas web (Genially) de esa página las transcribió el autor en
+   `docs/fuentes/guia_web_UC.txt`. Coinciden con el PDF y agregan los detalles
+   marcados con *(láminas)* en este documento. Bibliotecas UC las presenta como
+   sugerencias: si la Escuela tiene su propio reglamento, ese manda.
 2. Normas DIIPEI (Dirección de Investigación, Innovación y Postgrado de la Escuela de
    Ingeniería) para tesis de magíster.
 3. Recomendaciones para la entrega de tesis digitales (SIBUC).
@@ -63,6 +64,14 @@ sirve para todo lo que las normas DIIPEI no fijan.
   de...", "Profesor Supervisor", "Santiago de Chile, mes año"). Como es la plantilla
   oficial de la Escuela, se mantiene. Solo se ajusta si DIIPEI pide el formato de
   Bibliotecas.
+- Detalles *(láminas)*:
+  - La marca UC va arriba a la izquierda y la unidad académica bajo ella, alineada a
+    la derecha.
+  - El título va centrado y a doble espacio si ocupa varias líneas, sin cortar
+    palabras, sin comillas y sin subrayar.
+  - Puede llevar un subtítulo bajo el título, sin mayúsculas sostenidas.
+  - El grado va en minúsculas salvo las iniciales.
+  - La línea © va en la portada bajo el lugar, en su reverso o en ambos.
 - El título no lleva abreviaturas sin desarrollar. Debe ser el mismo en la portada, en
   los metadatos del PDF y en los formularios.
 
@@ -73,6 +82,11 @@ sirve para todo lo que las normas DIIPEI no fijan.
   - o la versión restrictiva.
 - En la plantilla lo produce `\copyrightline`. Hay que verificar que el nombre completo
   quede bien escrito.
+
+### Calificaciones (opcional)
+- Va después de la portada y repite sus datos.
+- La firma o la nota va a la derecha del nombre del profesor guía y de cada miembro
+  de la comisión.
 
 ### Dedicatoria
 - Breve, alineada abajo a la derecha. Es opcional.
@@ -85,6 +99,11 @@ sirve para todo lo que las normas DIIPEI no fijan.
 - Se generan automáticamente y deben coincidir con los títulos reales.
 - Las tablas y las figuras se numeran por capítulo (Tabla 5.2, Figura 3.2). La
   plantilla ya lo hace.
+- *(láminas)* La guía dice que el número de capítulo y el correlativo se separan con
+  guion, pero su propio ejemplo usa punto. Se mantiene el punto, que es lo que hace la
+  plantilla, y se usa de forma uniforme.
+- La tabla de contenidos se revisa al final, cuando las páginas ya son definitivas. Sus
+  sangrías deben mostrar la jerarquía.
 - Los títulos cortos (argumento opcional de `\caption[...]`) deben ser frases breves y
   descriptivas.
 
@@ -105,7 +124,7 @@ Debe contener, según la guía de Bibliotecas:
 | Elemento | Obligatorio | Dónde está hoy en el Cap. 1 |
 |----------|-------------|-----------------------------|
 | a) Antecedentes breves (investigación previa) | Sí | 1.1 Motivación y 1.2 Estado del arte |
-| b) Relevancia del tema | Sí | 1.1 Motivación |
+| b) Relevancia: actualidad, aporte científico o tecnológico, qué tan extendido está el problema y usos posibles de los resultados *(láminas)* | Sí | Párrafo inicial y 1.1 Motivación |
 | c) Formulación clara del problema, objetivos generales y naturaleza del estudio | Sí | Recuadro del problema, 1.3 Hipótesis y 1.4 Objetivos |
 | d) Resumen de cómo se lograron los objetivos (metodología) | Sí | Sección de metodología |
 | e) Motivación personal o del estudio | Opcional | 1.1 |
@@ -120,6 +139,7 @@ Reglas:
 - Las contribuciones siguen el texto del artículo, traducido. No se usa la palabra
   "refinamiento"; en su lugar se dice "optimización en tiempo real".
 - Las publicaciones derivadas pueden listarse en la introducción.
+- La naturaleza o el tipo de estudio se dice de forma explícita.
 - Cada objetivo específico remite al capítulo donde se cumple.
 - La hipótesis va con un criterio verificable de cumplimiento.
 
@@ -127,8 +147,13 @@ Reglas:
 - Detalle del problema, marco teórico, metodología y resultados, en ese orden lógico.
 - Cada capítulo abre con un párrafo que dice qué hace y cómo se conecta con el
   anterior, y cierra con una síntesis breve.
-- Las citas van en todo el cuerpo, en formato APA (apacite). Las notas al pie se usan
-  solo para aclaraciones.
+- Las citas van en todo el cuerpo, en formato APA (apacite).
+- *(láminas)* Las notas al pie se usan con moderación. Sirven para:
+  - dar una fuente sin entorpecer la lectura;
+  - sugerir bibliografía adicional;
+  - remitir a otra obra ("cfr.");
+  - ampliar o matizar una afirmación;
+  - traducir una cita.
 - Los resultados se presentan con figuras y tablas citadas en el texto antes de
   aparecer.
 
@@ -138,7 +163,8 @@ Reglas:
   - los resultados centrales interpretados;
   - la confirmación o refutación explícita de la hipótesis, con su criterio;
   - el cumplimiento de cada objetivo específico (tabla de trazabilidad);
-  - las contribuciones;
+  - los aportes a la disciplina (las contribuciones);
+  - unas conclusiones generales;
   - las limitaciones;
   - las recomendaciones y el trabajo futuro.
 - Aquí sí van los números principales (pérdidas y TDD).
@@ -149,7 +175,13 @@ Reglas:
   - Estilo APA.
   - Se usa "et al." desde la primera cita cuando hay tres o más autores (DIIPEI).
   - Debe estar completa: toda cita está en la lista y toda entrada está citada.
-- **Anexos:** se paginan a continuación del texto y cada uno se cita en el cuerpo.
+- **Anexos:**
+  - Contienen información complementaria que no es imprescindible para entender la
+    tesis.
+  - Se paginan a continuación del texto y cada uno se cita en el cuerpo.
+- **Material acompañante** *(láminas)*: códigos, videos o datos en un soporte aparte,
+  rotulado con el título y el autor. Aquí podría ir el código de Julia y MATLAB, si se
+  decide entregarlo.
 
 ## 7. Presentación y formato
 

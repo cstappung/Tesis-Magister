@@ -112,3 +112,14 @@ Hay copias de respaldo de cada paso en el scratchpad de la sesión (`backup_r2` 
 ## "Refina" pasa a "optimizado en línea"
 - Todas las formas de "refinar" referidas al RT-OPP se reemplazaron por "optimizar en línea". Los cambios abarcan las abreviaturas, el resumen, el abstract ("optimized online", "real-time optimization") y los Caps. 1, 2, 5, 6 y 7.
 - Se mantiene "podría refinarse" en el Cap. 4, porque ahí se habla de mejorar el modelo de pérdidas y no del patrón.
+
+## Guía UC: contenido de las láminas web
+- Se agregó `docs/fuentes/guia_web_UC.txt`, la transcripción que hizo el autor de las láminas Genially de la guía de Bibliotecas UC.
+- Se incorporaron a `docs/GUIA_TESIS_UC.md` los detalles que aportan las láminas:
+  - en la introducción, qué debe cubrir la relevancia;
+  - el formato de la portada y de la página de calificaciones;
+  - la numeración con guion o con punto;
+  - el uso de las notas;
+  - los aportes a la disciplina en las conclusiones;
+  - el material acompañante.
+- El PDF que descargó el autor es idéntico al que ya se había revisado.
