@@ -136,3 +136,7 @@ Hay copias de respaldo de cada paso en el scratchpad de la sesión (`backup_r2` 
 - **G6:** *solver* va en cursiva en toda la tesis (30 apariciones).
 - **G7:** sin cambios. Todas las figuras finales serán de elaboración propia, así que el título se mantiene abajo y no lleva fuente.
 - **G8:** el párrafo inicial menciona los usos posibles de los resultados. Queda pendiente reforzar la relevancia con datos de Chile.
+
+## Ronda 2 con la app: relevancia con datos de Chile
+- Al párrafo inicial del Cap. 1 se agregó una frase con datos del sistema eléctrico chileno: la capacidad solar y eólica (casi la mitad de 39,2 GW) y el crecimiento del almacenamiento con baterías (de 1,2 a 3,2 GW en 2025, con 4,6 GW previstos para 2026).
+- Fuente: Informe de Monitoreo 2025 del Coordinador Eléctrico Nacional (`CEN2026Monitoreo`, nueva entrada en `Tesis.bib`).
