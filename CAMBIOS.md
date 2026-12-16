@@ -123,3 +123,6 @@ Hay copias de respaldo de cada paso en el scratchpad de la sesión (`backup_r2` 
   - los aportes a la disciplina en las conclusiones;
   - el material acompañante.
 - El PDF que descargó el autor es idéntico al que ya se había revisado.
+
+## App de revisión: ítems sin alternativas
+- La app se caía al abrir un ítem sin `opciones` (por ejemplo, G3 y G4 de la ronda del Cap. 1) y la vista se quedaba en el ítem anterior. Ahora `app.js` completa con listas vacías los campos opcionales (`opciones`, `extras` e `imgs`).
