@@ -146,7 +146,7 @@ Un OPP almacenado es \'optimo solo para las condiciones con que se calcul\'o. Cu
   \item[Correcci\'on en lazo cerrado de un patr\'on precalculado.] El patr\'on almacenado se modifica en l\'inea, como en el control predictivo de patrones de pulsos \cite{Geyer2012MP3C,Dorfling2022MP3C}. Para redes distorsionadas, el OPP se ha recalculado en l\'inea a partir de los arm\'onicos estimados de la red \cite{Tsekouras2024ECCE}, y sus \'angulos se han ajustado en cada muestra mediante un programa cuadr\'atico con actualizaci\'on anal\'itica \cite{Tsekouras2026RTOPP}.
 \end{description}
 
-La tercera familia es la que sigue esta tesis: los patrones se calculan fuera de l\'inea con el modelo no lineal completo y una b\'usqueda extensa de puntos de partida, y un optimizador en l\'inea con costo acotado por muestra los refina durante la operaci\'on. Ninguno de los esquemas en l\'inea citados considera las p\'erdidas del convertidor, y el \'ultimo se aplica a patrones con una secuencia de conmutaci\'on alternada fija.
+La tercera familia es la que sigue esta tesis: los patrones se calculan fuera de l\'inea con el modelo no lineal completo y una b\'usqueda extensa de puntos de partida, y un optimizador en l\'inea con costo acotado por muestra los optimiza en l\'inea durante la operaci\'on. Ninguno de los esquemas en l\'inea citados considera las p\'erdidas del convertidor, y el \'ultimo se aplica a patrones con una secuencia de conmutaci\'on alternada fija.
 
 %------------------------------------------------------------------------------
 \section{S\'intesis y brecha}\label{sec:ch2_brecha}
@@ -171,9 +171,9 @@ La Tabla~\ref{tab:ch2_sintesis} resume las l\'ineas revisadas y lo que a cada un
     OPP en l\'inea para red distorsionada \cite{Tsekouras2024ECCE,Tsekouras2026RTOPP} & Sin p\'erdidas en el objetivo; secuencia alternada fija en \citeA{Tsekouras2026RTOPP}. \\
     \midrule
     \rowcolor{acento!8}
-    \textbf{Esta tesis} & Patr\'on multipolar continuo con las p\'erdidas del T-Type SiC como objetivo, refinado en l\'inea para cumplir IEEE~519 con red distorsionada. \\
+    \textbf{Esta tesis} & Patr\'on multipolar continuo con las p\'erdidas del T-Type SiC como objetivo, optimizado en l\'inea para cumplir IEEE~519 con red distorsionada. \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-De la tabla se desprenden las tres piezas que faltan y que esta tesis aporta. Falta, primero, una formulaci\'on multipolar puramente continua, sin variables enteras residuales, que permita usar un solver local est\'andar. Falta, segundo, un modelo de p\'erdidas del T-Type con dispositivos SiC expresado en funci\'on de los \'angulos, para que las p\'erdidas puedan ser el objetivo y no solo una restricci\'on. Y falta, tercero, un mecanismo en l\'inea que refine un patr\'on multipolar con conocimiento de p\'erdidas para recuperar el cumplimiento de IEEE~519 frente a una red distorsionada. Los Cap\'itulos~\ref{ch3} y~\ref{ch4} aportan las dos primeras, el Cap\'itulo~\ref{ch5} las integra en el dise\~no fuera de l\'inea y el Cap\'itulo~\ref{ch6} aporta la tercera.
+De la tabla se desprenden las tres piezas que faltan y que esta tesis aporta. Falta, primero, una formulaci\'on multipolar puramente continua, sin variables enteras residuales, que permita usar un solver local est\'andar. Falta, segundo, un modelo de p\'erdidas del T-Type con dispositivos SiC expresado en funci\'on de los \'angulos, para que las p\'erdidas puedan ser el objetivo y no solo una restricci\'on. Y falta, tercero, un mecanismo en l\'inea que optimice un patr\'on multipolar con conocimiento de p\'erdidas para recuperar el cumplimiento de IEEE~519 frente a una red distorsionada. Los Cap\'itulos~\ref{ch3} y~\ref{ch4} aportan las dos primeras, el Cap\'itulo~\ref{ch5} las integra en el dise\~no fuera de l\'inea y el Cap\'itulo~\ref{ch6} aporta la tercera.
