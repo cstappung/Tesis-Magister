@@ -96,3 +96,6 @@ Hay copias de respaldo de cada paso en el scratchpad de la sesión (`backup_r2` 
 - 1.2: párrafo de entrada más largo. El ángulo virtual pasó al punto (ii), que ahora dice que la restricción entera impide usar solvers locales y el tiempo real. Los dispositivos se describen como IGBT e IGCT. El punto (iii) se reordenó según el paper (las LUT inmanejables motivan las alternativas en línea, y Tsekouras trabaja con redes distorsionadas pero no minimiza pérdidas). El enunciado del problema ya no habla del período de control.
 - Hipótesis, objetivo general y OE1–OE5 tomados del informe de avance, con su criterio de cumplimiento y referencias a capítulos.
 - Cap. 8: el contraste con la hipótesis usa el nuevo criterio, y la tabla de trazabilidad usa los nuevos OE. Cap. 7: se ajustó la referencia a la hipótesis.
+
+## Comentario en el lector: "en la práctica"
+- Cap. 1 (contribución 3) y Cap. 6 (peso relativo de pérdidas): se quitó "en la práctica" por ser poco formal.
