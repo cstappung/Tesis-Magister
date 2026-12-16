@@ -108,3 +108,7 @@ Hay copias de respaldo de cada paso en el scratchpad de la sesión (`backup_r2` 
   - La tercera ya no explica los pesos adaptativos ni el efecto sobre IEEE 519.
 - **"Refinamiento" pasa a ser "optimización en tiempo real"** en las contribuciones, el resumen, los metadatos del PDF y un TODO del Cap. 5.
 - **Nuevo `docs/GUIA_TESIS_UC.md`:** guía interna con lo que debe ir en cada sección y el formato exigido. Se basa en la guía de normalización de Bibliotecas UC (2025), las normas DIIPEI, las recomendaciones de tesis digitales y los formularios de defensa y autorización.
+
+## "Refina" pasa a "optimizado en línea"
+- Todas las formas de "refinar" referidas al RT-OPP se reemplazaron por "optimizar en línea". Los cambios abarcan las abreviaturas, el resumen, el abstract ("optimized online", "real-time optimization") y los Caps. 1, 2, 5, 6 y 7.
+- Se mantiene "podría refinarse" en el Cap. 4, porque ahí se habla de mejorar el modelo de pérdidas y no del patrón.
