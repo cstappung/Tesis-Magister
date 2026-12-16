@@ -35,7 +35,7 @@ Total: 30 pendientes.
 
 - [capitulos/cap5_offline.tex:35](capitulos/cap5_offline.tex#L35) indicar el valor de Delta gamma_max (no se reporta en el paper).
 - [capitulos/cap5_offline.tex:55](capitulos/cap5_offline.tex#L55) agregar referencias bibliograficas de Julia, JuMP e Ipopt.
-- [capitulos/cap5_offline.tex:98](capitulos/cap5_offline.tex#L98) agregar el espectro o la TDD simulada del OPP de la tabla antes del refinamiento, que respalde que queda en el limite de 5%.
+- [capitulos/cap5_offline.tex:98](capitulos/cap5_offline.tex#L98) agregar el espectro o la TDD simulada del OPP de la tabla antes de la optimizacion en linea, que respalde que queda en el limite de 5%.
 
 ## capitulos/cap6_tiemporeal.tex
 
