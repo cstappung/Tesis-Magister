@@ -1,0 +1,222 @@
+GUÍA PARA ARMAR LA TESIS UC - PAUTAS EN FORMATO DE TRABAJO
+==========================================================
+Fuente: Bibliotecas UC, "Normalización de las tesis de grado o titulación UC"
+https://guiastematicas.bibliotecas.uc.cl/normalizaciontesis
+Última actualización de la fuente: 25 de abril de 2025
+Consultada: 16 de diciembre de 2026
+
+Este archivo recoge, con redacción propia, las pautas de las láminas web.
+No es copia textual y no incluye el contenido del PDF descargable.
+Bibliotecas UC presenta estas pautas como sugerencias: si tu facultad o
+programa tiene su propio reglamento, confirma cuál se aplica.
+
+
+ORDEN GENERAL  ([O] = marcado como obligatorio)
+-----------------------------------------------
+A. Páginas preliminares
+   1. Portada [O]
+   2. Derecho de autor [O]
+   3. Calificaciones
+   4. Dedicatoria
+   5. Agradecimientos
+   6. Tabla de contenidos [O]
+   7. Índice de tablas
+   8. Índice de ilustraciones
+   9. Resumen [O]
+B. Texto
+   1. Introducción [O]
+   2. Cuerpo de la tesis [O]
+   3. Citas bibliográficas
+   4. Notas
+   5. Conclusiones [O]
+C. Páginas finales
+   1. Glosario
+   2. Bibliografía
+   3. Anexo
+   4. Material acompañante
+
+
+A. PÁGINAS PRELIMINARES
+=======================
+
+A1. PORTADA [O]
+Márgenes según el modelo:
+   - Superior: 4 cm       - Izquierdo: 4 cm
+   - Inferior: 2,5 cm     - Derecho: 2,5 cm
+
+Elementos, de arriba hacia abajo:
+   [ ] Marca UC: arriba a la izquierda, con el nombre de la Universidad.
+   [ ] Unidad académica: bajo la marca, alineada a la derecha.
+       MAYÚSCULAS, sin subrayado ni abreviaturas.
+   [ ] Título: centrado, en la parte superior, en MAYÚSCULAS.
+       Si ocupa varias líneas, usar doble espacio.
+       Sin cortar palabras, abreviar, subrayar ni poner comillas.
+   [ ] Subtítulo: el modelo muestra uno, centrado bajo el título y
+       sin mayúsculas sostenidas.
+   [ ] Autor(es): nombres y apellidos completos en MAYÚSCULAS, con la
+       palabra "POR" antes, a doble espacio. (En el modelo aparece
+       como "por", en minúscula.)
+   [ ] Grado o título: centrado, en minúsculas salvo las iniciales.
+       Debe decir que es una tesis, ante qué escuela, instituto o
+       facultad de la UC se presenta, y a qué grado o título se opta.
+   [ ] Profesor guía: nombre completo, después del grado. Agregar la
+       comisión informante y otros asesores, si los hay.
+   [ ] Fecha: mes (solo la inicial en mayúscula) y año de presentación.
+   [ ] Lugar: ciudad y país, en la línea siguiente.
+   [ ] Derecho de autor: en la línea siguiente al lugar (ver A2).
+
+Esquema:
+   [Marca UC]
+                                        FACULTAD ...
+                                        UNIDAD ACADÉMICA
+                  TÍTULO DE LA TESIS
+                  Subtítulo
+                  por
+                  NOMBRE COMPLETO DEL AUTOR
+                  Tesis presentada a ... para optar a ...
+                  Profesor guía: ...
+                  Mes, año
+                  Ciudad, país
+                  © año, Nombre del autor
+
+A2. DERECHO DE AUTOR [O]
+   - Va en la portada, en su reverso o en ambos, bajo el lugar.
+   - Formato: © + año de presentación + nombres y apellidos del autor.
+   - El signo © se agrega con "Insertar símbolo" del procesador de texto.
+   - Opcional, al reverso: un permiso para reproducir la tesis con fines
+     académicos a condición de que se la cite. La redacción sugerida
+     está en la web: Páginas preliminares > Derecho de autor.
+
+A3. CALIFICACIONES (opcional)
+   - Se ubica después de la portada y repite sus datos, menos los del
+     protocolo de titulación.
+   - La firma y/o nota va a la derecha del nombre del profesor guía y de
+     cada integrante de la comisión.
+
+A4. DEDICATORIA (opcional)
+   - Abajo a la derecha de la página.
+
+A5. AGRADECIMIENTOS (opcional)
+   - Nota de tono sobrio para quienes ayudaron en el trabajo.
+   - Encabezado: AGRADECIMIENTOS, en mayúsculas.
+
+A6. TABLA DE CONTENIDOS [O]
+   - Enumera todas las partes en su orden: preliminares, capítulos,
+     secciones, conclusiones y páginas finales.
+   - Las sangrías deben mostrar la jerarquía: lo que depende de un
+     capítulo va más adentro que el capítulo.
+   - Hacerla al final, con páginas y estructura ya definitivas.
+
+A7. ÍNDICE DE TABLAS
+   - En la página que sigue a la tabla de contenidos.
+   - Por cada tabla: número, título exacto y página.
+   - Numeración: capítulo + correlativo, que vuelve a 1 en cada capítulo.
+     Ejemplo: 5.2 es la segunda tabla del capítulo 5.
+   - OJO: la fuente dice que se separan con guion, pero su ejemplo usa
+     punto. Elige uno con tu profesor guía y mantenlo en toda la tesis.
+
+A8. ÍNDICE DE ILUSTRACIONES
+   - Abarca toda figura o elemento gráfico que no sea tabla.
+   - Va después de la tabla de contenidos o del índice de tablas.
+   - Por cada ilustración: número, título exacto y página.
+
+A9. RESUMEN [O]
+   Orden recomendado:
+   1) Objetivo, preciso y breve.
+   2) Método o procedimiento, en pocas líneas.
+   3) Resultados o conclusiones.
+   - Máximo sugerido: una página. Mucha información, pocas palabras.
+   - Abstract: el mismo resumen en inglés, en la página siguiente, si la
+     unidad académica lo pide.
+
+
+B. TEXTO
+========
+
+B1. INTRODUCCIÓN [O]
+Presenta el estudio en términos generales. Debe cubrir:
+   [ ] Antecedentes: síntesis de investigaciones previas.
+   [ ] Relevancia: actualidad, aporte científico o tecnológico, qué tan
+       extendido está el problema, usos posibles de los resultados.
+   [ ] Problema investigado, objetivos generales y tipo de estudio.
+   [ ] Cómo se alcanzaron los objetivos, resumido.
+   [ ] (Opcional) Qué motivó el trabajo.
+   [ ] Cómo está organizado el texto.
+   NO incluir resultados ni conclusiones.
+
+B2. CUERPO DE LA TESIS [O]
+   [ ] Detalle del problema de investigación
+   [ ] Marco teórico
+   [ ] Metodología
+   [ ] Resultados
+   - Incorpora también citas y notas, según la norma de referencia usada.
+
+B3. CITAS BIBLIOGRÁFICAS
+   - Sirven para respaldar una idea propia o fundamentar una
+     interpretación con el trabajo de otros autores.
+   - Para el formato, la guía remite al "Tutorial de Búsquedas Efectivas"
+     de Bibliotecas UC.
+
+B4. NOTAS
+Aclaraciones fuera del texto principal que ayudan a entenderlo.
+Son útiles, pero conviene usarlas con moderación. Sirven para:
+   1) Dar la fuente de una cita sin entorpecer la lectura.
+   2) Sugerir bibliografía adicional sobre el tema.
+   3) Remitir a otro libro o capítulo con "cfr." (confróntese).
+   4) Ampliar algo dicho en el texto.
+   5) Matizar o corregir una afirmación, reconociendo otras posturas.
+   6) Entregar la traducción de una cita.
+
+B5. CONCLUSIONES [O]
+Pueden abarcar:
+   - Resultados obtenidos
+   - Hipótesis comprobadas o refutadas
+   - Recomendaciones
+   - Aportes a la disciplina
+   - Conclusiones generales
+   Escribir de forma clara, concreta y directa. NO son un resumen.
+
+
+C. PÁGINAS FINALES
+==================
+
+C1. GLOSARIO
+   - Lista de términos especializados de la tesis, ajenos al lenguaje
+     corriente, para usarlos de manera uniforme.
+
+C2. BIBLIOGRAFÍA
+   - Reúne las fuentes consultadas, citadas o anotadas.
+   - Va al final, ordenada según el estilo elegido: APA, Vancouver, MLA,
+     Chicago u otro.
+   - Apoyo: "Tutorial de Búsquedas Efectivas".
+
+C3. ANEXO
+   - Información que complementa, pero no es imprescindible para entender
+     la tesis; datos y documentos que harían pesada la lectura.
+   - Su numeración de páginas continúa la del texto.
+
+C4. MATERIAL ACOMPAÑANTE
+   - CD, DVD, videos, diapositivas, planos, mapas, material didáctico, etc.
+   - Si se puede, guardarlo en un sobre o contenedor pegado en la
+     contratapa posterior, para que no se pierda.
+   - Rotular cada unidad con título y autor de la tesis.
+
+
+D. REPOSITORIO UC
+=================
+   - Plataforma de acceso abierto que guarda y difunde en formato
+     electrónico la producción académica UC, lo que ayuda a que se lea y
+     se cite más.
+   - Todas las tesis doctorales se incorporan, por un acuerdo entre
+     Bibliotecas UC y la Escuela de Graduados.
+   - Botones para subir la tesis, informarse y contactar:
+     https://guiastematicas.bibliotecas.uc.cl/normalizaciontesis/repositoriouc
+
+
+E. AYUDA
+========
+   - "Ayuda por carrera", en el menú de la guía: contacto con el
+     bibliotecólogo de tu área.
+   - Mesa central UC: (56) 95504 4000
+   - PDF oficial: botón "Descarga la guía en formato PDF" en
+     https://guiastematicas.bibliotecas.uc.cl/normalizaciontesis/inicio
