@@ -7,6 +7,8 @@
   'use strict';
   var R = window.RONDA;
   var ITEMS = R.items;
+  // Campos opcionales: normalizarlos para que un item sin ellos no rompa la vista.
+  ITEMS.forEach(function (it) { it.opciones = it.opciones || []; it.extras = it.extras || []; it.imgs = it.imgs || []; });
   var DOC = R.documento || 'tesis';
   var CLAVE = 'revision_' + DOC + '_ronda' + R.ronda;
   var MARCA_DATOS = '=== DATOS PARA CLAUDE (no editar debajo de esta linea) ===';
