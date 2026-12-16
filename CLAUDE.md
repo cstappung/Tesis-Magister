@@ -17,3 +17,8 @@ procedimiento está en su `LEEME.md`. Si no lo pide, seguir trabajando como siem
 Cuando el autor pida leer o escuchar un capítulo párrafo a párrafo, usar
 `herramientas/lector_app/`. Genera el texto y el audio con voces Piper y se publica como
 artifact; el procedimiento está en su `LEEME.md`.
+
+## Normas UC
+
+Antes de redactar o revisar una sección, consultar `docs/GUIA_TESIS_UC.md` (qué va en cada
+parte, formato, entrega y trámite de defensa).

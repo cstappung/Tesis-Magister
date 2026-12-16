@@ -99,3 +99,12 @@ Hay copias de respaldo de cada paso en el scratchpad de la sesión (`backup_r2` 
 
 ## Comentario en el lector: "en la práctica"
 - Cap. 1 (contribución 3) y Cap. 6 (peso relativo de pérdidas): se quitó "en la práctica" por ser poco formal.
+
+## Contribuciones (lector P25–P29) y guía de normas UC
+- **Contribuciones del Cap. 1:**
+  - Ahora son la traducción de las contribuciones del artículo.
+  - La primera dice qué tipo de problema resulta (un programa no lineal continuo que se resuelve con rapidez mediante solvers locales), sin detallar el multiarranque ni el solver.
+  - Se quitó la frase sobre la estrategia de descomposición.
+  - La tercera ya no explica los pesos adaptativos ni el efecto sobre IEEE 519.
+- **"Refinamiento" pasa a ser "optimización en tiempo real"** en las contribuciones, el resumen, los metadatos del PDF y un TODO del Cap. 5.
+- **Nuevo `docs/GUIA_TESIS_UC.md`:** guía interna con lo que debe ir en cada sección y el formato exigido. Se basa en la guía de normalización de Bibliotecas UC (2025), las normas DIIPEI, las recomendaciones de tesis digitales y los formularios de defensa y autorización.
