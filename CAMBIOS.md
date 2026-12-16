@@ -126,3 +126,13 @@ Hay copias de respaldo de cada paso en el scratchpad de la sesión (`backup_r2` 
 
 ## App de revisión: ítems sin alternativas
 - La app se caía al abrir un ítem sin `opciones` (por ejemplo, G3 y G4 de la ronda del Cap. 1) y la vista se quedaba en el ítem anterior. Ahora `app.js` completa con listas vacías los campos opcionales (`opciones`, `extras` e `imgs`).
+
+## Ronda 1 con la app: Cap. 1 frente a la guía UC
+- **G1:** se eliminó el recuadro "Resultados principales" de la introducción, porque la guía no admite resultados ahí. Los números siguen en el Cap. 8 y en el Resumen.
+- **G2:** en la Metodología se agregó la naturaleza del estudio (investigación aplicada, cuantitativa y experimental).
+- **G3:** la etapa 4 pasa a llamarse "Montaje experimental y validación" y describe el montaje. No se agregaron referencias a los objetivos específicos, por indicación del autor.
+- **G4:** la estructura de la tesis menciona el Anexo B.
+- **G5:** sin cambios. Se mantiene el TODO de las referencias de contexto.
+- **G6:** *solver* va en cursiva en toda la tesis (30 apariciones).
+- **G7:** sin cambios. Todas las figuras finales serán de elaboración propia, así que el título se mantiene abajo y no lleva fuente.
+- **G8:** el párrafo inicial menciona los usos posibles de los resultados. Queda pendiente reforzar la relevancia con datos de Chile.

@@ -190,10 +190,10 @@ Reglas:
 | Letra | Times New Roman 12 | `times` y 12pt ✔ |
 | Interlineado | 1,5 | `\baselinestretch 1.5` ✔ |
 | Márgenes | Superior e izquierdo 4 cm; derecho e inferior 2,5 cm | Izquierdo ≈ 4 cm ✔; verificar el superior y el inferior en el PDF |
-| Cursiva | Solo para palabras en otro idioma | Revisar: *solver*, *T-Type*, etc. Definir un criterio y aplicarlo de forma uniforme |
+| Cursiva | Solo para palabras en otro idioma | Criterio adoptado: *solver* va siempre en cursiva (`\textit{solver}`). Los nombres propios (T-Type, Ipopt, MATLAB) y las siglas no llevan cursiva |
 | Numeración | Romana en preliminares, árabe desde la Introducción | ✔ plantilla |
 | Títulos de figuras y tablas | **Título arriba y fuente abajo** (recomendaciones SIBUC y guía) | Las figuras tienen hoy el caption abajo. Hay que decidir con la Escuela; la plantilla `pucthesis` suele aceptar el caption de figura abajo |
-| Fuente de figuras | "Fuente: elaboración propia" o "adaptado de [cita]" bajo cada figura ajena | Pendiente: agregar en las figuras tomadas del artículo o de terceros |
+| Fuente de figuras | "Fuente: elaboración propia" o "adaptado de [cita]" bajo cada figura ajena | Decisión del autor (ronda 1): todas las figuras finales son de elaboración propia, así que el título se mantiene abajo y no se agrega fuente. Si queda alguna figura ajena, se reemplaza |
 | Idioma | Castellano. Figuras con rótulos en inglés: explicar los términos | Ya está explicado al inicio del Cap. 7 |
 | Jerarquía de títulos | Clara y consistente | ✔ |
 
