@@ -17,7 +17,7 @@ Total: 30 pendientes.
 ## capitulos/cap1_introduccion.tex
 
 - [capitulos/cap1_introduccion.tex:5](capitulos/cap1_introduccion.tex#L5) agregar referencias de contexto sobre la penetracion de convertidores conectados a la red (no estan en el paper base).
-- [capitulos/cap1_introduccion.tex:109](capitulos/cap1_introduccion.tex#L109) indicar el estado de envio del articulo de revista y los coautores.
+- [capitulos/cap1_introduccion.tex:100](capitulos/cap1_introduccion.tex#L100) indicar el estado de envio del articulo de revista y los coautores.
 
 ## capitulos/cap2_fundamentos.tex
 

@@ -36,7 +36,7 @@ La \'ultima restricci\'on,~\eqref{eq:ch5_cont}, impone continuidad respecto de $
 
 \subsection{Continuidad de la tabla}\label{sec:ch5_continuidad}
 
-Un punto cr\'itico de la tabla es su continuidad. Los conjuntos de soluciones \'optimas de un OPP presentan discontinuidades respecto de $M$: un peque\~no cambio en el \'indice de modulaci\'on puede hacer que el solver pase a un m\'inimo local distinto, con \'angulos muy diferentes. Un salto abrupto de los \'angulos se traduce en un transitorio de corriente que el controlador $dq$ no puede compensar, porque ocurre en una escala de tiempo menor que la de su lazo. Por eso la continuidad no se impone \textit{a posteriori}, por ejemplo suavizando la tabla, sino dentro de la propia optimizaci\'on, mediante la \'ultima restricci\'on de~\eqref{eq:ch5_nlp}.
+Un punto cr\'itico de la tabla es su continuidad. Los conjuntos de soluciones \'optimas de un OPP presentan discontinuidades respecto de $M$: un peque\~no cambio en el \'indice de modulaci\'on puede hacer que el \textit{solver} pase a un m\'inimo local distinto, con \'angulos muy diferentes. Un salto abrupto de los \'angulos se traduce en un transitorio de corriente que el controlador $dq$ no puede compensar, porque ocurre en una escala de tiempo menor que la de su lazo. Por eso la continuidad no se impone \textit{a posteriori}, por ejemplo suavizando la tabla, sino dentro de la propia optimizaci\'on, mediante la \'ultima restricci\'on de~\eqref{eq:ch5_nlp}.
 
 A lo largo de $\varphi$, en cambio, la tabla no es continua. Los cambios de $\varphi$ son menos frecuentes que los de $M$, porque responden a cambios en las referencias de potencia y no a la acci\'on continua del controlador de corriente, y se gestionan en la etapa en tiempo real mediante el mecanismo de reinicializaci\'on descrito en la Secci\'on~\ref{sec:ch6_reinicio}.
 
@@ -52,8 +52,8 @@ El problema es no convexo: los coeficientes de Fourier son sumas de senos y cose
 
 \subsection{Herramientas}
 
-El problema~\eqref{eq:ch5_nlp} se implement\'o en Julia y se resolvi\'o con el solver de punto interior Ipopt. El modelo se formul\'o con el lenguaje de modelado JuMP. % TODO: agregar referencias bibliograficas de Julia, JuMP e Ipopt.
-Como la formulaci\'on es puramente continua, no se requiere ning\'un solver mixto entero ni de optimizaci\'on global: las tres etapas del procedimiento usan el mismo solver local.
+El problema~\eqref{eq:ch5_nlp} se implement\'o en Julia y se resolvi\'o con el \textit{solver} de punto interior Ipopt. El modelo se formul\'o con el lenguaje de modelado JuMP. % TODO: agregar referencias bibliograficas de Julia, JuMP e Ipopt.
+Como la formulaci\'on es puramente continua, no se requiere ning\'un \textit{solver} mixto entero ni de optimizaci\'on global: las tres etapas del procedimiento usan el mismo \textit{solver} local.
 
 \subsection{Etapas}
 
@@ -89,7 +89,7 @@ Sobre 20 procesos en paralelo, 440 de los 1000 arranques convergieron a un patr\
   \end{tabular}
 \end{table}
 
-El dato de convergencia merece un comentario. Que poco menos de la mitad de los arranques aleatorios alcance un punto factible es coherente con una regi\'on factible no convexa y relativamente estrecha cuando IEEE~519 se impone como restricci\'on dura con $d=19$, y justifica la b\'usqueda multiarranque. El tiempo total, inferior a una hora para toda la tabla, muestra que la formulaci\'on continua es tratable con un solver local.
+El dato de convergencia merece un comentario. Que poco menos de la mitad de los arranques aleatorios alcance un punto factible es coherente con una regi\'on factible no convexa y relativamente estrecha cuando IEEE~519 se impone como restricci\'on dura con $d=19$, y justifica la b\'usqueda multiarranque. El tiempo total, inferior a una hora para toda la tabla, muestra que la formulaci\'on continua es tratable con un \textit{solver} local.
 
 La elecci\'on $d=19$ responde al n\'umero de grados de libertad necesarios. Con $d=17$, el patr\'on tiene los \'angulos justos para fijar la fundamental y controlar todos los arm\'onicos limitados por la norma, pero en la fila m\'as restrictiva de IEEE~519 la regi\'on factible resulta muy estrecha y queda poco margen para compensar arm\'onicos de red en la etapa en tiempo real. Los dos pulsos adicionales por semiciclo dan esa holgura con un aumento moderado de la frecuencia de conmutaci\'on, de 850 a \SI{950}{\hertz} por dispositivo.
 
@@ -109,7 +109,7 @@ Las Figuras~\ref{fig:ch5_patron87} a~\ref{fig:ch5_angulosM} resumen los patrones
 
 \subsection{Car\'acter multipolar}
 
-La naturaleza multipolar del patr\'on es evidente en la Figura~\ref{fig:ch5_patron87}: aparecen pulsos de nivel $-1$ en el semiciclo positivo y pulsos de nivel $+1$ en el negativo. Estos pulsos de polaridad opuesta no son un artefacto: son los grados de libertad adicionales que la formulaci\'on de la Secci\'on~\ref{sec:ch3_niveles} pone a disposici\'on del solver y que \'este usa para cumplir los l\'imites arm\'onicos con menos p\'erdidas.
+La naturaleza multipolar del patr\'on es evidente en la Figura~\ref{fig:ch5_patron87}: aparecen pulsos de nivel $-1$ en el semiciclo positivo y pulsos de nivel $+1$ en el negativo. Estos pulsos de polaridad opuesta no son un artefacto: son los grados de libertad adicionales que la formulaci\'on de la Secci\'on~\ref{sec:ch3_niveles} pone a disposici\'on del \textit{solver} y que \'este usa para cumplir los l\'imites arm\'onicos con menos p\'erdidas.
 
 \subsection{Efecto de la minimizaci\'on de p\'erdidas}
 
@@ -131,7 +131,7 @@ El efecto de minimizar~\eqref{eq:ch4_psw} tambi\'en es visible: las conmutacione
   \label{fig:ch5_mapas}
 \end{figure}
 
-Este resultado es coherente con la intuici\'on f\'isica, pero no fue impuesto: surge de la optimizaci\'on. El solver no recibi\'o ninguna indicaci\'on sobre d\'onde ubicar las conmutaciones, solo el modelo de p\'erdidas y las restricciones arm\'onicas.
+Este resultado es coherente con la intuici\'on f\'isica, pero no fue impuesto: surge de la optimizaci\'on. El \textit{solver} no recibi\'o ninguna indicaci\'on sobre d\'onde ubicar las conmutaciones, solo el modelo de p\'erdidas y las restricciones arm\'onicas.
 
 \subsection{Continuidad respecto del \'indice de modulaci\'on}
 
@@ -150,5 +150,5 @@ Todas las trayectorias son continuas, de modo que la LUT puede recorrerse a lo l
 %------------------------------------------------------------------------------
 
 \begin{destacado}[En s\'intesis.]
-El problema~\eqref{eq:ch5_nlp} produce, para cada punto de operaci\'on, un patr\'on multipolar que minimiza las p\'erdidas del T-Type cumpliendo IEEE~519 con la TDD en su l\'imite. Gracias a la formulaci\'on continua, la tabla completa se obtiene con un solver local en alrededor de 45 minutos. Sin embargo, la tabla solo contiene soluciones en puntos discretos y para una red sin distorsi\'on: entre nodos, o cuando la tensi\'on de red contiene arm\'onicos de fondo, el patr\'on almacenado deja de ser \'optimo y puede incluso violar los l\'imites. El Cap\'itulo~\ref{ch6} desarrolla el optimizador que corrige el patr\'on en l\'inea para enfrentar estas situaciones.
+El problema~\eqref{eq:ch5_nlp} produce, para cada punto de operaci\'on, un patr\'on multipolar que minimiza las p\'erdidas del T-Type cumpliendo IEEE~519 con la TDD en su l\'imite. Gracias a la formulaci\'on continua, la tabla completa se obtiene con un \textit{solver} local en alrededor de 45 minutos. Sin embargo, la tabla solo contiene soluciones en puntos discretos y para una red sin distorsi\'on: entre nodos, o cuando la tensi\'on de red contiene arm\'onicos de fondo, el patr\'on almacenado deja de ser \'optimo y puede incluso violar los l\'imites. El Cap\'itulo~\ref{ch6} desarrolla el optimizador que corrige el patr\'on en l\'inea para enfrentar estas situaciones.
 \end{destacado}

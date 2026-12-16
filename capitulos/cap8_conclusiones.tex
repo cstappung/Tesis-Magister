@@ -8,7 +8,7 @@ El trabajo se centr\'o en la modulaci\'on de un inversor T-Type de tres niveles 
 \section{S\'intesis del trabajo}\label{sec:ch8_sintesis}
 %------------------------------------------------------------------------------
 
-Se present\'o una formulaci\'on del OPP multipolar con simetr\'ia de media onda para un inversor T-Type SiC, orientada a minimizar directamente las p\'erdidas del convertidor bajo una restricci\'on regulatoria de TDD. El \'angulo virtual, junto con el reemplazo de la restricci\'on entera de nivel por dos familias de desigualdades lineales en los \'angulos, permite plantear el problema como un programa no lineal puramente continuo, apto para solvers basados en gradiente: con Ipopt en Julia, la tabla completa en $(M,\varphi)$ con $d=19$ se obtiene en alrededor de 45 minutos, sin variables enteras ni solvers de optimizaci\'on global.
+Se present\'o una formulaci\'on del OPP multipolar con simetr\'ia de media onda para un inversor T-Type SiC, orientada a minimizar directamente las p\'erdidas del convertidor bajo una restricci\'on regulatoria de TDD. El \'angulo virtual, junto con el reemplazo de la restricci\'on entera de nivel por dos familias de desigualdades lineales en los \'angulos, permite plantear el problema como un programa no lineal puramente continuo, apto para \textit{solvers} basados en gradiente: con Ipopt en Julia, la tabla completa en $(M,\varphi)$ con $d=19$ se obtiene en alrededor de 45 minutos, sin variables enteras ni \textit{solvers} de optimizaci\'on global.
 
 Sobre esa base se derivaron modelos anal\'iticos de las p\'erdidas de conducci\'on y de conmutaci\'on en funci\'on de los \'angulos virtuales, no disponibles hasta ahora para esta topolog\'ia, con una estrategia de descomposici\'on que resuelve la indeterminaci\'on de los intervalos de conducci\'on de los interruptores interiores y conduce a una expresi\'on cerrada de la conducci\'on cuya \'unica no diferenciabilidad son los pulsos de ancho nulo; la conmutaci\'on, en cambio, no es diferenciable cuando una conmutaci\'on coincide con un cruce por cero de la corriente (Secci\'on~\ref{sec:ch4_propiedades}).
 
@@ -28,7 +28,7 @@ La hip\'otesis de la Secci\'on~\ref{sec:ch1_hipotesis} se consideraba cumplida s
 
 \paragraph{Lecciones.} Una primera lecci\'on, m\'as all\'a de las cifras, se refiere a la relaci\'on entre calidad de corriente y p\'erdidas: la primera etapa agota el margen regulatorio en favor de las p\'erdidas, un margen al que un OPP cl\'asico, que minimiza la distorsi\'on, no puede acceder, y la segunda recupera holgura para la distorsi\'on de la red (Secci\'on~\ref{sec:ch7_discusion}). Las dos etapas, por lo tanto, no compiten: la primera fija un patr\'on de bajas p\'erdidas y la segunda lo mantiene en norma.
 
-Una segunda lecci\'on se refiere a la formulaci\'on. La eliminaci\'on completa de las variables enteras es lo que permite usar el mismo solver local en todas las etapas fuera de l\'inea y plantear en l\'inea un problema diferenciable en los \'angulos, cuyo paso es un problema cuadr\'atico con t\'erminos de p\'erdidas dispersos, convexo por la elecci\'on $\lambda_u>2\lambda_\ell c$ (Proposici\'on~\ref{prop:ch6_pd}).
+Una segunda lecci\'on se refiere a la formulaci\'on. La eliminaci\'on completa de las variables enteras es lo que permite usar el mismo \textit{solver} local en todas las etapas fuera de l\'inea y plantear en l\'inea un problema diferenciable en los \'angulos, cuyo paso es un problema cuadr\'atico con t\'erminos de p\'erdidas dispersos, convexo por la elecci\'on $\lambda_u>2\lambda_\ell c$ (Proposici\'on~\ref{prop:ch6_pd}).
 
 \paragraph{Contribuciones.} La Tabla~\ref{tab:ch8_contribuciones} vincula cada contribuci\'on de la Secci\'on~\ref{sec:ch1_contribuciones} con su evidencia y con su principal limitaci\'on.
 
@@ -41,7 +41,7 @@ Una segunda lecci\'on se refiere a la formulaci\'on. La eliminaci\'on completa d
     \toprule
     Contribuci\'on & Evidencia & Limitaci\'on principal \\
     \midrule
-    Formulaci\'on continua del OPP multipolar & Tabla completa con un solver local en $\approx$\SI{45}{\minute}; 440 de 1000 arranques factibles (Secci\'on~\ref{sec:ch5_solucion}) & Sin garant\'ia de optimalidad global; tabla discontinua en $\varphi$ \\
+    Formulaci\'on continua del OPP multipolar & Tabla completa con un \textit{solver} local en $\approx$\SI{45}{\minute}; 440 de 1000 arranques factibles (Secci\'on~\ref{sec:ch5_solucion}) & Sin garant\'ia de optimalidad global; tabla discontinua en $\varphi$ \\
     Modelo anal\'itico de p\'erdidas del T-Type SiC & Identifica al RT-OPP como la estrategia de menores p\'erdidas en los ocho puntos (Tabla~\ref{tab:ch7_puntos}) & Ignora el rizado; energ\'ias de hoja de datos; desviaciones de 1.5 a \SI{7.0}{\watt} \\
     Optimizador en tiempo real & Proposici\'on~\ref{prop:ch6_pd}; TDD a un tercio del l\'imite con menos de 0.4\% de cambio en p\'erdidas; TDD de 29.5 a 3.9\% en $\approx$1 per\'iodo (Secci\'on~\ref{sec:ch7_rt}) & Conmutaci\'on subponderada en l\'inea; tiempo de ejecuci\'on no reportado \\
     Validaci\'on experimental & Reducciones medidas medias de 42\% y 11\%; 6.3\% menos p\'erdidas al compensar (Secciones~\ref{sec:ch7_medicion} y~\ref{sec:ch7_compensacion}) & Prototipo de laboratorio de \SI{10}{\kilo\watt}; ocho puntos de operaci\'on \\
@@ -60,7 +60,7 @@ Una segunda lecci\'on se refiere a la formulaci\'on. La eliminaci\'on completa d
     \toprule
     OE & Desarrollo & Evidencia \\
     \midrule
-    1 & Caps.~\ref{ch3} y~\ref{ch5}: \'angulo virtual, restricciones lineales de nivel y problema~\eqref{eq:ch5_nlp}. & Tabla completa con un solver local en $\approx$\SI{45}{\minute} (Sec.~\ref{sec:ch5_solucion}); trayectorias continuas en $M$ (Figura~\ref{fig:ch5_angulosM}). \\
+    1 & Caps.~\ref{ch3} y~\ref{ch5}: \'angulo virtual, restricciones lineales de nivel y problema~\eqref{eq:ch5_nlp}. & Tabla completa con un \textit{solver} local en $\approx$\SI{45}{\minute} (Sec.~\ref{sec:ch5_solucion}); trayectorias continuas en $M$ (Figura~\ref{fig:ch5_angulosM}). \\
     2 & Cap.~\ref{ch4}: modelos~\eqref{eq:ch4_pcond} y~\eqref{eq:ch4_psw}, integrados en~\eqref{eq:ch5_nlp}. & Identifica al RT-OPP como la estrategia de menores p\'erdidas en los ocho puntos medidos; desviaci\'on media modelo--medici\'on de 1.5 a \SI{7.0}{\watt} (Sec.~\ref{sec:ch7_discrepancias}). \\
     3 & Sec.~\ref{sec:ch7_setup}: prototipo T-Type SiC de \SI{10}{\kilo\watt} con filtro LCL, emulador de red, OP4510 y analizador PW6001. & Mediciones de p\'erdidas en ocho puntos de operaci\'on y ensayos de compensaci\'on (Secs.~\ref{sec:ch7_medicion} y~\ref{sec:ch7_compensacion}). \\
     4 & Cap.~\ref{ch6}: control de corriente en ejes $dq$, observador arm\'onico y optimizador SQP con una iteraci\'on GN por actualizaci\'on. & Proposici\'on~\ref{prop:ch6_pd}; ejecuci\'on en $\approx$30\% de $T_s$ en el OP4510; TDD a un tercio del l\'imite (Sec.~\ref{sec:ch7_rt}). \\

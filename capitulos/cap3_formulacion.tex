@@ -58,7 +58,7 @@ La \'unica desventaja de HWS es que duplica el n\'umero de variables respecto de
 
 \subsection{Formulaci\'on con variables enteras}
 
-La formulaci\'on habitual describe el semiciclo $[0,\pi)$ mediante los \'angulos continuos $\alpha_i$ y los sentidos enteros $\Delta u_i\in\{-1,+1\}$, o equivalentemente mediante los niveles $u_i\in\{-1,0,1\}$ que el patr\'on toma entre transiciones. El problema de optimizaci\'on que resulta es mixto entero, de dif\'icil soluci\'on: un solver local no puede derivar respecto de una variable entera, y una b\'usqueda combinatoria sobre los sentidos de $2d$ transiciones crece exponencialmente con $d$.
+La formulaci\'on habitual describe el semiciclo $[0,\pi)$ mediante los \'angulos continuos $\alpha_i$ y los sentidos enteros $\Delta u_i\in\{-1,+1\}$, o equivalentemente mediante los niveles $u_i\in\{-1,0,1\}$ que el patr\'on toma entre transiciones. El problema de optimizaci\'on que resulta es mixto entero, de dif\'icil soluci\'on: un \textit{solver} local no puede derivar respecto de una variable entera, y una b\'usqueda combinatoria sobre los sentidos de $2d$ transiciones crece exponencialmente con $d$.
 
 \subsection{Definici\'on del \'angulo virtual}
 
@@ -95,7 +95,7 @@ Para $n$ impar se cumple $\sin(n(\alpha+\pi))=-\sin(n\alpha)$ y $\cos(n(\alpha+\
   b_n = \frac{2}{n\pi}\sum_{i=1}^{2d}\cos(n\gamma_i),
   \label{eq:ch3_fourier}
 \end{equation}
-expresiones libres de variables enteras. Conviene advertir que~\eqref{eq:ch3_fourier} solo representa el patr\'on para $n$ impar: evaluada en un $n$ par entrega un valor no nulo que la forma de onda real no tiene, porque sus arm\'onicos pares se anulan por~\eqref{eq:ch3_hws}. Por eso en esta tesis solo se eval\'ua en los \'ordenes de $\Nset$, definidos en~\eqref{eq:ch3_N}. La variable $\Delta u_i$ ha desaparecido y el problema se vuelve no lineal continuo, apto para solvers locales basados en gradiente. Las derivadas de~\eqref{eq:ch3_fourier} respecto de cada \'angulo son, adem\'as, inmediatas, y se usar\'an en el Cap\'itulo~\ref{ch6}.
+expresiones libres de variables enteras. Conviene advertir que~\eqref{eq:ch3_fourier} solo representa el patr\'on para $n$ impar: evaluada en un $n$ par entrega un valor no nulo que la forma de onda real no tiene, porque sus arm\'onicos pares se anulan por~\eqref{eq:ch3_hws}. Por eso en esta tesis solo se eval\'ua en los \'ordenes de $\Nset$, definidos en~\eqref{eq:ch3_N}. La variable $\Delta u_i$ ha desaparecido y el problema se vuelve no lineal continuo, apto para \textit{solvers} locales basados en gradiente. Las derivadas de~\eqref{eq:ch3_fourier} respecto de cada \'angulo son, adem\'as, inmediatas, y se usar\'an en el Cap\'itulo~\ref{ch6}.
 
 La amplitud del arm\'onico $n$ de la tensi\'on de salida es
 \begin{equation}
@@ -110,7 +110,7 @@ Con la convenci\'on de~\eqref{eq:ch3_serie}, una fundamental de fase nula respec
 
 \subsection{La restricci\'on entera residual}
 
-El \'angulo virtual elimina la variable entera de los coeficientes de Fourier, pero no garantiza por s\'i solo que el patr\'on permanezca dentro de los tres niveles disponibles. Una secuencia de dos transiciones ascendentes consecutivas llevar\'ia la salida de $0$ a $+2$, un nivel que el convertidor no puede producir. Incluso con el \'angulo virtual, el modelo de \citeA{Koukoula2024Junction} retiene por ello una restricci\'on entera de nivel, $-1\le u_i\le 1$, sobre los niveles reconstruidos a partir de los \'angulos, lo que obliga a reconstruir las posiciones de conmutaci\'on en cada iteraci\'on del solver.
+El \'angulo virtual elimina la variable entera de los coeficientes de Fourier, pero no garantiza por s\'i solo que el patr\'on permanezca dentro de los tres niveles disponibles. Una secuencia de dos transiciones ascendentes consecutivas llevar\'ia la salida de $0$ a $+2$, un nivel que el convertidor no puede producir. Incluso con el \'angulo virtual, el modelo de \citeA{Koukoula2024Junction} retiene por ello una restricci\'on entera de nivel, $-1\le u_i\le 1$, sobre los niveles reconstruidos a partir de los \'angulos, lo que obliga a reconstruir las posiciones de conmutaci\'on en cada iteraci\'on del \textit{solver}.
 
 \subsection{Ordenamiento de los \'angulos}
 
@@ -137,7 +137,7 @@ La desigualdad~\eqref{eq:ch3_nivel_max} impide superar el nivel m\'aximo y~\eqre
   \includegraphics[width=\textwidth]{figures/fig_contadores.pdf}
   \caption[Contadores de transiciones y desigualdades de nivel]{Nivel $u(\theta)$ (arriba) y contadores de ascensos $A(\theta)$ y descensos $D(\theta)$ (abajo) en el primer semiciclo de dos patrones con $d=4$. Izquierda: patr\'on factible, con un pulso de nivel $-1$; las escaleras nunca se separan en m\'as de una unidad. Derecha: al adelantar el tercer ascenso respecto del segundo descenso se viola~\eqref{eq:ch3_nivel_max} y el nivel alcanza $+2$ (franja sombreada). Ejemplo ilustrativo.}
   \label{fig:ch3_contadores}
-\end{figure} Junto con~\eqref{eq:ch3_orden1}--\eqref{eq:ch3_orden2}, el conjunto factible queda descrito exclusivamente por restricciones lineales en $\bgam$: un poliedro. La restricci\'on entera ha desaparecido y el solver ya no necesita reconstruir los niveles en cada iteraci\'on.
+\end{figure} Junto con~\eqref{eq:ch3_orden1}--\eqref{eq:ch3_orden2}, el conjunto factible queda descrito exclusivamente por restricciones lineales en $\bgam$: un poliedro. La restricci\'on entera ha desaparecido y el \textit{solver} ya no necesita reconstruir los niveles en cada iteraci\'on.
 
 \subsection{Interpretaci\'on en t\'erminos de pulsos}
 
