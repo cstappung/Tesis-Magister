@@ -140,3 +140,14 @@ Hay copias de respaldo de cada paso en el scratchpad de la sesión (`backup_r2` 
 ## Ronda 2 con la app: relevancia con datos de Chile
 - Al párrafo inicial del Cap. 1 se agregó una frase con datos del sistema eléctrico chileno: la capacidad solar y eólica (casi la mitad de 39,2 GW) y el crecimiento del almacenamiento con baterías (de 1,2 a 3,2 GW en 2025, con 4,6 GW previstos para 2026).
 - Fuente: Informe de Monitoreo 2025 del Coordinador Eléctrico Nacional (`CEN2026Monitoreo`, nueva entrada en `Tesis.bib`).
+
+## Ronda 3 con la app: Resumen y Abstract
+- **Resumen reescrito** (297 palabras compiladas; antes, 363). Sigue el orden de la guía:
+  - contexto y objetivo;
+  - método;
+  - resultados y conclusión respecto de la hipótesis.
+  - La primera frase dice ahora que los convertidores de alta potencia operan a baja frecuencia para limitar sus pérdidas.
+  - Se agregaron los 950 Hz por dispositivo.
+  - Se quitaron detalles que siguen en el cuerpo: el rizado, los armónicos inyectados, el 6.3 %, los IGCT y los 200 µs.
+- **Abstract:** es la traducción del nuevo Resumen.
+- **Orden:** el Resumen va antes que el Abstract (`main.tex`).
