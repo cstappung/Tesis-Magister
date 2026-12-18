@@ -172,3 +172,7 @@ Hay copias de respaldo de cada paso en el scratchpad de la sesión (`backup_r2` 
 - **Metodología y alcance:**
   - Se quitó "cuantitativo" y el paréntesis largo.
   - El alcance se reescribió como un párrafo argumentado, con los 17 armónicos optimizados y la razón de d = 19.
+
+## Versión parcial para el profesor (`main_ch1.tex`)
+- **`main_ch1.tex`:** sale de `main.tex` y contiene las páginas preliminares, el Capítulo 1 y solo las referencias que cita ese capítulo.
+- **`compilar_ch1.sh`:** extrae de `main.aux` las etiquetas de los Capítulos 2 a 8 y de los anexos a `main_ext.aux` y compila. Así, las referencias a otros capítulos muestran su número en vez de "??".
