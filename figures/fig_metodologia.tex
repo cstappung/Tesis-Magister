@@ -1,0 +1,38 @@
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{times}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shadows,shapes.geometric}
+\definecolor{cajaA}{HTML}{FDF0D5}
+\definecolor{cajaB}{HTML}{F7D9A0}
+\definecolor{borde}{HTML}{5A4A2A}
+\definecolor{datoA}{HTML}{E4F1FB}
+\definecolor{datoB}{HTML}{B9D8F2}
+\begin{document}
+\begin{tikzpicture}[
+  font=\small,
+  etapa/.style={draw=borde, line width=0.6pt, top color=cajaA, bottom color=cajaB,
+    minimum width=27mm, minimum height=11mm, align=center, drop shadow={opacity=0.25,shadow xshift=0.6mm,shadow yshift=-0.6mm}},
+  dato/.style={cylinder, shape border rotate=90, aspect=0.18, draw=borde, line width=0.6pt,
+    top color=datoA, bottom color=datoB, minimum width=19mm, minimum height=11mm, align=center},
+  flecha/.style={-{Stealth[length=2mm]}, line width=0.6pt},
+  nota/.style={font=\footnotesize, align=center, text width=29mm, anchor=north},
+  capit/.style={font=\footnotesize, anchor=north}
+]
+\node[etapa] (m) {Modelado};
+\node[etapa, right=8mm of m] (f) {Optimizaci\'on\\fuera de l\'inea};
+\node[dato,  right=7mm of f] (t) {Tabla de\\patrones};
+\node[etapa, right=7mm of t] (o) {Optimizaci\'on\\en l\'inea};
+\node[etapa, right=8mm of o] (v) {Validaci\'on};
+\draw[flecha] (m) -- (f); \draw[flecha] (f) -- (t); \draw[flecha] (t) -- (o); \draw[flecha] (o) -- (v);
+\node[nota] (nm) at ([yshift=-3mm]m.south) {\'Angulo virtual\\restricciones lineales\\p\'erdidas y filtro LCL};
+\node[nota] (nf) at ([yshift=-3mm]f.south) {Programa no lineal\\Julia e Ipopt\\multiarranque};
+\node[nota,text width=21mm] (nt) at ([yshift=-3mm]t.south) {$\boldsymbol{\gamma}^0(M,\varphi)$};
+\node[nota] (no) at ([yshift=-3mm]o.south) {SQP con un paso\\de Gauss--Newton\\OPAL-RT OP4510};
+\node[nota] (nv) at ([yshift=-3mm]v.south) {Prototipo de 10~kW\\con red distorsionada};
+\foreach \a/\c in {m/Cap\'itulos 3 y 4, f/Cap\'itulo 5, o/Cap\'itulo 6, v/Cap\'itulo 7}
+  \node[capit] at ([yshift=-15.5mm]\a.south) {\textit{\c}};
+\end{tikzpicture}
+\end{document}
