@@ -151,3 +151,24 @@ Hay copias de respaldo de cada paso en el scratchpad de la sesión (`backup_r2` 
   - Se quitaron detalles que siguen en el cuerpo: el rizado, los armónicos inyectados, el 6.3 %, los IGCT y los 200 µs.
 - **Abstract:** es la traducción del nuevo Resumen.
 - **Orden:** el Resumen va antes que el Abstract (`main.tex`).
+
+## Ronda 4 con la app: comentarios del lector sobre el Cap. 1
+- **Redacción:**
+  - "Inversor fuente de tensión" pasa a ser "inversor".
+  - En la frase de Chile se quitó "de alta potencia".
+  - En "Esquema propuesto" se eliminaron los dos puntos.
+  - "Bornes" se reemplazó por una descripción más clara de la medición de pérdidas.
+  - En la estructura se quitó "para no interrumpir la exposición".
+- **Motivación:** se citan los trabajos de Tsekouras, Aguilera y Geyer, que ajustan el OPP en tiempo real para redes distorsionadas pero sin considerar las pérdidas.
+- **Planteamiento:** el cierre del ítem (iii) se simplificó a que no se ha reportado un OPP multipolar optimizado en línea.
+- **Hipótesis:** la hipótesis y su criterio de cumplimiento incluyen ahora la red con distorsión armónica de fondo. El Cap. 8 ya contrasta ese caso.
+- **Objetivos:** se agregó un párrafo introductorio y se quitaron las referencias a capítulos de los objetivos específicos.
+- **Publicaciones:** se completó el artículo de SPEC 2026 (C. Stappung y J. Pereda, Cartagena).
+- **Figura 1.1:** ahora es el esquema de control del autor, tomado del paper y reducido a 300 dpi (`figures/fig_esquema_control.png`), con un pie de una frase.
+- **Figura 1.2:**
+  - Se redibujó en TikZ (`figures/fig_metodologia.tex` y `.pdf`) con el estilo del esquema de control.
+  - Lleva un pie nuevo.
+  - La etapa de validación dice solo "Prototipo de 10 kW con red distorsionada".
+- **Metodología y alcance:**
+  - Se quitó "cuantitativo" y el paréntesis largo.
+  - El alcance se reescribió como un párrafo argumentado, con los 17 armónicos optimizados y la razón de d = 19.
