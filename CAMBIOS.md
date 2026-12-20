@@ -233,3 +233,14 @@ Basada en la review de Zhang, Chen y Xu (IEEE TPEL, 2025) anotada por el autor.
   - Los títulos de `\paragraph` aparecen en negrita y las listas `description` se separan por ítem.
   - Las citas usan "y cols.".
 - **Figura 2.3:** se reemplazó la figura ilustrativa por el espectro simulado del paper (`fig_tdd_b.png`, la misma del Cap. 7), con su texto y pie actualizados. En la leyenda de la imagen, SV-GDPWM pasa a H6-GDPWM.
+
+## Ronda 8: comentarios del lector al Cap. 2 (P22–P55)
+- **Línea de tiempo:** el último hito en línea pasa a 2026, el ajuste por programación cuadrática de Tsekouras y cols.
+- **2.7:**
+  - Se agregó por qué no es viable almacenar patrones para toda distorsión: 760 kB frente a unos 76 TB, con las cifras del paper.
+  - La subsección de control en lazo cerrado se redujo a un párrafo que la sitúa fuera del alcance de la tesis.
+  - Se quitaron las subsecciones de 2.7.
+  - Las redes neuronales mencionan el ajuste posterior por SQP de Ibáñez-Hidalgo y cols. (2024).
+- **SHC como filtro activo:** se cita a Ibáñez-Hidalgo y cols. (2024, TPEL y OJIES). La nueva referencia OJIES cierra el TODO.
+- **Síntesis:** se quitó "y no solo una restricción".
+- **Penalización de los metaheurísticos:** la suma usa K en lugar de N.
