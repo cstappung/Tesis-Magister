@@ -1,4 +1,4 @@
-\documentclass[border=2pt]{standalone}
+\documentclass[border=3pt]{standalone}
 \usepackage[T1]{fontenc}
 \usepackage{times}
 \usepackage{tikz}
@@ -8,34 +8,49 @@
 \definecolor{borde}{HTML}{5A4A2A}
 \definecolor{datoA}{HTML}{E4F1FB}
 \definecolor{datoB}{HTML}{B9D8F2}
+\definecolor{bordeB}{HTML}{2E4A62}
 \begin{document}
 \begin{tikzpicture}[x=1mm,y=1mm,
-  hito/.style={draw=borde, line width=0.5pt, top color=cajaA, bottom color=cajaB, align=center,
-     font=\footnotesize, inner sep=2.5pt, text width=24mm, drop shadow={opacity=0.2,shadow xshift=0.5mm,shadow yshift=-0.5mm}},
-  enlinea/.style={hito, top color=datoA, bottom color=datoB},
-  anio/.style={font=\footnotesize\bfseries, text=borde}]
-\draw[-{Stealth[length=2.5mm]}, line width=0.8pt, draw=borde] (-6,0) -- (140,0);
-% (posicion en x, anio, arriba/abajo, texto)
-\foreach \x/\a/\y/\t/\e in {
-  7/1964/1/{Eliminaci\'on selectiva\\de arm\'onicos}/hito,
-  21/1973/-1/{SHE generalizada\\a $N$ arm\'onicos}/hito,
-  35/1977/1/{Minimizaci\'on de\\la distorsi\'on (OPP)}/hito,
-  49/1994/-1/{Seguimiento de\\trayectoria}/enlinea,
-  63/2007/1/{Mitigaci\'on para\\c\'odigos de red}/hito,
-  77/2012/-1/{Control predictivo\\de patrones (MP$^3$C)}/enlinea,
-  91/2014/1/{Control selectivo\\(compensaci\'on)}/hito,
-  105/2020/-1/{OPP multipolar}/hito,
-  119/2024/1/{P\'erdidas y\\temperatura acotadas}/hito,
-  133/2026/-1/{Ajuste en l\'inea con\\red distorsionada}/enlinea}
+  caja/.style={draw=borde, line width=0.5pt, rounded corners=1.2mm, top color=cajaA, bottom color=cajaB,
+     align=center, font=\footnotesize, inner sep=2.2pt, text width=25mm,
+     drop shadow={opacity=0.18,shadow xshift=0.5mm,shadow yshift=-0.5mm}},
+  enlinea/.style={caja, draw=bordeB, top color=datoA, bottom color=datoB},
+  cita/.style={font=\scriptsize\itshape, text=black!70},
+  anio/.style={font=\footnotesize\bfseries, fill=white, inner sep=1pt}]
+% eje
+\draw[line width=1.1pt, draw=borde, -{Stealth[length=3mm]}] (-4,0) -- (152,0);
+% hitos de formulacion (arriba, dos alturas alternadas)
+\foreach \x/\a/\h/\t/\c in {
+  4/1964/9/{Eliminaci\'on selectiva\\de arm\'onicos (SHE)}/{Turnbull (1964)},
+  20/1973/27/{SHE generalizada a\\varios arm\'onicos}/{Patel y Hoft (1973)},
+  36/1977/9/{Minimizaci\'on de\\la distorsi\'on (OPP)}/{Buja e Indri (1977)},
+  68/2007/27/{Mitigaci\'on selectiva\\para c\'odigos de red}/{Franquelo y cols. (2007)},
+  100/2014/9/{Control selectivo\\de arm\'onicos (SHC)}/{Zhou y cols. (2014)},
+  116/2020/27/{OPP multipolar\\(generalizado)}/{Birth y cols. (2020)},
+  132/2023/9/{P\'erdidas acotadas\\en el OPP}/{Koukoula y cols. (2023)}}
 {
-  \fill[borde] (\x,0) circle (0.8mm);
-  \node[anio, anchor=\ifnum\y>0 north\else south\fi] at (\x,-1.5*\y) {\a};
-  \draw[borde, line width=0.4pt] (\x,0) -- (\x,7*\y);
-  \node[\e, anchor=\ifnum\y>0 south\else north\fi] at (\x,7*\y) {\t};
+  \draw[borde, line width=0.5pt] (\x,0) -- (\x,\h);
+  \fill[borde] (\x,0) circle (1mm);
+  \node[caja, anchor=south] (n) at (\x,\h) {\t};
+  \node[cita, anchor=south] at (n.north) {\c};
+  \node[anio, anchor=north] at (\x,-1.8) {\a};
 }
-\node[hito, anchor=west, font=\scriptsize, text width=2mm, drop shadow={opacity=0}] (l1) at (-6,-25) {};
-\node[anchor=west, font=\footnotesize] at (l1.east) {Formulaci\'on y objetivos};
-\node[enlinea, anchor=west, font=\scriptsize, text width=2mm, drop shadow={opacity=0}] (l2) at (40,-25) {};
-\node[anchor=west, font=\footnotesize] at (l2.east) {Aplicaci\'on en l\'inea y control};
+% hitos de aplicacion en linea (abajo)
+\foreach \x/\a/\t/\c in {
+  52/1994/{Seguimiento de la\\trayectoria \'optima}/{Holtz y Beyer (1994)},
+  84/2012/{Control predictivo de\\patrones (MP$^3$C)}/{Geyer y cols. (2012)},
+  148/2024/{C\'alculo en l\'inea con\\red distorsionada}/{Tsekouras y cols. (2024)}}
+{
+  \draw[bordeB, line width=0.5pt] (\x,0) -- (\x,-9);
+  \fill[bordeB] (\x,0) circle (1mm);
+  \node[enlinea, anchor=north] (n) at (\x,-9) {\t};
+  \node[cita, anchor=north] at (n.south) {\c};
+  \node[anio, anchor=south] at (\x,1.8) {\a};
+}
+% leyenda
+\node[caja, text width=3mm, minimum height=3mm, drop shadow={opacity=0}] (l1) at (0,-31) {};
+\node[anchor=west, font=\footnotesize] at ([xshift=1mm]l1.east) {Formulaci\'on y objetivos};
+\node[enlinea, text width=3mm, minimum height=3mm, drop shadow={opacity=0}] (l2) at (46,-31) {};
+\node[anchor=west, font=\footnotesize] at ([xshift=1mm]l2.east) {Aplicaci\'on en l\'inea y control};
 \end{tikzpicture}
 \end{document}

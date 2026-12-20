@@ -1,0 +1,54 @@
+\documentclass[border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{circuitikz}
+\definecolor{camino}{HTML}{C0392B}
+\begin{document}
+\begin{circuitikz}[font=\small, line width=0.6pt]
+\ctikzset{transistors/scale=0.9}
+\tikzset{on/.style={color=camino, line width=1.3pt}}
+% ===================== (a) NPC =====================
+\begin{scope}
+\draw[on] (0,8) node[left, black]{P} -- (3,8) -- (3,7.6);
+\draw (0,0) node[left]{N} -- (3,0);
+\draw (0,8) to[C] (0,4) to[C] (0,0);
+\node[left] at (0,4) {O};
+\draw[on] (3,7.6) node[nigfete, bodydiode, anchor=D, on] (S1) {};
+\draw[on] (S1.S) -- (3,6.2) coordinate (A1) -- (3,5.9) node[nigfete, bodydiode, anchor=D, on] (S2) {};
+\draw[on] (S2.S) -- (3,4) coordinate (OUTa);
+\draw (OUTa) -- (3,3.6) node[nigfete, bodydiode, anchor=D] (S3) {};
+\draw (S3.S) -- (3,1.8) coordinate (A2) -- (3,1.5) node[nigfete, bodydiode, anchor=D] (S4) {};
+\draw (S4.S) -- (3,0);
+\foreach \s/\t in {S1/1,S2/2,S3/3,S4/4} \node[anchor=east] at ([xshift=-1pt,yshift=7pt]\s.G) {$S_\t$};
+\draw (0,4) -- (1.1,4);
+\draw (1.1,4) to[D] (1.1,6.2) -- (A1);
+\draw (A2) -- (1.1,1.8) to[D] (1.1,4);
+\node[left] at (0.75,5.1) {$D_5$};
+\node[left] at (0.75,2.9) {$D_6$};
+\draw[on, -{Latex[length=2.5mm]}] (OUTa) -- (4.6,4);
+\node[right] at (4.6,4) {a};
+\node[font=\normalsize] at (2.3,-0.8) {(a) NPC};
+\end{scope}
+% ===================== (b) T-Type =====================
+\begin{scope}[xshift=7.5cm]
+\draw[on] (0,8) node[left, black]{P} -- (4,8) -- (4,7);
+\draw (0,0) node[left]{N} -- (4,0);
+\draw (0,8) to[C] (0,4) to[C] (0,0);
+\node[left] at (0,4) {O};
+\draw[on] (4,7) node[nigfete, bodydiode, anchor=D, on] (T1) {};
+\draw[on] (T1.S) -- (4,4) coordinate (OUTb);
+\draw (OUTb) -- (4,2.6) node[nigfete, bodydiode, anchor=D] (T4) {};
+\draw (T4.S) -- (4,0);
+\node[anchor=east] at ([xshift=-1pt,yshift=7pt]T1.G) {$S_1$};
+\node[anchor=east] at ([xshift=-1pt,yshift=7pt]T4.G) {$S_4$};
+\draw (0,4) -- (0.7,4) node[nigfete, bodydiode, rotate=90, anchor=D] (T3) {};
+\draw (T3.S) -- (2.1,4) node[nigfete, bodydiode, rotate=-90, xscale=-1, anchor=S] (T2) {};
+\draw (T2.D) -- (OUTb);
+\node[above] at ([yshift=13pt]T3.center) {$S_3$};
+\node[above] at ([yshift=13pt]T2.center) {$S_2$};
+\draw[on, -{Latex[length=2.5mm]}] (OUTb) -- (5.4,4);
+\node[right] at (5.4,4) {a};
+\node[font=\normalsize] at (2.6,-0.8) {(b) T-Type};
+\end{scope}
+\end{circuitikz}
+\end{document}

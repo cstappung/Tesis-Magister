@@ -62,7 +62,7 @@ La formulaci\'on habitual describe el semiciclo $[0,\pi)$ mediante los \'angulos
 
 \subsection{Definici\'on del \'angulo virtual}
 
-El \'angulo virtual \cite{PerezBasante2019Universal} codifica el sentido de cada transici\'on en su posici\'on:
+El \'angulo virtual \cite{PerezBasante2019Universal}, presentado en la Secci\'on~\ref{sec:ch2_multipolar}, codifica el sentido de cada transici\'on en su posici\'on:
 \begin{equation}
   \gamma_i = \alpha_i + \frac{1-\Delta u_i}{2}\,\pi .
   \label{eq:ch3_virtual}
@@ -89,7 +89,7 @@ Bajo HWS los coeficientes de los arm\'onicos impares pueden calcularse sobre med
   b_n = \frac{2}{n\pi}\sum_{i=1}^{2d}\Delta u_i \cos(n\alpha_i).
   \label{eq:ch3_fourier_alpha}
 \end{equation}
-Para $n$ impar se cumple $\sin(n(\alpha+\pi))=-\sin(n\alpha)$ y $\cos(n(\alpha+\pi))=-\cos(n\alpha)$, de modo que el producto $\Delta u_i\sin(n\alpha_i)$ es exactamente $\sin(n\gamma_i)$, y an\'alogamente para el coseno. Los coeficientes se reducen a
+Como se demostr\'o en~\eqref{eq:ch2_virtual_pos} y~\eqref{eq:ch2_virtual_neg}, para $n$ impar el producto $\Delta u_i\sin(n\alpha_i)$ es exactamente $\sin(n\gamma_i)$, y an\'alogamente para el coseno. Los coeficientes se reducen a
 \begin{equation}
   a_n = -\frac{2}{n\pi}\sum_{i=1}^{2d}\sin(n\gamma_i),\qquad
   b_n = \frac{2}{n\pi}\sum_{i=1}^{2d}\cos(n\gamma_i),

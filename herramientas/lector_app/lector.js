@@ -22,6 +22,7 @@
     var d = document.createElement('div');
     d.innerHTML = b.partes.map(function (p) { return p.html; }).join(' ');
     d.querySelectorAll('.m').forEach(function (m) { m.textContent = m.textContent; });
+    d.querySelectorAll('.md').forEach(function (m) { m.textContent = ' [ecuación ' + (m.querySelector('.mdn') || {}).textContent + '] '; });
     return d.textContent.replace(/\s+/g, ' ').trim();
   }
   var RES = B.map(textoPlano);
@@ -70,10 +71,11 @@
     var mig = [b.sec, b.subsec].filter(Boolean).map(function (t, i, a) { return i === a.length - 1 ? '<b>' + esc(t) + '</b>' : esc(t); }).join(' › ');
     h.push('<div class="hoja"><div class="migas">' + (mig || '<b>Capítulo ' + L.capitulo + '. ' + esc(L.titulo) + '</b>') + '</div>');
     h.push('<article class="pagina"><div class="pnum"><span>Párrafo ' + (st.actual + 1) + ' de ' + B.length +
-      (b.tipo === 'figura' ? ' · figura ' + esc(b.num) : '') + '</span><span>' + duracion(b) + '</span></div>');
+      (b.tipo === 'figura' ? ' · figura ' + esc(b.num) : b.tipo === 'tabla' ? ' · tabla ' + esc(b.num) : '') + '</span><span>' + duracion(b) + '</span></div>');
     var cuerpo = '<div class="texto" id="texto">' + htmlPartes(b) + '</div>';
     if (b.tipo === 'destacado') cuerpo = '<div class="destacado"><div class="tt">' + esc(b.titulo) + '</div>' + cuerpo + '</div>';
     if (b.tipo === 'figura') cuerpo = '<div class="figura"><img src="' + esc(b.img) + '" alt="Figura ' + esc(b.num) + '">' + cuerpo + '</div>';
+    if (b.tipo === 'tabla') cuerpo = '<div class="figura tabla">' + cuerpo + '<img src="' + esc(b.img) + '" alt="Tabla ' + esc(b.num) + '"></div>';
     h.push(cuerpo + '</article>');
     h.push('<section class="bloque"><h2>Tu revisión de este párrafo</h2><div class="estado">' +
       '<button id="bOk" class="' + (x.ok ? 'on' : '') + '">' + (x.ok ? 'Revisado, sin cambios ✓' : 'Marcar revisado, sin cambios') + '</button></div></section>');
@@ -84,8 +86,12 @@
       '<button id="bSig" class="prim"' + (st.actual < B.length - 1 ? '' : ' disabled') + '>Siguiente ›</button></div></div>');
     $('panel').innerHTML = h.join('');
     $('panel').scrollTop = 0;
+    var MAC = L.macros || {};
     $('texto').querySelectorAll('.m').forEach(function (m) {
-      try { katex.render(m.textContent, m, { throwOnError: false }); } catch (e) { }
+      try { katex.render(m.textContent, m, { throwOnError: false, macros: MAC }); } catch (e) { }
+    });
+    $('texto').querySelectorAll('.mdt').forEach(function (m) {
+      try { katex.render(m.textContent, m, { throwOnError: false, displayMode: true, macros: MAC }); } catch (e) { }
     });
     $('texto').addEventListener('click', function (ev) {
       var s = ev.target.closest('.s'); if (!s || String(window.getSelection())) return;

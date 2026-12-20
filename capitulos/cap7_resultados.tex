@@ -42,7 +42,7 @@ Las p\'erdidas se obtienen como la diferencia entre la potencia continua de entr
 \section{Estrategias de referencia y criterio de comparaci\'on}\label{sec:ch7_referencias}
 %------------------------------------------------------------------------------
 
-Se usan como referencia dos estrategias basadas en portadora (Secci\'on~\ref{sec:ch2_modulacion}): PWM, con disposici\'on de fase, a \SI{2850}{\hertz}, y SV-GDPWM a \SI{4050}{\hertz}. SV-GDPWM adapta la modulaci\'on discontinua de \citeA{Park2018DPWM}, que suma a las referencias de la portadora un desplazamiento con sexto arm\'onico para que cada fase se enclave de forma suave en P o en N, y la generaliza para que el intervalo de enclavamiento quede centrado en el m\'aximo de la corriente de fase.
+Se usan como referencia dos estrategias basadas en portadora (Secci\'on~\ref{sec:ch2_modulacion}): PWM, con disposici\'on de fase, a \SI{2850}{\hertz}, y H6-GDPWM a \SI{4050}{\hertz}. H6-GDPWM adapta la modulaci\'on discontinua de \citeA{Park2018DPWM}, que suma a las referencias de la portadora un desplazamiento con sexto arm\'onico para que cada fase se enclave de forma suave en P o en N, y la generaliza para que el intervalo de enclavamiento quede centrado en el m\'aximo de la corriente de fase.
 
 La elecci\'on de las frecuencias responde a un criterio de comparaci\'on equitativa. En ambos casos, $m_f$ se restringi\'o a m\'ultiplos impares de tres, para que no se generen arm\'onicos pares ni m\'ultiplos de tres, y se fij\'o en el menor valor de ese tipo que cumple IEEE~519: $m_f=57$ y $m_f=81$, respectivamente. Como se explic\'o en la Secci\'on~\ref{sec:ch2_igualcumpl}, en las portadoras el cumplimiento lo deciden los l\'imites individuales. El OPP, por su parte, conmuta cada dispositivo a \SI{950}{\hertz}, lo que equivale a \SI{1900}{\hertz} en t\'erminos de frecuencia de portadora. Como cada referencia usa la menor portadora que cumple IEEE~519, todas las estrategias se comparan con igual cumplimiento arm\'onico: cualquier diferencia de p\'erdidas es atribuible a la modulaci\'on y no a una diferencia en la calidad de corriente exigida. La Tabla~\ref{tab:ch7_estrategias} resume las tres estrategias.
 
@@ -57,13 +57,13 @@ La elecci\'on de las frecuencias responde a un criterio de comparaci\'on equitat
     \midrule
     RT-OPP, $d=19$ & --- & 1900 & 950 & 1.1--2.0 \\
     PWM & 57 & 2850 & --- & $\approx$1.2 \\
-    SV-GDPWM & 81 & 4050 & --- & 0.6--0.9 \\
+    H6-GDPWM & 81 & 4050 & --- & 0.6--0.9 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 El cumplimiento de IEEE~519 de las tres estrategias en r\'egimen se verifica en simulaci\'on (Secci\'on~\ref{sec:ch7_armonicos}); en el prototipo, el espectro de la corriente solo se reporta para el ensayo de compensaci\'on de la Secci\'on~\ref{sec:ch7_compensacion}.
-% TODO: si se dispone, agregar el espectro medido de PWM y SV-GDPWM en el prototipo para respaldar la igualdad de cumplimiento.
+% TODO: si se dispone, agregar el espectro medido de PWM y H6-GDPWM en el prototipo para respaldar la igualdad de cumplimiento.
 
 La comparaci\'on cubre el rango de operaci\'on en el plano $(I_d,I_q)$, con amplitudes de corriente entre 10 y \SI{20}{\ampere}. El punto nominal, $P_{\mathrm{out}}=\SI{9.8}{\kilo\watt}$, corresponde a $I_d=\SI{20}{\ampere}$ e $I_q=0$.
 
@@ -84,13 +84,13 @@ La comparaci\'on cubre el rango de operaci\'on en el plano $(I_d,I_q)$, con ampl
     \includegraphics[width=\textwidth]{figures/fig_tdd_b.png}
     \caption{}\label{fig:ch7_tdd_b}
   \end{subfigure}
-  \caption[Resultados de simulaci\'on: TDD y espectro de la corriente de red]{Resultados de simulaci\'on. (a) TDD de corriente en funci\'on de la potencia entregada, frente al l\'imite de 5\%. (b) Espectro arm\'onico de la corriente de red en el punto nominal, en por ciento de $\Inom$, frente a los l\'imites de IEEE~519 (escalera sombreada); la zona gris corresponde a $n>50$. Verde: RT-OPP; azul: PWM a \SI{2850}{\hertz}; naranja: SV-GDPWM a \SI{4050}{\hertz}.}
+  \caption[Resultados de simulaci\'on: TDD y espectro de la corriente de red]{Resultados de simulaci\'on. (a) TDD de corriente en funci\'on de la potencia entregada, frente al l\'imite de 5\%. (b) Espectro arm\'onico de la corriente de red en el punto nominal, en por ciento de $\Inom$, frente a los l\'imites de IEEE~519 (escalera sombreada); la zona gris corresponde a $n>50$. Verde: RT-OPP; azul: PWM a \SI{2850}{\hertz}; naranja: H6-GDPWM a \SI{4050}{\hertz}.}
   \label{fig:ch7_tdd}
 \end{figure}
 
 \subsection{Distorsi\'on total}
 
-La Figura~\ref{fig:ch7_tdd_a} muestra la TDD de corriente simulada a lo largo de un barrido de potencia. Las tres estrategias quedan muy por debajo del l\'imite de 5\%: el RT-OPP entre 1.1 y 2.0\%, PWM en torno a 1.2\% y SV-GDPWM entre 0.6 y 0.9\%. Como se anticip\'o en la Secci\'on~\ref{sec:ch2_igualcumpl}, en las portadoras esa holgura es un subproducto de la frecuencia de portadora. Los patrones fuera de l\'inea, en cambio, se sit\'uan en el l\'imite de 5\%, como corresponde a un problema que minimiza p\'erdidas con la TDD como restricci\'on, y la etapa en tiempo real reduce la TDD a un costo en p\'erdidas que, seg\'un el modelo, es casi nulo; esa reducci\'on deja margen para la distorsi\'on de fondo de la red.
+La Figura~\ref{fig:ch7_tdd_a} muestra la TDD de corriente simulada a lo largo de un barrido de potencia. Las tres estrategias quedan muy por debajo del l\'imite de 5\%: el RT-OPP entre 1.1 y 2.0\%, PWM en torno a 1.2\% y H6-GDPWM entre 0.6 y 0.9\%. Como se anticip\'o en la Secci\'on~\ref{sec:ch2_igualcumpl}, en las portadoras esa holgura es un subproducto de la frecuencia de portadora. Los patrones fuera de l\'inea, en cambio, se sit\'uan en el l\'imite de 5\%, como corresponde a un problema que minimiza p\'erdidas con la TDD como restricci\'on, y la etapa en tiempo real reduce la TDD a un costo en p\'erdidas que, seg\'un el modelo, es casi nulo; esa reducci\'on deja margen para la distorsi\'on de fondo de la red.
 
 \subsection{Componentes individuales}
 
@@ -103,7 +103,7 @@ Los espectros en el punto nominal (Figura~\ref{fig:ch7_tdd_b}) confirman que tod
 \begin{sidewaysfigure}
   \centering
   \includegraphics[width=0.95\textheight]{figures/fig_perdidas_idiq.png}
-  \caption[P\'erdidas modeladas en el plano $(I_d,I_q)$]{P\'erdidas modeladas en el plano $(I_d,I_q)$ para el OPP con $d=19$, PWM a \SI{2850}{\hertz} y SV-GDPWM a \SI{4050}{\hertz}: conducci\'on (a)--(c), conmutaci\'on (e)--(g) y totales (i)--(k), en vatios. La \'ultima columna indica la estrategia de menores p\'erdidas en cada punto: (d), (h) y (l). El anillo corresponde a amplitudes de corriente entre 10 y \SI{20}{\ampere}; el punto nominal ($I_d=\SI{20}{\ampere}$, $I_q=0$) est\'a en el borde derecho del anillo. El tri\'angulo y el c\'irculo marcan, respectivamente, los puntos de p\'erdidas m\'aximas y m\'inimas de cada mapa. Las p\'erdidas modeladas del RT-OPP difieren en menos de 0.4\% de las del OPP de la tabla.}
+  \caption[P\'erdidas modeladas en el plano $(I_d,I_q)$]{P\'erdidas modeladas en el plano $(I_d,I_q)$ para el OPP con $d=19$, PWM a \SI{2850}{\hertz} y H6-GDPWM a \SI{4050}{\hertz}: conducci\'on (a)--(c), conmutaci\'on (e)--(g) y totales (i)--(k), en vatios. La \'ultima columna indica la estrategia de menores p\'erdidas en cada punto: (d), (h) y (l). El anillo corresponde a amplitudes de corriente entre 10 y \SI{20}{\ampere}; el punto nominal ($I_d=\SI{20}{\ampere}$, $I_q=0$) est\'a en el borde derecho del anillo. El tri\'angulo y el c\'irculo marcan, respectivamente, los puntos de p\'erdidas m\'aximas y m\'inimas de cada mapa. Las p\'erdidas modeladas del RT-OPP difieren en menos de 0.4\% de las del OPP de la tabla.}
   \label{fig:ch7_perdidas_modelo}
 \end{sidewaysfigure}
 
@@ -111,13 +111,13 @@ La Figura~\ref{fig:ch7_perdidas_modelo} muestra las p\'erdidas dadas por el mode
 
 \subsection{P\'erdidas totales}
 
-El RT-OPP presenta las menores p\'erdidas totales en todo el rango de operaci\'on (Figura~\ref{fig:ch7_perdidas_modelo}(l)). Promediadas sobre los ocho puntos de operaci\'on ensayados en el prototipo, las p\'erdidas modeladas son de \SI{6.8}{\watt} para el RT-OPP, frente a \SI{10.1}{\watt} de PWM y \SI{10.3}{\watt} de SV-GDPWM (Figuras~\ref{fig:ch7_med_gdpwm}(a)--(b) y~\ref{fig:ch7_med_pwm}(a)), y las reducciones predichas, promediadas punto a punto, son de 34\% respecto de PWM y de 36\% respecto de SV-GDPWM. % Nota: el paper describe las reducciones como medias "over the operating range"; los valores medios de las Figs. 8-9 coinciden con el promedio de los ocho puntos rotulados.
+El RT-OPP presenta las menores p\'erdidas totales en todo el rango de operaci\'on (Figura~\ref{fig:ch7_perdidas_modelo}(l)). Promediadas sobre los ocho puntos de operaci\'on ensayados en el prototipo, las p\'erdidas modeladas son de \SI{6.8}{\watt} para el RT-OPP, frente a \SI{10.1}{\watt} de PWM y \SI{10.3}{\watt} de H6-GDPWM (Figuras~\ref{fig:ch7_med_gdpwm}(a)--(b) y~\ref{fig:ch7_med_pwm}(a)), y las reducciones predichas, promediadas punto a punto, son de 34\% respecto de PWM y de 36\% respecto de H6-GDPWM. % Nota: el paper describe las reducciones como medias "over the operating range"; los valores medios de las Figs. 8-9 coinciden con el promedio de los ocho puntos rotulados.
 
 \subsection{Origen de la ganancia}
 
 La ganancia proviene principalmente de la conmutaci\'on. Las p\'erdidas de conmutaci\'on del RT-OPP permanecen en torno a \SI{3}{\watt} en todo el rango (Figura~\ref{fig:ch7_perdidas_modelo}(e)), mientras que las de las portadoras crecen con la corriente y superan los \SI{10}{\watt} a corriente plena (Figura~\ref{fig:ch7_perdidas_modelo}(f) y~(g)). Esta diferencia es coherente con que el OPP conmuta menos veces (\SI{1900}{\hertz} de portadora equivalente, frente a 2850 y \SI{4050}{\hertz}) y ubica sus conmutaciones cerca de los cruces por cero de la corriente (Secci\'on~\ref{sec:ch5_patrones}); parte del nivel aproximadamente constante corresponde, adem\'as, al t\'ermino $P_{\mathrm{sw},0}$ de~\eqref{eq:ch4_psw}, independiente de la corriente. % TODO: cuantificar P_sw,0 frente a la parte dependiente de la corriente.
 
-En conducci\'on, las tres estrategias est\'an m\'as pr\'oximas (Figura~\ref{fig:ch7_perdidas_modelo}(a)--(c)). El RT-OPP es la de menor conducci\'on en la mayor parte del rango, salvo en cuatro bandas estrechas de \'angulo de corriente en las que SV-GDPWM, enclavada en P o N en torno al m\'aximo de la corriente, conduce durante m\'as tiempo a trav\'es de un \'unico dispositivo (Tabla~\ref{tab:ch2_estados} y Figura~\ref{fig:ch7_perdidas_modelo}(d)). PWM no es nunca la estrategia de menores p\'erdidas.
+En conducci\'on, las tres estrategias est\'an m\'as pr\'oximas (Figura~\ref{fig:ch7_perdidas_modelo}(a)--(c)). El RT-OPP es la de menor conducci\'on en la mayor parte del rango, salvo en cuatro bandas estrechas de \'angulo de corriente en las que H6-GDPWM, enclavada en P o N en torno al m\'aximo de la corriente, conduce durante m\'as tiempo a trav\'es de un \'unico dispositivo (Tabla~\ref{tab:ch2_estados} y Figura~\ref{fig:ch7_perdidas_modelo}(d)). PWM no es nunca la estrategia de menores p\'erdidas.
 
 %------------------------------------------------------------------------------
 \section{P\'erdidas medidas en el prototipo}\label{sec:ch7_medicion}
@@ -128,7 +128,7 @@ Las Figuras~\ref{fig:ch7_med_gdpwm} y~\ref{fig:ch7_med_pwm} comparan el modelo c
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_medicion_gdpwm.png}
-  \caption[P\'erdidas totales del RT-OPP y de SV-GDPWM]{P\'erdidas totales del RT-OPP y de SV-GDPWM: modelo (a)--(d) y medici\'on (e)--(h). De izquierda a derecha: p\'erdidas de SV-GDPWM, p\'erdidas del RT-OPP, diferencia absoluta y reducci\'on relativa. Los c\'irculos marcan los puntos de operaci\'on y $\mu$, r\'otulo de la figura, es el valor medio sobre los ocho puntos ensayados.}
+  \caption[P\'erdidas totales del RT-OPP y de H6-GDPWM]{P\'erdidas totales del RT-OPP y de H6-GDPWM: modelo (a)--(d) y medici\'on (e)--(h). De izquierda a derecha: p\'erdidas de H6-GDPWM, p\'erdidas del RT-OPP, diferencia absoluta y reducci\'on relativa. Los c\'irculos marcan los puntos de operaci\'on y $\mu$, r\'otulo de la figura, es el valor medio sobre los ocho puntos ensayados.}
   \label{fig:ch7_med_gdpwm}
 \end{figure}
 % TODO: confirmar el significado de los circulos punteados en I_d < 0 de las Figs. 8-9 del paper.
@@ -152,25 +152,25 @@ Las Figuras~\ref{fig:ch7_med_gdpwm} y~\ref{fig:ch7_med_pwm} comparan el modelo c
     \midrule
     RT-OPP, $d=19$ & 6.8 & 10.2 & 3.4 & --- & --- \\
     PWM, \SI{2850}{\hertz} & 10.1 & 11.6 & 1.5 & 33.9 & 11.4 \\
-    SV-GDPWM, \SI{4050}{\hertz} & 10.3 & 17.3 & 7.0 & 36.0 & 41.9 \\
+    H6-GDPWM, \SI{4050}{\hertz} & 10.3 & 17.3 & 7.0 & 36.0 & 41.9 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-El RT-OPP presenta las menores p\'erdidas medidas en todos los puntos. Respecto de SV-GDPWM, la reducci\'on medida es, en promedio, de 41.9\%, frente al 36.0\% predicho por el modelo, y supera la predicci\'on en siete de los ocho puntos; alcanza 47.9\% en $I_d=\SI{10}{\ampere}$ e $I_q=0$, donde el modelo predice 36.2\%. En ese punto las p\'erdidas medidas son de \SI{7.7}{\watt} para el RT-OPP y de \SI{14.8}{\watt} para SV-GDPWM: la modulaci\'on vectorial disipa casi el doble. La diferencia media respecto de SV-GDPWM crece de \SI{3.5}{\watt} en el modelo a \SI{7.1}{\watt} en la medici\'on.
+El RT-OPP presenta las menores p\'erdidas medidas en todos los puntos. Respecto de H6-GDPWM, la reducci\'on medida es, en promedio, de 41.9\%, frente al 36.0\% predicho por el modelo, y supera la predicci\'on en siete de los ocho puntos; alcanza 47.9\% en $I_d=\SI{10}{\ampere}$ e $I_q=0$, donde el modelo predice 36.2\%. En ese punto las p\'erdidas medidas son de \SI{7.7}{\watt} para el RT-OPP y de \SI{14.8}{\watt} para H6-GDPWM: la modulaci\'on vectorial disipa casi el doble. La diferencia media respecto de H6-GDPWM crece de \SI{3.5}{\watt} en el modelo a \SI{7.1}{\watt} en la medici\'on.
 
 Respecto de PWM, la reducci\'on medida es, en promedio, de 11.4\% y alcanza 18.8\% en $I_d=\SI{15}{\ampere}$, donde el modelo predice 30.7\%; en ese punto el RT-OPP ahorra \SI{2.5}{\watt}, frente a los \SI{3.7}{\watt} predichos. La diferencia media respecto de PWM se reduce de \SI{3.3}{\watt} en el modelo a \SI{1.4}{\watt} en la medici\'on. Estas dos tendencias opuestas, una comparaci\'on que mejora y otra que empeora al pasar del modelo a la medici\'on, se explican en la Secci\'on~\ref{sec:ch7_discrepancias}.
 
 La Tabla~\ref{tab:ch7_puntos}, en el Anexo~\ref{apB}, detalla los valores en cada uno de los ocho puntos, que permiten ubicar las cifras puntuales citadas.
 
 
-En el punto nominal ($I_d=\SI{20}{\ampere}$, $I_q=0$, $P_{\mathrm{out}}=\SI{9.8}{\kilo\watt}$; Tabla~\ref{tab:ch7_puntos}) el RT-OPP disipa \SI{12.7}{\watt} seg\'un el modelo y \SI{15.6}{\watt} seg\'un la medici\'on, y reduce las p\'erdidas medidas en 11.9\% respecto de PWM y en 37.4\% respecto de SV-GDPWM.
+En el punto nominal ($I_d=\SI{20}{\ampere}$, $I_q=0$, $P_{\mathrm{out}}=\SI{9.8}{\kilo\watt}$; Tabla~\ref{tab:ch7_puntos}) el RT-OPP disipa \SI{12.7}{\watt} seg\'un el modelo y \SI{15.6}{\watt} seg\'un la medici\'on, y reduce las p\'erdidas medidas en 11.9\% respecto de PWM y en 37.4\% respecto de H6-GDPWM.
 
 %------------------------------------------------------------------------------
 \section{Desviaciones entre modelo y medici\'on}\label{sec:ch7_discrepancias}
 %------------------------------------------------------------------------------
 
-Las p\'erdidas medidas exceden las del modelo en una desviaci\'on aproximadamente constante para cada estrategia, debida a efectos que el modelo no incluye, principalmente el rizado de corriente y las energ\'ias de conmutaci\'on, que se toman de la hoja de datos en lugar de ensayos de doble pulso sobre el prototipo (Secci\'on~\ref{sec:ch4_supuestos}). Esta desviaci\'on es, en promedio, de \SI{1.5}{\watt} para PWM, \SI{3.4}{\watt} para el RT-OPP y \SI{7.0}{\watt} para SV-GDPWM (Tabla~\ref{tab:ch7_resumen}), y su variaci\'on entre estrategias explica las brechas entre las reducciones modeladas y medidas. La Figura~\ref{fig:ch7_desviacion} lo hace visible: la desviaci\'on de PWM es menor que la del RT-OPP, lo que acerca ambas estrategias en la medici\'on, mientras que la de SV-GDPWM es mucho mayor, lo que las separa.
+Las p\'erdidas medidas exceden las del modelo en una desviaci\'on aproximadamente constante para cada estrategia, debida a efectos que el modelo no incluye, principalmente el rizado de corriente y las energ\'ias de conmutaci\'on, que se toman de la hoja de datos en lugar de ensayos de doble pulso sobre el prototipo (Secci\'on~\ref{sec:ch4_supuestos}). Esta desviaci\'on es, en promedio, de \SI{1.5}{\watt} para PWM, \SI{3.4}{\watt} para el RT-OPP y \SI{7.0}{\watt} para H6-GDPWM (Tabla~\ref{tab:ch7_resumen}), y su variaci\'on entre estrategias explica las brechas entre las reducciones modeladas y medidas. La Figura~\ref{fig:ch7_desviacion} lo hace visible: la desviaci\'on de PWM es menor que la del RT-OPP, lo que acerca ambas estrategias en la medici\'on, mientras que la de H6-GDPWM es mucho mayor, lo que las separa.
 
 \begin{figure}[tb]
   \centering
@@ -193,7 +193,7 @@ La parte de la desviaci\'on com\'un a ambas estrategias no altera el ahorro abso
 \begin{figure}[tb]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_ahorro.pdf}
-  \caption[Ahorro absoluto del RT-OPP por punto de operaci\'on]{Ahorro absoluto de p\'erdidas del RT-OPP, modelado y medido, en los ocho puntos ensayados (Tabla~\ref{tab:ch7_puntos}): (a) respecto de PWM y (b) respecto de SV-GDPWM. Los puntos est\'an ordenados por la amplitud de la corriente.}
+  \caption[Ahorro absoluto del RT-OPP por punto de operaci\'on]{Ahorro absoluto de p\'erdidas del RT-OPP, modelado y medido, en los ocho puntos ensayados (Tabla~\ref{tab:ch7_puntos}): (a) respecto de PWM y (b) respecto de H6-GDPWM. Los puntos est\'an ordenados por la amplitud de la corriente.}
   \label{fig:ch7_ahorro}
 \end{figure}
 
@@ -201,7 +201,7 @@ La parte de la desviaci\'on com\'un a ambas estrategias no altera el ahorro abso
 
 \subsection{Energ\'ias de conmutaci\'on a baja corriente}
 
-SV-GDPWM muestra la mayor desviaci\'on. Al igual que el OPP, y a diferencia de PWM, SV-GDPWM concentra sus conmutaciones lejos del m\'aximo de la corriente, es decir, a corrientes bajas, donde las energ\'ias de conmutaci\'on de la hoja de datos son menos representativas y probablemente subestiman las reales; su mayor frecuencia de portadora magnifica ese error. Como esta desviaci\'on excede la del RT-OPP, la reducci\'on medida respecto de SV-GDPWM es incluso mayor que la predicha. Caracterizar las energ\'ias de conmutaci\'on del m\'odulo mediante ensayos de doble pulso confirmar\'ia esta explicaci\'on y se deja como trabajo futuro, junto con la inclusi\'on del rizado de corriente en el modelo de p\'erdidas.
+H6-GDPWM muestra la mayor desviaci\'on. Al igual que el OPP, y a diferencia de PWM, H6-GDPWM concentra sus conmutaciones lejos del m\'aximo de la corriente, es decir, a corrientes bajas, donde las energ\'ias de conmutaci\'on de la hoja de datos son menos representativas y probablemente subestiman las reales; su mayor frecuencia de portadora magnifica ese error. Como esta desviaci\'on excede la del RT-OPP, la reducci\'on medida respecto de H6-GDPWM es incluso mayor que la predicha. Caracterizar las energ\'ias de conmutaci\'on del m\'odulo mediante ensayos de doble pulso confirmar\'ia esta explicaci\'on y se deja como trabajo futuro, junto con la inclusi\'on del rizado de corriente en el modelo de p\'erdidas.
 
 %------------------------------------------------------------------------------
 \section{Desempe\~no de la etapa en tiempo real}\label{sec:ch7_rt}
@@ -255,7 +255,7 @@ En un ensayo separado a \SI{5}{\kilo\watt}, con un quinto arm\'onico de 8\% en l
 \section{Discusi\'on}\label{sec:ch7_discusion}
 %------------------------------------------------------------------------------
 
-En conjunto, y pese a las desviaciones de la Secci\'on~\ref{sec:ch7_discrepancias}, la mejora es sistem\'atica: con igual cumplimiento arm\'onico, el RT-OPP reduce las p\'erdidas en todos los puntos medidos, hasta en 18.8\% respecto de PWM y hasta en 47.9\% respecto de SV-GDPWM. El modelo, aunque no reproduce el valor absoluto de las p\'erdidas, identifica correctamente al RT-OPP como la estrategia de menores p\'erdidas en los ocho puntos medidos, que es lo que se requiere de \'el para guiar la optimizaci\'on.
+En conjunto, y pese a las desviaciones de la Secci\'on~\ref{sec:ch7_discrepancias}, la mejora es sistem\'atica: con igual cumplimiento arm\'onico, el RT-OPP reduce las p\'erdidas en todos los puntos medidos, hasta en 18.8\% respecto de PWM y hasta en 47.9\% respecto de H6-GDPWM. El modelo, aunque no reproduce el valor absoluto de las p\'erdidas, identifica correctamente al RT-OPP como la estrategia de menores p\'erdidas en los ocho puntos medidos, que es lo que se requiere de \'el para guiar la optimizaci\'on.
 
 La Figura~\ref{fig:ch7_tdd_perdidas} resume el argumento central del cap\'itulo en el plano de distorsi\'on y p\'erdidas.
 
