@@ -4,9 +4,15 @@
 (function () {
   'use strict';
   var L = window.LECTOR, B = L.bloques;
-  var CLAVE = 'lector_tesis_cap' + L.capitulo + (L.version ? '_' + L.version : '');
+  // Varios capitulos (salida de combinar.py) o uno solo (salida de generar.py).
+  var CAPS = L.capitulos || [{ num: L.capitulo, titulo: L.titulo, colapsado: false }];
+  var MULTI = CAPS.length > 1;
+  function capDe(b) { return b.cap || CAPS[0].num; }
+  function infoCap(n) { for (var i = 0; i < CAPS.length; i++) if (CAPS[i].num === n) return CAPS[i]; return CAPS[0]; }
+  function idCorto(b) { return b.id.replace(/^C\d+/, '').slice(1); }
+  var CLAVE = 'lector_tesis_cap' + CAPS.map(function (c) { return c.num; }).join('-') + (L.version ? '_' + L.version : '');
   var MARCA = '=== DATOS PARA CLAUDE (no editar debajo de esta linea) ===';
-  var st = { com: {}, actual: 0, voz: (L.voces[0] || {}).id || '', vel: '1', seguir: true };
+  var st = { com: {}, actual: -1, col: null, voz: (L.voces[0] || {}).id || '', vel: '1', seguir: true };
   var hayStorage = true;
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -32,8 +38,17 @@
 
   // ---------------------------------------------------------------- lista
   function pintarLista() {
-    var f = $('fEstado').value, q = $('fBuscar').value.trim().toLowerCase(), h = [], grupo = null;
+    var f = $('fEstado').value, q = $('fBuscar').value.trim().toLowerCase(), h = [], grupo = null, capAct = null;
     B.forEach(function (b, i) {
+      var cn = capDe(b);
+      if (MULTI && cn !== capAct) {
+        capAct = cn; grupo = null;
+        var bc = B.filter(function (y) { return capDe(y) === cn; });
+        var rc = bc.filter(function (y) { return revisado(y.id); }).length;
+        h.push('<li class="cap' + (st.col[cn] ? ' plegado' : '') + '" data-c="' + cn + '"><span class="fl">' + (st.col[cn] ? '▸' : '▾') +
+          '</span>Capítulo ' + cn + '. ' + esc(infoCap(cn).titulo) + '<span class="cn">' + rc + '/' + bc.length + '</span></li>');
+      }
+      if (MULTI && st.col[cn]) return;
       if (f === 'sin' && revisado(b.id)) return;
       if (f === 'com' && !tieneCom(b.id)) return;
       if (q && RES[i].toLowerCase().indexOf(q) < 0) return;
@@ -41,12 +56,13 @@
       if (g !== grupo) { h.push('<li class="grupo">' + esc(g) + '</li>'); grupo = g; }
       var pt = tieneCom(b.id) ? 'com' : (revisado(b.id) ? 'ok' : '');
       h.push('<li class="it' + (i === st.actual ? ' activo' : '') + '" data-i="' + i + '"><span class="pt ' + pt + '"></span>' +
-        '<span class="id">' + b.id.slice(1) + '</span><span class="res">' + esc(RES[i].slice(0, 110)) + '</span></li>');
+        '<span class="id">' + idCorto(b) + '</span><span class="res">' + esc(RES[i].slice(0, 110)) + '</span></li>');
     });
     $('items').innerHTML = h.join('') || '<li class="grupo">Nada que mostrar</li>';
-    var n = B.filter(function (b) { return revisado(b.id); }).length;
-    $('pfill').style.width = (100 * n / B.length) + '%';
-    $('ptexto').textContent = n + ' de ' + B.length + ' párrafos revisados';
+    var vis = B.filter(function (b) { return !st.col[capDe(b)]; });
+    var n = vis.filter(function (b) { return revisado(b.id); }).length;
+    $('pfill').style.width = (vis.length ? 100 * n / vis.length : 0) + '%';
+    $('ptexto').textContent = n + ' de ' + vis.length + ' párrafos revisados';
     var a = $('items').querySelector('.activo'); if (a && a.scrollIntoViewIfNeeded) a.scrollIntoViewIfNeeded(false);
   }
 
@@ -67,10 +83,12 @@
     return h.join('').replace(/<p>\s*<\/p>/g, '');
   }
   function pintar() {
-    var b = B[st.actual], x = c(b.id), h = [];
+    var b = B[st.actual], x = c(b.id), h = [], cn = capDe(b), ic = infoCap(cn);
+    var BC = B.filter(function (y) { return capDe(y) === cn; }), k0 = BC.indexOf(b);
+    $('titulo').textContent = 'Capítulo ' + cn + '. ' + ic.titulo;
     var mig = [b.sec, b.subsec].filter(Boolean).map(function (t, i, a) { return i === a.length - 1 ? '<b>' + esc(t) + '</b>' : esc(t); }).join(' › ');
-    h.push('<div class="hoja"><div class="migas">' + (mig || '<b>Capítulo ' + L.capitulo + '. ' + esc(L.titulo) + '</b>') + '</div>');
-    h.push('<article class="pagina"><div class="pnum"><span>Párrafo ' + (st.actual + 1) + ' de ' + B.length +
+    h.push('<div class="hoja"><div class="migas">' + (mig || '<b>Capítulo ' + cn + '. ' + esc(ic.titulo) + '</b>') + '</div>');
+    h.push('<article class="pagina"><div class="pnum"><span>Párrafo ' + (k0 + 1) + ' de ' + BC.length + (MULTI ? ' · capítulo ' + cn : '') +
       (b.tipo === 'figura' ? ' · figura ' + esc(b.num) : b.tipo === 'tabla' ? ' · tabla ' + esc(b.num) : '') + '</span><span>' + duracion(b) + '</span></div>');
     var cuerpo = '<div class="texto" id="texto">' + htmlPartes(b) + '</div>';
     if (b.tipo === 'destacado') cuerpo = '<div class="destacado"><div class="tt">' + esc(b.titulo) + '</div>' + cuerpo + '</div>';
@@ -238,10 +256,14 @@
   // ---------------------------------------------------------------- navegacion
   function ir(i) {
     if (i < 0 || i >= B.length) return;
-    st.actual = i; guardar(); pintarLista(); pintar();
+    st.actual = i; st.col[capDe(B[i])] = false; guardar(); pintarLista(); pintar();
     $('lista').classList.remove('abierta');
   }
-  $('items').onclick = function (ev) { var li = ev.target.closest('li.it'); if (li) { ir(+li.getAttribute('data-i')); } };
+  $('items').onclick = function (ev) {
+    var cap = ev.target.closest('li.cap');
+    if (cap) { var n = +cap.getAttribute('data-c'); st.col[n] = !st.col[n]; guardar(); pintarLista(); return; }
+    var li = ev.target.closest('li.it'); if (li) { ir(+li.getAttribute('data-i')); }
+  };
   $('fEstado').onchange = pintarLista; $('fBuscar').oninput = pintarLista;
   $('bIndice').onclick = function () { $('lista').classList.toggle('abierta'); };
   $('panel').addEventListener('click', function () { $('lista').classList.remove('abierta'); });
@@ -272,15 +294,15 @@
   function exportar() {
     pausar();
     var Lx = [], n = B.filter(function (b) { return revisado(b.id); }).length;
-    Lx.push('COMENTARIOS DEL LECTOR - Capitulo ' + L.capitulo + ' (' + L.titulo + ')');
+    Lx.push('COMENTARIOS DEL LECTOR - ' + CAPS.map(function (c) { return 'Capitulo ' + c.num + ' (' + c.titulo + ')'; }).join(', '));
     Lx.push('Generado: ' + new Date().toLocaleString());
     if (L.version) Lx.push('Version del lector: ' + L.version);
     Lx.push('Revisados: ' + n + ' de ' + B.length + ' parrafos');
     Lx.push('');
-    var datos = { capitulo: L.capitulo, generado: new Date().toISOString(), parrafos: {} };
+    var datos = { capitulos: CAPS.map(function (c) { return c.num; }), generado: new Date().toISOString(), parrafos: {} };
     B.forEach(function (b, i) {
       var x = st.com[b.id]; if (!x || !(x.ok || tieneCom(b.id))) return;
-      Lx.push('[' + b.id + '] ' + (b.subsec || b.sec || 'Inicio') + ' -- ' + (tieneCom(b.id) ? 'CON COMENTARIOS' : 'SIN CAMBIOS'));
+      Lx.push('[' + b.id + '] ' + (b.subsec || b.sec || ('Inicio del capitulo ' + capDe(b))) + ' -- ' + (tieneCom(b.id) ? 'CON COMENTARIOS' : 'SIN CAMBIOS'));
       Lx.push('  Comienza: "' + RES[i].slice(0, 90) + '..."');
       if (x.general.trim()) Lx.push('  General: ' + x.general.trim().replace(/\n/g, '\n    '));
       x.marcas.forEach(function (m) { Lx.push('  Sobre "' + m.cita + '": ' + (m.texto.trim() || '(sin texto)').replace(/\n/g, '\n    ')); });
@@ -288,7 +310,7 @@
       datos.parrafos[b.id] = { ok: !!x.ok, general: x.general, marcas: x.marcas, inicio: RES[i].slice(0, 90) };
     });
     Lx.push(MARCA); Lx.push(JSON.stringify(datos, null, 1));
-    var contenido = Lx.join('\n'), nombre = 'comentarios_cap' + L.capitulo + '.txt';
+    var contenido = Lx.join('\n'), nombre = 'comentarios_cap' + CAPS.map(function (c) { return c.num; }).join('-') + '.txt';
     $('panel').innerHTML = '<div class="hoja"><section class="bloque"><h2>Comentarios para Claude</h2>' +
       '<p>Copia el texto y pégalo en el chat. Si abriste la app localmente, también puedes descargarlo.</p>' +
       '<p class="estado"><button class="prim" id="bCopiar">Copiar</button><button id="bDesc">Descargar .txt</button></p>' +
@@ -328,11 +350,16 @@
   // ---------------------------------------------------------------- inicio
   cargar();
   if (!st.com || typeof st.com !== 'object') st.com = {};
-  if (st.actual >= B.length) st.actual = 0;
+  if (!st.col || typeof st.col !== 'object') {
+    st.col = {}; CAPS.forEach(function (c) { st.col[c.num] = !!c.colapsado; });
+  }
+  if (st.actual < 0 || st.actual >= B.length) {
+    st.actual = 0;
+    for (var i0 = 0; i0 < B.length; i0++) if (!st.col[capDe(B[i0])]) { st.actual = i0; break; }
+  }
   if (!L.voces.some(function (v) { return v.id === st.voz; })) st.voz = (L.voces[0] || {}).id || '';
   $('sVoz').value = st.voz; $('sVel').value = st.vel; $('cSeguir').checked = st.seguir !== false;
-  $('titulo').textContent = 'Capítulo ' + L.capitulo + '. ' + L.titulo;
-  document.title = 'Lector cap. ' + L.capitulo;
+  document.title = MULTI ? 'Lector de la tesis' : 'Lector cap. ' + CAPS[0].num;
   $('bResumen').onclick = resumen; $('bExport').onclick = exportar;
   $('fImport').onchange = function () { if (this.files[0]) importar(this.files[0]); this.value = ''; };
   pintarLista(); pintar();
