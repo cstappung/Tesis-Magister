@@ -27,7 +27,12 @@
   function textoPlano(b) {
     var d = document.createElement('div');
     d.innerHTML = b.partes.map(function (p) { return p.html; }).join(' ');
-    d.querySelectorAll('.m').forEach(function (m) { m.textContent = m.textContent; });
+    d.querySelectorAll('.m').forEach(function (m) {
+      try {
+        var t = document.createElement('span'); katex.render(m.textContent, t, { throwOnError: false, macros: L.macros || {} });
+        var vis = t.querySelector('.katex-html'); m.textContent = vis ? vis.textContent : m.textContent;
+      } catch (e) { }
+    });
     d.querySelectorAll('.md').forEach(function (m) { m.textContent = ' [ecuación ' + (m.querySelector('.mdn') || {}).textContent + '] '; });
     return d.textContent.replace(/\s+/g, ' ').trim();
   }
