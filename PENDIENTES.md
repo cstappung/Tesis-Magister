@@ -1,7 +1,7 @@
 # Pendientes (TODO) de la tesis
 
 Generado automaticamente desde los comentarios `% TODO` del codigo LaTeX.
-Total: 30 pendientes.
+Total: 27 pendientes.
 
 
 ## main.tex
@@ -21,10 +21,7 @@ Total: 30 pendientes.
 
 ## capitulos/cap2_fundamentos.tex
 
-- [capitulos/cap2_fundamentos.tex:11](capitulos/cap2_fundamentos.tex#L11) agregar referencia general sobre la topologia T-Type (no esta en el paper base).
-- [capitulos/cap2_fundamentos.tex:46](capitulos/cap2_fundamentos.tex#L46) agregar referencia general de dise\~no de filtros LCL (no esta en el paper base).
 - [capitulos/cap2_fundamentos.tex:66](capitulos/cap2_fundamentos.tex#L66) verificar los valores de la Tabla y la regla de 25 % para pares con el texto de IEEE Std 519-2022 (Tabla 2, V <= 69 kV); los valores impares coinciden con la escalera de la Fig. 6(b) del paper.
-- [capitulos/cap2_fundamentos.tex:100](capitulos/cap2_fundamentos.tex#L100) referencia general sobre PD-PWM y elecci\'on de m_f (no esta en el paper base).
 - [capitulos/cap2_fundamentos.tex:155](capitulos/cap2_fundamentos.tex#L155) ampliar la revision con trabajos adicionales (por ejemplo, de los ultimos dos a\~nos) si el comite lo solicita; el paper base cita 30 referencias.
 
 ## capitulos/cap4_perdidas.tex
