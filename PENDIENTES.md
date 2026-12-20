@@ -1,7 +1,7 @@
 # Pendientes (TODO) de la tesis
 
 Generado automaticamente desde los comentarios `% TODO` del codigo LaTeX.
-Total: 28 pendientes.
+Total: 27 pendientes.
 
 
 ## main.tex
@@ -22,8 +22,7 @@ Total: 28 pendientes.
 ## capitulos/cap2_fundamentos.tex
 
 - [capitulos/cap2_fundamentos.tex:68](capitulos/cap2_fundamentos.tex#L68) verificar los valores de la Tabla y la regla de 25 % para pares con el texto de IEEE Std 519-2022 (Tabla 2, V <= 69 kV); los valores impares coinciden con la escalera de la Fig. 6(b) del paper.
-- [capitulos/cap2_fundamentos.tex:191](capitulos/cap2_fundamentos.tex#L191) agregar una referencia de SHC aplicado como filtro activo. Esto \'ultimo exige HWS, porque bajo QWS los coeficientes $a_n$ son nulos.
-- [capitulos/cap2_fundamentos.tex:322](capitulos/cap2_fundamentos.tex#L322) ampliar la revision con trabajos adicionales (por ejemplo, de los ultimos dos a\~nos) si el comite lo solicita; el paper base cita 30 referencias.
+- [capitulos/cap2_fundamentos.tex:318](capitulos/cap2_fundamentos.tex#L318) ampliar la revision con trabajos adicionales (por ejemplo, de los ultimos dos a\~nos) si el comite lo solicita; el paper base cita 30 referencias.
 
 ## capitulos/cap4_perdidas.tex
 
