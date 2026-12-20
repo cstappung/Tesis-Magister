@@ -244,3 +244,4 @@ Basada en la review de Zhang, Chen y Xu (IEEE TPEL, 2025) anotada por el autor.
 - **SHC como filtro activo:** se cita a Ibáñez-Hidalgo y cols. (2024, TPEL y OJIES). La nueva referencia OJIES cierra el TODO.
 - **Síntesis:** se quitó "y no solo una restricción".
 - **Penalización de los metaheurísticos:** la suma usa K en lugar de N.
+- **Araus y cols. (2026, TPEL):** nueva referencia, compartida por el autor. Se cita en el Cap. 2 (redes neuronales, crecimiento exponencial de la tabla y la Tabla 2.4) y en el Cap. 1 (tamaño de las tablas y redes neuronales).
