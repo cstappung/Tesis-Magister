@@ -194,3 +194,13 @@ El autor pidió aplicar todas las propuestas de la ronda antes de leer el capít
   - Liserre, Blaabjerg y Hansen (2005) para el filtro LCL;
   - Holmes y Lipo (2003) para PD-PWM.
 - **Sin cambios:** el TODO de verificación de la Tabla 2.2 contra el texto de IEEE 519 sigue pendiente.
+
+## Ronda 6: Cap. 2 como estado del arte (aplicada antes de la revisión del autor)
+Basada en la review de Zhang, Chen y Xu (IEEE TPEL, 2025) anotada por el autor.
+- **Título:** "Fundamentos y Estado del Arte". Se mantienen 2.1 a 2.3 y la síntesis final.
+- **2.4 Modulación a baja frecuencia:** motivación (pérdidas y vida útil), portadora, vectorial y discontinua, y programada con su historia (Turnbull 1964, Patel y Hoft 1973, Buja e Indri 1977).
+- **Figura 2.3 nueva:** línea de tiempo de la modulación programada (`figures/fig_historia_opp.tex`).
+- **2.5 Formulación:** serie de Fourier del patrón; simetrías QWS, HWS y sin simetría con sus ecuaciones; objetivos SHE, SHM/SHC, OPP, modo común, punto neutro y pérdidas; formulación general; patrones multipolares y ángulo virtual.
+- **2.6 Métodos de solución (nueva):** numéricos (Newton–Raphson), algebraicos (Chebyshev) y metaheurísticos (penalización), con la Tabla 2.3 comparativa.
+- **2.7 En línea:** nueva subsección de control en lazo cerrado (Holtz y Beyer, MP³C, MPC de conjunto finito).
+- **Bibliografía:** 16 referencias nuevas tomadas de la lista de la review, sin DOI por ahora.
