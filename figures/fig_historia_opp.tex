@@ -1,0 +1,41 @@
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shadows}
+\definecolor{cajaA}{HTML}{FDF0D5}
+\definecolor{cajaB}{HTML}{F7D9A0}
+\definecolor{borde}{HTML}{5A4A2A}
+\definecolor{datoA}{HTML}{E4F1FB}
+\definecolor{datoB}{HTML}{B9D8F2}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,
+  hito/.style={draw=borde, line width=0.5pt, top color=cajaA, bottom color=cajaB, align=center,
+     font=\footnotesize, inner sep=2.5pt, text width=24mm, drop shadow={opacity=0.2,shadow xshift=0.5mm,shadow yshift=-0.5mm}},
+  enlinea/.style={hito, top color=datoA, bottom color=datoB},
+  anio/.style={font=\footnotesize\bfseries, text=borde}]
+\draw[-{Stealth[length=2.5mm]}, line width=0.8pt, draw=borde] (-6,0) -- (140,0);
+% (posicion en x, anio, arriba/abajo, texto)
+\foreach \x/\a/\y/\t/\e in {
+  7/1964/1/{Eliminaci\'on selectiva\\de arm\'onicos}/hito,
+  21/1973/-1/{SHE generalizada\\a $N$ arm\'onicos}/hito,
+  35/1977/1/{Minimizaci\'on de\\la distorsi\'on (OPP)}/hito,
+  49/1994/-1/{Seguimiento de\\trayectoria}/enlinea,
+  63/2007/1/{Mitigaci\'on para\\c\'odigos de red}/hito,
+  77/2012/-1/{Control predictivo\\de patrones (MP$^3$C)}/enlinea,
+  91/2014/1/{Control selectivo\\(compensaci\'on)}/hito,
+  105/2020/-1/{OPP multipolar}/hito,
+  119/2024/1/{P\'erdidas y\\temperatura acotadas}/hito,
+  133/2026/-1/{Ajuste en l\'inea con\\red distorsionada}/enlinea}
+{
+  \fill[borde] (\x,0) circle (0.8mm);
+  \node[anio, anchor=\ifnum\y>0 north\else south\fi] at (\x,-1.5*\y) {\a};
+  \draw[borde, line width=0.4pt] (\x,0) -- (\x,7*\y);
+  \node[\e, anchor=\ifnum\y>0 south\else north\fi] at (\x,7*\y) {\t};
+}
+\node[hito, anchor=west, font=\scriptsize, text width=2mm, drop shadow={opacity=0}] (l1) at (-6,-25) {};
+\node[anchor=west, font=\footnotesize] at (l1.east) {Formulaci\'on y objetivos};
+\node[enlinea, anchor=west, font=\scriptsize, text width=2mm, drop shadow={opacity=0}] (l2) at (40,-25) {};
+\node[anchor=west, font=\footnotesize] at (l2.east) {Aplicaci\'on en l\'inea y control};
+\end{tikzpicture}
+\end{document}

@@ -1,8 +1,8 @@
 % ============================================================================
-% CAPITULO 2 - FUNDAMENTOS Y REVISION DE LA LITERATURA
+% CAPITULO 2 - FUNDAMENTOS Y ESTADO DEL ARTE
 % ============================================================================
 
-Este cap\'itulo presenta los fundamentos del sistema estudiado y sit\'ua el trabajo respecto de la literatura. Primero se describen los tres elementos que condicionan el dise\~no de la modulaci\'on, que son el inversor T-Type y su funcionamiento por estados (Secci\'on~\ref{sec:ch2_ttype}), el filtro LCL que lo conecta a la red (Secci\'on~\ref{sec:ch2_lcl}) y la norma IEEE~519, que fija la calidad exigida a la corriente (Secci\'on~\ref{sec:ch2_ieee519}). Con ese marco se revisan las familias de modulaci\'on (Secci\'on~\ref{sec:ch2_modulacion}), los patrones de pulsos \'optimos en particular (Secci\'on~\ref{sec:ch2_opp}) y los intentos de utilizarlos en l\'inea (Secci\'on~\ref{sec:ch2_enlinea}). El cap\'itulo cierra con una s\'intesis de la brecha que motiva el trabajo (Secci\'on~\ref{sec:ch2_brecha}).
+Este cap\'itulo presenta los fundamentos del sistema estudiado y sit\'ua el trabajo respecto de la literatura. Primero se describen los tres elementos que condicionan el dise\~no de la modulaci\'on, que son el inversor T-Type y su funcionamiento por estados (Secci\'on~\ref{sec:ch2_ttype}), el filtro LCL que lo conecta a la red (Secci\'on~\ref{sec:ch2_lcl}) y la norma IEEE~519, que fija la calidad exigida a la corriente (Secci\'on~\ref{sec:ch2_ieee519}). Con ese marco se revisa el estado del arte de la modulaci\'on a baja frecuencia de conmutaci\'on. Se presentan las familias de modulaci\'on y la evoluci\'on de la modulaci\'on programada (Secci\'on~\ref{sec:ch2_modulacion}), su formulaci\'on general y los objetivos que persigue (Secci\'on~\ref{sec:ch2_opp}), los m\'etodos con que se resuelve (Secci\'on~\ref{sec:ch2_solucion}) y su aplicaci\'on en l\'inea (Secci\'on~\ref{sec:ch2_enlinea}). El cap\'itulo cierra con una s\'intesis de la brecha que motiva el trabajo (Secci\'on~\ref{sec:ch2_brecha}).
 
 %------------------------------------------------------------------------------
 \section{El inversor T-Type de tres niveles}\label{sec:ch2_ttype}
@@ -90,10 +90,12 @@ La Tabla~\ref{tab:ch2_ieee519} muestra que los l\'imites individuales de alto or
 \end{figure}
 
 %------------------------------------------------------------------------------
-\section{Familias de modulaci\'on}\label{sec:ch2_modulacion}
+\section{Modulaci\'on a baja frecuencia de conmutaci\'on}\label{sec:ch2_modulacion}
 %------------------------------------------------------------------------------
 
-La modulaci\'on traduce una referencia de tensi\'on en una secuencia de estados de conmutaci\'on. Las t\'ecnicas existentes se agrupan en tres familias \cite{Edpuganti2015Survey,Zhang2025HPM}.
+En los convertidores de alta potencia, las corrientes elevadas hacen que cada conmutaci\'on tenga un costo energ\'etico y t\'ermico considerable. Para limitar las p\'erdidas y prolongar la vida \'util de los semiconductores, estos convertidores operan con frecuencias de conmutaci\'on bajas, t\'ipicamente de unos pocos cientos de hertz por dispositivo \cite{Zhang2025HPM}. A esas frecuencias, la relaci\'on entre la frecuencia de conmutaci\'on y la fundamental es peque\~na, y la elecci\'on de la t\'ecnica de modulaci\'on determina en gran medida la calidad de la corriente inyectada.
+
+La modulaci\'on traduce una referencia de tensi\'on en una secuencia de estados de conmutaci\'on. Las t\'ecnicas existentes se agrupan en tres familias, que son la modulaci\'on basada en portadora, la modulaci\'on vectorial y la modulaci\'on programada \cite{Edpuganti2015Survey,Zhang2025HPM}. Las dos primeras calculan los instantes de conmutaci\'on en cada per\'iodo de portadora a partir del valor instant\'aneo de la referencia. La tercera los calcula de antemano para todo el per\'iodo fundamental, considerando el espectro completo de la forma de onda resultante.
 
 \subsection{Modulaci\'on basada en portadora}
 
@@ -106,44 +108,174 @@ La modulaci\'on vectorial sintetiza el vector de referencia a partir de los vect
 
 \subsection{Modulaci\'on programada}
 
-Como se adelant\'o en la Secci\'on~\ref{sec:ch1_motivacion}, a baja frecuencia de conmutaci\'on las dos familias anteriores generan arm\'onicos de bajo orden, y es la modulaci\'on programada la que ofrece mejor desempe\~no arm\'onico \cite{Zhang2025HPM,Tsekouras2026RTOPP}. En ella, los \'angulos de conmutaci\'on dentro del per\'iodo fundamental se calculan de antemano resolviendo un problema matem\'atico, y se almacenan para su uso en l\'inea.
+Cuando la frecuencia de portadora se acerca a la fundamental, las dos familias anteriores dejan de separar el contenido arm\'onico de la componente \'util y generan arm\'onicos de bajo orden dif\'iciles de filtrar. A baja frecuencia de conmutaci\'on es la modulaci\'on programada la que ofrece el mejor desempe\~no arm\'onico \cite{Zhang2025HPM,Tsekouras2026RTOPP}. En ella, los \'angulos de conmutaci\'on dentro del per\'iodo fundamental se obtienen de antemano resolviendo un problema matem\'atico y se almacenan para su uso en l\'inea.
 
-La variante m\'as conocida es la eliminaci\'on selectiva de arm\'onicos (\textit{selective harmonic elimination}, SHE), que fija los \'angulos de modo que un conjunto de arm\'onicos de bajo orden se anule exactamente. Sus variantes relajan ese objetivo: la mitigaci\'on selectiva (SHM) acota los arm\'onicos en lugar de anularlos, para cumplir c\'odigos de red con menos conmutaciones \cite{Franquelo2007SHM}, y el control selectivo (SHC) les asigna valores prescritos, por ejemplo para compensar arm\'onicos presentes en la red \cite{Zhou2014SHC}. Todas ellas exigen resolver sistemas de ecuaciones trascendentes, cuya soluci\'on puede no existir, no ser \'unica o ser discontinua respecto de la referencia \cite{Wang2024SHEReview}.
+La idea se remonta a \citeA{Turnbull1964}, que en 1964 propuso ubicar las conmutaciones de un inversor para eliminar arm\'onicos seleccionados, y fue generalizada por \citeA{Patel1973} para un n\'umero arbitrario de arm\'onicos. Poco despu\'es, \citeA{Buja1977} plantearon minimizar la distorsi\'on de la corriente en lugar de anular arm\'onicos individuales, lo que dio origen a los patrones de pulsos \'optimos (\textit{optimal pulse patterns}, OPP). Desde entonces, los objetivos se han diversificado hacia el cumplimiento de c\'odigos de red, la reducci\'on de la tensi\'on de modo com\'un, la estabilidad del punto neutro y, m\'as recientemente, las p\'erdidas y la temperatura de los semiconductores. La Figura~\ref{fig:ch2_historia} resume esa evoluci\'on, y la Secci\'on~\ref{sec:ch2_opp} presenta su formulaci\'on.
 
-%------------------------------------------------------------------------------
-\section{Patrones de pulsos \'optimos}\label{sec:ch2_opp}
-%------------------------------------------------------------------------------
-
-\subsection{Planteamiento como problema de optimizaci\'on}
-
-Los patrones de pulsos \'optimos cambian el planteamiento. En lugar de imponer ecuaciones sobre unos pocos arm\'onicos, minimizan el espectro arm\'onico completo, ponderado seg\'un su efecto en la corriente, sujeto a que la componente fundamental tenga la amplitud y la fase deseadas. El resultado es un problema de programaci\'on no lineal, que hoy se resuelve con \textit{solvers} num\'ericos generales \cite{Birth2020Generalized,Geyer2024Bounded}. Como la funci\'on objetivo es no convexa, el problema admite m\'ultiples m\'inimos locales y su soluci\'on suele combinar un \textit{solver} local con alguna estrategia de b\'usqueda de puntos de partida.
-
-En convertidores conectados a la red, la funci\'on de transferencia del filtro LCL puede incluirse en el problema OPP para que la distorsi\'on se minimice directamente sobre la corriente de red \cite{Rahmanpour2023LCL}. Esa es la ponderaci\'on adoptada en esta tesis.
-
-\subsection{Simetr\'ias del patr\'on}
-
-Un patr\'on definido sobre el per\'iodo completo tiene tantos grados de libertad como conmutaciones. Es habitual imponer simetr\'ias que reducen ese n\'umero y anulan por construcci\'on ciertas familias de arm\'onicos. La simetr\'ia de cuarto de onda (QWS) exige antisimetr\'ia entre semiciclos y, adem\'as, simetr\'ia respecto de $\theta=\pi/2$, $u(\pi-\theta)=u(\theta)$; solo hay que determinar los \'angulos de un cuarto de per\'iodo, pero la fase de cada arm\'onico queda fija. La simetr\'ia de media onda (HWS) exige \'unicamente que el segundo semiciclo sea el negativo del primero; duplica el n\'umero de variables respecto de QWS pero deja libre la fase de cada arm\'onico. La elecci\'on entre ambas, y su relevancia para compensar arm\'onicos de red, se discute en la Secci\'on~\ref{sec:ch3_simetria}.
-
-\subsection{Patrones multipolares}
-
-En la formulaci\'on tradicional de un patr\'on de tres niveles, durante el semiciclo positivo solo se permiten transiciones entre $0$ y $+1$, y durante el negativo solo entre $0$ y $-1$. El OPP generalizado de \citeA{Birth2020Generalized} elimina esa restricci\'on: admite pulsos de nivel $-1$ en el semiciclo positivo y de nivel $+1$ en el negativo. Esta formulaci\'on, conocida como modulaci\'on multipolar, ampl\'ia significativamente el espacio factible y permite reducciones de la TDD de hasta un tercio respecto de la formulaci\'on tradicional con el mismo n\'umero de \'angulos.
-
-El costo de la generalizaci\'on es que el problema mezcla variables continuas (los \'angulos) con variables enteras (los niveles o los sentidos de cada transici\'on). El concepto de \'angulo virtual \cite{PerezBasante2019Universal} resuelve parte de esa dificultad codificando el sentido de cada transici\'on en la posici\'on del \'angulo, de modo que la variable entera desaparece de las expresiones de los coeficientes de Fourier. El Cap\'itulo~\ref{ch3} desarrolla esa idea y completa la eliminaci\'on de variables enteras.
-
-\subsection{Patrones con conocimiento de p\'erdidas y temperatura}
-
-Una l\'inea reciente incorpora magnitudes del convertidor en el problema OPP. En \citeA{Geyer2024Bounded} y \citeA{Koukoula2023Loss} se acotan las p\'erdidas de conducci\'on y de conmutaci\'on de los semiconductores dentro del problema, y en \citeA{Dorfling2024Thermal} y \citeA{Koukoula2024Junction} se acotan las temperaturas de juntura; el \'ultimo usa el \'angulo virtual para eliminar las variables enteras asociadas a las posiciones de conmutaci\'on. Sin embargo, est\'an orientados a convertidores NPC de media tensi\'on con dispositivos de silicio, como IGBT e IGCT, y el modelo de \citeA{Koukoula2024Junction} conserva una restricci\'on entera de nivel, $-1\le u_i\le 1$, que obliga a reconstruir las posiciones de conmutaci\'on en cada iteraci\'on del \textit{solver}.
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_historia_opp.pdf}
+  \caption[Evoluci\'on de la modulaci\'on programada]{Evoluci\'on de los objetivos y de la aplicaci\'on en l\'inea de la modulaci\'on programada, con los trabajos que se discuten en este cap\'itulo.}
+  \label{fig:ch2_historia}
+\end{figure}
 
 %------------------------------------------------------------------------------
-\section{Patrones programados en l\'inea}\label{sec:ch2_enlinea}
+\section{Formulaci\'on de la modulaci\'on programada}\label{sec:ch2_opp}
 %------------------------------------------------------------------------------
 
-Un OPP almacenado es \'optimo solo para las condiciones con que se calcul\'o. Cuando la red presenta arm\'onicos de fondo, un patr\'on calculado para una red limpia puede dejar de cumplir la norma, y precalcular patrones para distorsiones conocidas \cite{Rahmanpour2024Distorted} no resuelve el problema, porque la distorsi\'on real es desconocida y var\'ia en el tiempo \cite{David2022Aggregation}. El costo computacional del OPP es, adem\'as, la principal barrera para resolverlo completo en l\'inea \cite{Zhang2025HPM}. Las propuestas para llevar los patrones programados a la operaci\'on en l\'inea pueden ordenarse en tres familias, seg\'un el c\'omputo se realice en el propio controlador, en un aproximador entrenado o en la correcci\'on de un patr\'on almacenado.
+Todas las variantes de la modulaci\'on programada comparten un mismo punto de partida, que es la descomposici\'on en serie de Fourier de la forma de onda de salida en funci\'on de los \'angulos de conmutaci\'on. Sobre esa base, cada variante se distingue por la simetr\'ia que impone al patr\'on y por el objetivo que persigue \cite{Zhang2025HPM}.
+
+\subsection{Representaci\'on del patr\'on en serie de Fourier}
+
+Sea $u(\theta)\in\{-1,0,+1\}$ el nivel normalizado de la tensi\'on de una rama de tres niveles en funci\'on del \'angulo el\'ectrico $\theta$, de modo que la tensi\'on de rama es $(\Vdc/2)\,u(\theta)$. Un patr\'on de pulsos es una funci\'on constante a tramos y $2\pi$-peri\'odica, completamente descrita por los \'angulos $\alpha_i$ en que ocurren las transiciones y por el sentido de cada una, $\Delta u_i=\pm1$. Su desarrollo en serie de Fourier es
+\begin{equation}
+  u(\theta) = \frac{a_0}{2} + \sum_{n=1}^{\infty}\big(a_n\cos(n\theta)+b_n\sin(n\theta)\big).
+  \label{eq:ch2_serie}
+\end{equation}
+Como $u(\theta)$ solo cambia en los \'angulos de conmutaci\'on, las integrales que definen los coeficientes se reducen a sumas sobre las transiciones. Integrando por partes cada tramo constante se obtiene, para $n\ge1$,
+\begin{equation}
+  a_n = -\frac{1}{n\pi}\sum_{i=1}^{K}\Delta u_i\sin(n\alpha_i),\qquad
+  b_n = \frac{1}{n\pi}\sum_{i=1}^{K}\Delta u_i\cos(n\alpha_i),
+  \label{eq:ch2_coef}
+\end{equation}
+donde $K$ es el n\'umero de transiciones en un per\'iodo. La amplitud normalizada y la fase del arm\'onico de orden $n$ son
+\begin{equation}
+  \hat u_n = \sqrt{a_n^2+b_n^2},\qquad
+  \phi_n = \operatorname{atan2}(a_n,\,b_n),
+  \label{eq:ch2_amp}
+\end{equation}
+y la amplitud de la tensi\'on arm\'onica correspondiente es $\hat v_n=(\Vdc/2)\,\hat u_n$. Las expresiones~\eqref{eq:ch2_coef} y~\eqref{eq:ch2_amp} permiten evaluar con exactitud el efecto de cada \'angulo sobre todo el espectro, y son la base de todas las formulaciones que siguen.
+
+\subsection{Simetr\'ias del patr\'on}\label{sec:ch2_simetrias}
+
+Imponer simetr\'ias al patr\'on reduce el n\'umero de \'angulos independientes y anula por construcci\'on ciertas familias de arm\'onicos. Seg\'un la simetr\'ia, la modulaci\'on programada se clasifica en tres tipos \cite{Zhang2025HPM}.
+
+\paragraph{Simetr\'ia de cuarto de onda (QWS)} Exige antisimetr\'ia entre semiciclos, $u(\theta+\pi)=-u(\theta)$, y simetr\'ia respecto de $\theta=\pi/2$, $u(\pi-\theta)=u(\theta)$. Con ello se anulan la componente continua, los arm\'onicos pares y todos los coeficientes en coseno, y el patr\'on queda definido por los $N$ \'angulos del primer cuarto de per\'iodo,
+\begin{equation}
+  a_n = 0,\qquad b_n = \frac{4}{n\pi}\sum_{i=1}^{N}\Delta u_i\cos(n\alpha_i),\qquad
+  0<\alpha_1<\alpha_2<\dots<\alpha_N<\frac{\pi}{2},
+  \label{eq:ch2_qws}
+\end{equation}
+para $n$ impar. Es la forma m\'as usada, porque ofrece el problema m\'as peque\~no, pero fija la fase de cada arm\'onico en $0$ o en $\pi$. Por eso no sirve cuando hay que generar arm\'onicos de fase arbitraria, como al compensar arm\'onicos de la red.
+
+\paragraph{Simetr\'ia de media onda (HWS)} Exige solo la antisimetr\'ia entre semiciclos. Se anulan la componente continua y los arm\'onicos pares, pero los coeficientes en seno y en coseno de los arm\'onicos impares quedan libres,
+\begin{equation}
+  a_n = -\frac{2}{n\pi}\sum_{i=1}^{2N}\Delta u_i\sin(n\alpha_i),\qquad
+  b_n = \frac{2}{n\pi}\sum_{i=1}^{2N}\Delta u_i\cos(n\alpha_i),\qquad
+  0<\alpha_1<\dots<\alpha_{2N}<\pi .
+  \label{eq:ch2_hws}
+\end{equation}
+Duplica el n\'umero de \'angulos respecto de QWS, pero permite controlar la fase de cada arm\'onico.
+
+\paragraph{Sin simetr\'ia} Deja libres todos los \'angulos del per\'iodo. Ofrece la mayor flexibilidad, pero admite componente continua y arm\'onicos pares, y el tama\~no del problema crece r\'apidamente. Se usa poco, aunque trabajos recientes muestran que relajar la simetr\'ia puede mejorar la calidad de la corriente frente a QWS y HWS \cite{Birth2019Symmetry}.
+
+La elecci\'on entre estas simetr\'ias, y su relevancia para compensar arm\'onicos de red, se discute en la Secci\'on~\ref{sec:ch3_simetria}.
+
+\subsection{Objetivos de optimizaci\'on}\label{sec:ch2_objetivos}
+
+Sobre las expresiones anteriores se han formulado objetivos cada vez m\'as diversos. Los principales se describen a continuaci\'on, en el orden en que aparecieron.
+
+\paragraph{Eliminaci\'on selectiva de arm\'onicos (SHE)} Con $N$ \'angulos en QWS se puede fijar la fundamental y anular $N-1$ arm\'onicos de bajo orden \cite{Patel1973}. En un sistema trif\'asico de tres hilos los arm\'onicos m\'ultiplos de tres no circulan por la l\'inea, de modo que basta eliminar los de orden $6k\pm1$,
+\begin{equation}
+  b_1 = M,\qquad b_n = 0,\quad n\in\{5,7,11,13,\dots\},
+  \label{eq:ch2_she}
+\end{equation}
+donde $M$ es el \'indice de modulaci\'on. El resultado es un sistema de $N$ ecuaciones trascendentes en $N$ inc\'ognitas. Como la energ\'ia arm\'onica no desaparece, sino que se desplaza a los \'ordenes no eliminados, SHE suele aumentar los arm\'onicos inmediatamente superiores a los eliminados, que el filtro debe atenuar.
+
+\paragraph{Mitigaci\'on y control selectivo (SHM y SHC)} En lugar de anular los arm\'onicos, la mitigaci\'on selectiva los acota por los l\'imites de un c\'odigo de red, $\hat u_n\le \ell_n$, lo que permite cumplir la norma con menos conmutaciones \cite{Franquelo2007SHM}. El control selectivo, en cambio, les asigna valores prescritos de amplitud y fase, $a_n=a_n^\star$ y $b_n=b_n^\star$, por ejemplo para compensar arm\'onicos presentes en la red \cite{Zhou2014SHC}. Esto \'ultimo exige HWS, porque bajo QWS los coeficientes $a_n$ son nulos.
+
+\paragraph{Minimizaci\'on de la distorsi\'on (OPP)} \citeA{Buja1977} propusieron minimizar la distorsi\'on arm\'onica total en lugar de imponer ecuaciones sobre unos pocos arm\'onicos. En una carga inductiva, la corriente arm\'onica es aproximadamente $\hat i_n\approx\hat v_n/(n\omega_1 L)$, de modo que minimizar la distorsi\'on de la corriente equivale a resolver
+\begin{equation}
+  \min_{\boldsymbol{\alpha}}\ \sum_{n=5,7,11,\dots}^{L}\left(\frac{\hat u_n}{n}\right)^{2}
+  \quad\text{sujeto a}\quad b_1=M,\quad 0<\alpha_1<\dots<\alpha_N<\frac{\pi}{2},
+  \label{eq:ch2_chm}
+\end{equation}
+donde $L$ es el mayor orden considerado \cite{Rathore2010,Zhang2025HPM}. El factor $1/n$ pondera cada arm\'onico seg\'un su efecto en la corriente, y en lugar de anular \'ordenes concretos la optimizaci\'on reparte la distorsi\'on del modo m\'as conveniente. En convertidores conectados a la red, ese factor puede reemplazarse por la ganancia del filtro LCL en cada orden, para que la distorsi\'on se minimice directamente sobre la corriente de red \cite{Rahmanpour2023LCL}. Esa es la ponderaci\'on adoptada en esta tesis (Secci\'on~\ref{sec:ch3_lcl}).
+
+\paragraph{Otros objetivos del convertidor} La misma estructura admite objetivos propios del convertidor. La tensi\'on de modo com\'un, que en un sistema trif\'asico depende solo de los arm\'onicos m\'ultiplos de tres, puede reducirse elimin\'andolos o acot\'andolos \cite{Zhao2012CMV,Koukoula2024CMV}. En convertidores con punto neutro, la fluctuaci\'on de su potencial puede suprimirse ajustando la distribuci\'on de esos mismos arm\'onicos \cite{Guan2019NPPF}. Por \'ultimo, una l\'inea reciente incorpora las p\'erdidas de conducci\'on y de conmutaci\'on \cite{Geyer2024Bounded,Koukoula2023Loss} o la temperatura de juntura de los semiconductores \cite{Dorfling2024Thermal,Koukoula2024Junction}. Estos trabajos est\'an orientados a convertidores NPC de media tensi\'on con dispositivos de silicio, como IGBT e IGCT, y tratan las p\'erdidas como una restricci\'on acotada y no como el objetivo a minimizar.
+
+\paragraph{Formulaci\'on general} Todos estos objetivos pueden escribirse como casos particulares de un mismo problema \cite{Zhang2025HPM},
+\begin{equation}
+  \begin{aligned}
+    \min_{\boldsymbol{\alpha}}\quad & \sum_{k}\lambda_k\,J_k(\boldsymbol{\alpha}) \\
+    \text{sujeto a}\quad & b_1(\boldsymbol{\alpha}) = M,\quad a_1(\boldsymbol{\alpha}) = 0,\\
+    & 0<\alpha_1<\alpha_2<\dots<\alpha_K<\alpha_{\max},\\
+    & h_j(\boldsymbol{\alpha})\le 0,\quad j=1,\dots,m,
+  \end{aligned}
+  \label{eq:ch2_general}
+\end{equation}
+donde las funciones $J_k$ son los objetivos (distorsi\'on, modo com\'un, p\'erdidas), $\lambda_k$ sus pesos, $\alpha_{\max}$ es $\pi/2$ o $\pi$ seg\'un la simetr\'ia, y las restricciones $h_j$ recogen los requisitos adicionales, como los l\'imites individuales de un c\'odigo de red. La restricci\'on $a_1=0$ solo es necesaria cuando la simetr\'ia deja libre la fase de la fundamental. Las restricciones de la fundamental y de orden de los \'angulos son comunes a todas las variantes, y el resto se agrega seg\'un la aplicaci\'on. Cada requisito adicional consume parte de los grados de libertad del patr\'on, de modo que, con pocas conmutaciones y muchas restricciones simult\'aneas, el problema puede quedar sin soluci\'on factible \cite{Zhang2025HPM}.
+
+\subsection{Patrones multipolares y \'angulo virtual}
+
+En la formulaci\'on tradicional de un patr\'on de tres niveles, durante el semiciclo positivo solo se permiten transiciones entre $0$ y $+1$, y durante el negativo solo entre $0$ y $-1$. El OPP generalizado de \citeA{Birth2020Generalized} elimina esa restricci\'on y admite pulsos de nivel $-1$ en el semiciclo positivo y de nivel $+1$ en el negativo. Esta formulaci\'on, conocida como modulaci\'on multipolar, ampl\'ia significativamente el espacio factible y permite reducciones de la TDD de hasta un tercio respecto de la formulaci\'on tradicional con el mismo n\'umero de \'angulos.
+
+El costo de la generalizaci\'on es que el problema mezcla variables continuas, los \'angulos, con variables enteras, los niveles o los sentidos $\Delta u_i$ de cada transici\'on. El concepto de \'angulo virtual \cite{PerezBasante2019Universal} resuelve parte de esa dificultad codificando el sentido de cada transici\'on en la posici\'on del \'angulo, de modo que la variable entera desaparece de las expresiones~\eqref{eq:ch2_coef}. Aun as\'i, el modelo de \citeA{Koukoula2024Junction} conserva una restricci\'on entera de nivel, $-1\le u_i\le 1$, que obliga a reconstruir las posiciones de conmutaci\'on en cada iteraci\'on del \textit{solver}. El Cap\'itulo~\ref{ch3} desarrolla la idea del \'angulo virtual y completa la eliminaci\'on de variables enteras.
+
+%------------------------------------------------------------------------------
+\section{M\'etodos de soluci\'on}\label{sec:ch2_solucion}
+%------------------------------------------------------------------------------
+
+Los problemas~\eqref{eq:ch2_she} a~\eqref{eq:ch2_general} son no lineales y, en general, no convexos, por lo que resolverlos es una parte central de la modulaci\'on programada. Los m\'etodos empleados se agrupan en tres tipos \cite{Zhang2025HPM}, que la Tabla~\ref{tab:ch2_metodos} compara.
+
+\begin{table}[!htb]
+  \centering
+  \caption[Comparaci\'on de los m\'etodos de soluci\'on]{Comparaci\'on de los m\'etodos de soluci\'on de la modulaci\'on programada.}
+  \label{tab:ch2_metodos}
+  \small
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}}
+    \toprule
+    M\'etodo & Problemas que resuelve & Ventajas & Limitaciones \\
+    \midrule
+    Num\'erico (gradiente) & Ecuaciones y optimizaci\'on & Convergencia r\'apida y precisa & Soluci\'on local, dependiente del punto inicial \\
+    Algebraico & Solo sistemas de ecuaciones (SHE, SHC) & Entrega todas las soluciones & Costo creciente con el n\'umero de \'angulos \\
+    Metaheur\'istico & Ecuaciones y optimizaci\'on & No requiere punto inicial & Costo alto, convergencia incierta, ajuste de par\'ametros \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{M\'etodos num\'ericos basados en gradiente} Son los m\'as antiguos y se usan desde los primeros trabajos de SHE \cite{Patel1973}. Actualizan los \'angulos en la direcci\'on que indica el gradiente del problema. Para un sistema de ecuaciones $\mathbf{F}(\boldsymbol{\alpha})=\mathbf{0}$, como~\eqref{eq:ch2_she}, la iteraci\'on de Newton--Raphson es
+\begin{equation}
+  \boldsymbol{\alpha}^{k+1} = \boldsymbol{\alpha}^{k} - \mathbf{J}_F(\boldsymbol{\alpha}^{k})^{-1}\,\mathbf{F}(\boldsymbol{\alpha}^{k}),
+  \label{eq:ch2_newton}
+\end{equation}
+donde $\mathbf{J}_F$ es la matriz jacobiana de $\mathbf{F}$. Para problemas de optimizaci\'on como~\eqref{eq:ch2_general} se emplean m\'etodos de programaci\'on cuadr\'atica secuencial o de punto interior, que hoy est\'an disponibles en \textit{solvers} num\'ericos generales \cite{Birth2020Generalized,Geyer2024Bounded}. Estos m\'etodos convergen r\'apido y con precisi\'on, pero solo a una soluci\'on local, y cu\'al de ellas se alcanza queda determinado por el punto de partida. Como la regi\'on factible es no convexa y admite m\'ultiples m\'inimos locales, se combinan con estrategias de b\'usqueda de puntos iniciales, como el multiarranque o la continuaci\'on a lo largo del \'indice de modulaci\'on.
+
+\paragraph{M\'etodos algebraicos} Transforman las ecuaciones trascendentes en polinomios. Con el cambio de variable $x_i=\cos\alpha_i$ y la identidad $\cos(n\alpha)=T_n(\cos\alpha)$, donde $T_n$ es el polinomio de Chebyshev de orden $n$,
+\begin{equation}
+  T_1(x)=x,\qquad T_2(x)=2x^2-1,\qquad T_n(x)=2x\,T_{n-1}(x)-T_{n-2}(x),
+  \label{eq:ch2_chebyshev}
+\end{equation}
+el sistema~\eqref{eq:ch2_she} bajo QWS se convierte en un sistema polinomial en las variables $x_i$. Ese sistema puede resolverse con teor\'ia de resultantes o de polinomios sim\'etricos \cite{Chiasson2005} o con bases de Gr\"obner \cite{Yang2015Groebner}. A diferencia de los m\'etodos num\'ericos, entregan todas las soluciones del sistema \cite{Wang2024SHEReview}. Sin embargo, solo se aplican a problemas formulados como sistemas de ecuaciones, como SHE o SHC, y no a problemas de optimizaci\'on como~\eqref{eq:ch2_chm}, y su costo crece r\'apidamente con el n\'umero de \'angulos.
+
+\paragraph{M\'etodos metaheur\'isticos} Algoritmos como los gen\'eticos \cite{Ozpineci2005GA} o los de enjambre de part\'iculas \cite{TarafdarHagh2009PSO} exploran el espacio de \'angulos con una poblaci\'on de soluciones que evoluciona seg\'un reglas inspiradas en la naturaleza \cite{Memon2018Review}. Las restricciones se incorporan como penalizaciones en la funci\'on de evaluaci\'on, por ejemplo
+\begin{equation}
+  E(\boldsymbol{\alpha}) = J(\boldsymbol{\alpha}) + \rho_1\,\big(b_1(\boldsymbol{\alpha})-M\big)^2 + \rho_2\sum_{i=1}^{N-1}\max\big(0,\ \alpha_i-\alpha_{i+1}\big),
+  \label{eq:ch2_penal}
+\end{equation}
+donde $\rho_1$ y $\rho_2$ son factores de penalizaci\'on. No necesitan un punto inicial y pueden escapar de m\'inimos locales, pero su convergencia no est\'a garantizada, su desempe\~no depende del ajuste de sus par\'ametros y su costo computacional es el m\'as alto de los tres tipos.
+
+
+Esta tesis usa un m\'etodo num\'erico de punto interior. Para hacerlo posible, la formulaci\'on del Cap\'itulo~\ref{ch3} es puramente continua y diferenciable, de modo que el \textit{solver} trabaja con gradientes exactos, y la dependencia del punto inicial se aborda con un multiarranque y una continuaci\'on a lo largo del \'indice de modulaci\'on (Cap\'itulo~\ref{ch5}).
+
+%------------------------------------------------------------------------------
+\section{Modulaci\'on programada en l\'inea}\label{sec:ch2_enlinea}
+%------------------------------------------------------------------------------
+
+Un patr\'on calculado fuera de l\'inea es \'optimo solo para las condiciones con que se calcul\'o. La implementaci\'on habitual almacena los patrones en una tabla indexada por el \'indice de modulaci\'on y los aplica en l\'inea, pero esa soluci\'on enfrenta dos dificultades. La primera es el control en lazo cerrado, porque un patr\'on programado no se ajusta por s\'i solo a los transitorios ni a las perturbaciones. La segunda es la red, porque cuando su tensi\'on presenta arm\'onicos de fondo, un patr\'on calculado para una red limpia puede dejar de cumplir la norma. Precalcular patrones para distorsiones conocidas \cite{Rahmanpour2024Distorted} no resuelve el problema, porque la distorsi\'on real es desconocida y var\'ia en el tiempo \cite{David2022Aggregation}, y el costo computacional del OPP completo impide recalcularlo en cada muestra \cite{Zhang2025HPM}.
+
+\subsection{Control en lazo cerrado}
+
+A baja frecuencia de conmutaci\'on, la corriente contiene un rizado comparable a su error de seguimiento, lo que impide extraer la componente fundamental sin filtros lentos que deterioran la din\'amica \cite{Zhang2025HPM}. Las soluciones propuestas siguen una misma idea, que es seguir la trayectoria que el patr\'on \'optimo producir\'ia en r\'egimen permanente y corregir los instantes de conmutaci\'on del patr\'on almacenado para anular la desviaci\'on. \citeA{Holtz1994} introdujeron el seguimiento de la trayectoria \'optima de la corriente. El control predictivo de patrones de pulsos (MP\textsuperscript{3}C) formula esa correcci\'on como un programa cuadr\'atico que modifica lo menos posible los instantes de conmutaci\'on del patr\'on para seguir la trayectoria de referencia \cite{Geyer2012MP3C}, y su versi\'on generalizada se extiende a sistemas de orden superior, como los convertidores conectados con filtro LCL \cite{Dorfling2022MP3Ca,Dorfling2022MP3C}. Una alternativa es el control predictivo de conjunto finito, que incorpora un t\'ermino arm\'onico en su funci\'on de costo y elige directamente el estado de conmutaci\'on \cite{Aguilera2017SHEMPC}.
+
+\subsection{C\'alculo y ajuste de los \'angulos en l\'inea}
+
+Para adaptar el patr\'on a condiciones que no se conocen de antemano, las propuestas pueden ordenarse en tres familias, seg\'un el c\'omputo se realice en el propio controlador, en un aproximador entrenado o en la correcci\'on de un patr\'on almacenado.
 
 \begin{description}[style=nextline, leftmargin=1.5em]
-  \item[Resoluci\'on simplificada en tiempo real.] Se resuelven en l\'inea versiones simplificadas de las ecuaciones SHE o SHC \cite{Yang2019RealTime,Buccella2023Recursive}, mayoritariamente bajo QWS. Esa simetr\'ia fija la fase de cada arm\'onico y, por lo tanto, impide compensar arm\'onicos de red de fase arbitraria \cite{Tsekouras2026RTOPP}.
-  \item[Aproximaci\'on con redes neuronales.] El \textit{solver} se reemplaza por una red neuronal artificial entrenada fuera de l\'inea con soluciones del problema \cite{Filho2011ANN,IbanezHidalgo2024ANN}. El costo en l\'inea es bajo, a cambio de depender de la cobertura del conjunto de entrenamiento.
-  \item[Correcci\'on en lazo cerrado de un patr\'on precalculado.] El patr\'on almacenado se modifica en l\'inea, como en el control predictivo de patrones de pulsos \cite{Geyer2012MP3C,Dorfling2022MP3C}. Para redes distorsionadas, el OPP se ha recalculado en l\'inea a partir de los arm\'onicos estimados de la red \cite{Tsekouras2024ECCE}, y sus \'angulos se han ajustado en cada muestra mediante un programa cuadr\'atico con actualizaci\'on anal\'itica \cite{Tsekouras2026RTOPP}.
+  \item[Resoluci\'on simplificada en tiempo real] Se resuelven en l\'inea versiones simplificadas de las ecuaciones SHE o SHC \cite{Yang2019RealTime,Buccella2023Recursive}, mayoritariamente bajo QWS. Esa simetr\'ia fija la fase de cada arm\'onico y, por lo tanto, impide compensar arm\'onicos de red de fase arbitraria \cite{Tsekouras2026RTOPP}.
+  \item[Aproximaci\'on con redes neuronales] El \textit{solver} se reemplaza por una red neuronal artificial entrenada fuera de l\'inea con soluciones del problema \cite{Filho2011ANN,IbanezHidalgo2024ANN}. El costo en l\'inea es bajo, a cambio de depender de la cobertura del conjunto de entrenamiento.
+  \item[Correcci\'on de un patr\'on precalculado] El patr\'on almacenado se modifica en l\'inea, como en el control predictivo de patrones de pulsos. Para redes distorsionadas, el OPP se ha recalculado en l\'inea a partir de los arm\'onicos estimados de la red \cite{Tsekouras2024ECCE}, y sus \'angulos se han ajustado en cada muestra mediante un programa cuadr\'atico con actualizaci\'on anal\'itica \cite{Tsekouras2026RTOPP}.
 \end{description}
 
 La tercera familia es la que sigue esta tesis. Los patrones se calculan fuera de l\'inea con el modelo no lineal completo y una b\'usqueda extensa de puntos de partida, y un optimizador con costo acotado por muestra los ajusta durante la operaci\'on. Ninguno de los esquemas en l\'inea citados considera las p\'erdidas del convertidor, y el \'ultimo se aplica a patrones con una secuencia de conmutaci\'on alternada fija.
