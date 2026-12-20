@@ -1,7 +1,7 @@
 # Pendientes (TODO) de la tesis
 
 Generado automaticamente desde los comentarios `% TODO` del codigo LaTeX.
-Total: 27 pendientes.
+Total: 28 pendientes.
 
 
 ## main.tex
@@ -21,8 +21,9 @@ Total: 27 pendientes.
 
 ## capitulos/cap2_fundamentos.tex
 
-- [capitulos/cap2_fundamentos.tex:66](capitulos/cap2_fundamentos.tex#L66) verificar los valores de la Tabla y la regla de 25 % para pares con el texto de IEEE Std 519-2022 (Tabla 2, V <= 69 kV); los valores impares coinciden con la escalera de la Fig. 6(b) del paper.
-- [capitulos/cap2_fundamentos.tex:287](capitulos/cap2_fundamentos.tex#L287) ampliar la revision con trabajos adicionales (por ejemplo, de los ultimos dos a\~nos) si el comite lo solicita; el paper base cita 30 referencias.
+- [capitulos/cap2_fundamentos.tex:68](capitulos/cap2_fundamentos.tex#L68) verificar los valores de la Tabla y la regla de 25 % para pares con el texto de IEEE Std 519-2022 (Tabla 2, V <= 69 kV); los valores impares coinciden con la escalera de la Fig. 6(b) del paper.
+- [capitulos/cap2_fundamentos.tex:191](capitulos/cap2_fundamentos.tex#L191) agregar una referencia de SHC aplicado como filtro activo. Esto \'ultimo exige HWS, porque bajo QWS los coeficientes $a_n$ son nulos.
+- [capitulos/cap2_fundamentos.tex:322](capitulos/cap2_fundamentos.tex#L322) ampliar la revision con trabajos adicionales (por ejemplo, de los ultimos dos a\~nos) si el comite lo solicita; el paper base cita 30 referencias.
 
 ## capitulos/cap4_perdidas.tex
 
@@ -46,7 +47,7 @@ Total: 27 pendientes.
 
 ## capitulos/cap7_resultados.tex
 
-- [capitulos/cap7_resultados.tex:66](capitulos/cap7_resultados.tex#L66) si se dispone, agregar el espectro medido de PWM y SV-GDPWM en el prototipo para respaldar la igualdad de cumplimiento.
+- [capitulos/cap7_resultados.tex:66](capitulos/cap7_resultados.tex#L66) si se dispone, agregar el espectro medido de PWM y H6-GDPWM en el prototipo para respaldar la igualdad de cumplimiento.
 - [capitulos/cap7_resultados.tex:72](capitulos/cap7_resultados.tex#L72) agregar la validacion en PLECS (modelo de simulacion, que se valido y como se compara con el prototipo); el autor la agregara mas adelante.
 - [capitulos/cap7_resultados.tex:118](capitulos/cap7_resultados.tex#L118) cuantificar P_sw,0 frente a la parte dependiente de la corriente.
 - [capitulos/cap7_resultados.tex:134](capitulos/cap7_resultados.tex#L134) confirmar el significado de los circulos punteados en I_d < 0 de las Figs. 8-9 del paper.

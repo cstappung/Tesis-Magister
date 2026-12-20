@@ -36,6 +36,12 @@ se publica como artifact **solo cuando el autor la pide**.
    como `vendor/`.
 5. Publicar SALIDA como artifact desde archivos (todo lo que hay dentro, salvo LICENSE).
 
+## Ecuaciones, tablas y listas
+
+- Las ecuaciones en bloque (`equation`, `align`) se muestran con KaTeX, con su número a la derecha, y no se leen en voz alta. Las macros sin argumentos de `main.tex` (`\Vdc`, `\fsw`, …) se pasan a KaTeX.
+- Las tablas se compilan solas, con las macros y colores de `main.tex`, y se muestran como imagen bajo su título. Las citas dentro de la tabla se escriben como (Autor y cols., año).
+- Los `\paragraph{...}` se muestran como título en negrita y las listas `description` se separan en un bloque por ítem.
+
 ## Pronunciación
 
 `generar.py` convierte el LaTeX a texto hablado:

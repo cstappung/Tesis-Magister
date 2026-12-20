@@ -94,18 +94,22 @@ def leer_bib(path):
 
 def nombre_cita(key, bib):
     a, y = bib.get(key, ([key], ''))
+    if len(a) > 1 and a[-1].strip() == 'others':
+        a = [a[0], '', '']
     if len(a) == 1:
         n = a[0]
     elif len(a) == 2:
         n = a[0] + ' y ' + a[1]
     else:
-        n = a[0] + ' et al.'
+        n = a[0] + ' y cols.'
     return n.replace('{', '').replace('}', ''), y
 
 
 def nombre_hablado(key, bib):
     a, _ = bib.get(key, ([key], ''))
     a = [x.replace('{', '').replace('}', '') for x in a]
+    if len(a) > 1 and a[-1].strip() == 'others':
+        a = [a[0], '', '']
     if len(a) == 1:
         return a[0]
     if len(a) == 2:
@@ -159,7 +163,7 @@ def mate_hablada(m):
 
 # --------------------------------------------------------------------------- siglas habladas
 SIGLAS = [
-    ('RT-OPP', 'erre te, o pe pe'), ('SV-GDPWM', 'ese uve, ge de pe uve doble eme'), ('OPAL-RT', 'Opal erre te'),
+    ('RT-OPP', 'erre te, o pe pe'), ('H6-GDPWM', 'hache seis, ge de pe uve doble eme'), ('OPAL-RT', 'Opal erre te'),
     ('OP4510', 'o pe cuarenta y cinco diez'), ('IEEE', 'i triple e'), ('T-Type', 'ti taip'),
     ('MOSFET', 'mósfet'), ('MATLAB', 'Mátlab'), ('OPP', 'o pe pe'), ('TDD', 'te de de'), ('LUT', 'lut'),
     ('NPC', 'ene pe ce'), ('SiC', 'carburo de silicio'), ('IGBT', 'i ge be te'), ('IGCT', 'i ge ce te'),
@@ -178,7 +182,23 @@ def siglas_habladas(t):
 
 
 # --------------------------------------------------------------------------- conversion de una frase
+DISP = r'\\begin\{(equation\*?|align\*?)\}(.*?)\\end\{\1\}'
+
+
+def ecuacion_html(env, cuerpo, lab):
+    lb = re.search(r'\\label\{([^}]*)\}', cuerpo)
+    num = '(%s)' % lab.get(lb.group(1), '?') if lb and not env.endswith('*') else ''
+    cuerpo = re.sub(r'\\label\{[^}]*\}', '', cuerpo).strip()
+    if env.startswith('align'):
+        cuerpo = '\\begin{aligned}' + cuerpo + '\\end{aligned}'
+    return '<span class="md"><span class="mdt">%s</span><span class="mdn">%s</span></span>' % (
+        html.escape(cuerpo, quote=False), num)
+
+
 def a_html(s, lab, bib):
+    disp = []
+    s = re.sub(DISP, lambda m: disp.append(ecuacion_html(m.group(1), m.group(2), lab)) or '\u0003%d\u0003' % (len(disp) - 1),
+               s, flags=re.S)
     maths = []
     s = re.sub(r'\$([^$]+)\$', lambda m: maths.append(m.group(1)) or '\u0000%d\u0000' % (len(maths) - 1), s)
     s = acentos(s)
@@ -195,13 +215,16 @@ def a_html(s, lab, bib):
     s = reemplazar_cmd(s, 'textit', 1, lambda a: '<i>%s</i>' % a)
     s = reemplazar_cmd(s, 'emph', 1, lambda a: '<i>%s</i>' % a)
     s = reemplazar_cmd(s, 'textbf', 1, lambda a: '<b>%s</b>' % a)
+    s = reemplazar_cmd(s, 'paragraph', 1, lambda a: '<b>%s.</b>' % a)
     s = s.replace('---', '—').replace('--', '–').replace('``', '“').replace("''", '”').replace('~', '&nbsp;')
     s = s.replace('\\%', '%').replace('\\,', '&thinsp;').replace('\\\\', ' ')
     s = re.sub(r'\u0000(\d+)\u0000', lambda m: '<span class="m">%s</span>' % html.escape(maths[int(m.group(1))]), s)
-    return re.sub(r'\s+', ' ', s).strip()
+    s = re.sub(r'\s+', ' ', s).strip()
+    return re.sub(r'\u0003(\d+)\u0003', lambda m: disp[int(m.group(1))], s)
 
 
 def a_voz(s, lab, bib):
+    s = re.sub(DISP, ' ', s, flags=re.S)
     maths = []
     s = re.sub(r'\$([^$]+)\$', lambda m: maths.append(m.group(1)) or '\u0000%d\u0000' % (len(maths) - 1), s)
     s = acentos(s)
@@ -216,6 +239,7 @@ def a_voz(s, lab, bib):
     s = reemplazar_cmd(s, 'label', 1, lambda k: '')
     for c in ('textit', 'emph', 'textbf'):
         s = reemplazar_cmd(s, c, 1, lambda a: a)
+    s = reemplazar_cmd(s, 'paragraph', 1, lambda a: a + '. ')
     s = s.replace('---', ', ').replace('--', ' ').replace('``', '').replace("''", '').replace('~', ' ')
     s = re.sub(r'(\d+(?:\.\d+)?)\\%', lambda m: numero_hablado(m.group(1)) + ' por ciento', s)
     s = s.replace('\\%', ' por ciento').replace('\\,', ' ').replace('\\\\', ' ')
@@ -233,7 +257,8 @@ def a_voz(s, lab, bib):
 def frases(s):
     """Divide un texto LaTeX en frases, sin cortar matematicas ni grupos."""
     maths = []
-    t = re.sub(r'\$[^$]+\$', lambda m: maths.append(m.group(0)) or '\u0001%d\u0001' % (len(maths) - 1), s)
+    t = re.sub(DISP, lambda m: maths.append(m.group(0)) or '\u0001%d\u0001' % (len(maths) - 1), s, flags=re.S)
+    t = re.sub(r'\$[^$]+\$', lambda m: maths.append(m.group(0)) or '\u0001%d\u0001' % (len(maths) - 1), t)
     partes = re.split(r'(?<=[.?!])\s+(?=[A-ZÁÉÍÓÚÑ¿\\(\u0001])', t)
     out = []
     for p in partes:
@@ -285,7 +310,7 @@ def bloques_capitulo(tex, cap, lab):
         m = re.match(r'\\(section|subsection)\*?\{([^}]*)\}', st)
         if m:
             cerrar_parrafo()
-            titulo = acentos(m.group(2))
+            titulo = acentos(m.group(2)).replace('~', ' ')
             if m.group(1) == 'section':
                 nsec += 1; nsub = 0
                 sec = '%d.%d %s' % (cap, nsec, titulo); subsec = ''
@@ -293,7 +318,7 @@ def bloques_capitulo(tex, cap, lab):
                 nsub += 1
                 subsec = '%d.%d.%d %s' % (cap, nsec, nsub, titulo)
             i += 1; continue
-        m = re.match(r'\\begin\{(figure|destacado|enumerate|itemize)\}(\[[^\]]*\])?(\[[^\]]*\])?', st)
+        m = re.match(r'\\begin\{(figure|table|destacado|enumerate|itemize|description)\}(\[[^\]]*\])?(\[[^\]]*\])?', st)
         if m:
             cerrar_parrafo()
             env = m.group(1)
@@ -315,10 +340,25 @@ def bloques_capitulo(tex, cap, lab):
                 lb = re.search(r'\\label\{([^}]*)\}', inner)
                 bloques.append({'tipo': 'figura', 'sec': sec, 'subsec': subsec, 'img': img,
                                 'num': lab.get(lb.group(1), '') if lb else '', 'tex': cap_txt.strip()})
+            elif env == 'table':
+                k = inner.index('\\caption')
+                k2 = inner.index('{', inner.index(']', k) if inner[k + 8] == '[' else k)
+                cap_txt, fin = arg(inner, k2)
+                lb = re.search(r'\\label\{([^}]*)\}', inner)
+                cuerpo_t = inner[:k] + inner[fin:]
+                cuerpo_t = re.sub(r'\\label\{[^}]*\}|\\centering', '', cuerpo_t).strip()
+                bloques.append({'tipo': 'tabla', 'sec': sec, 'subsec': subsec, 'tabular': cuerpo_t,
+                                'lab': lb.group(1) if lb else '', 'num': lab.get(lb.group(1), '') if lb else '',
+                                'tex': cap_txt.strip()})
             elif env == 'destacado':
                 titulo = (m.group(2) or '[]')[1:-1]
                 bloques.append({'tipo': 'destacado', 'sec': sec, 'subsec': subsec, 'titulo': acentos(titulo),
                                 'tex': inner.strip()})
+            elif env == 'description':
+                partes_d = re.split(r'\\item\[([^\]]*)\]\s*', inner)
+                for et, it in zip(partes_d[1::2], partes_d[2::2]):
+                    bloques.append({'tipo': 'item', 'sec': sec, 'subsec': subsec, 'etiqueta': '•',
+                                    'tex': '\\textbf{%s.} ' % et.strip() + re.sub(r'\s+', ' ', it).strip()})
             else:
                 opts = (m.group(2) or '')
                 its = items_de(inner)
@@ -333,6 +373,35 @@ def bloques_capitulo(tex, cap, lab):
         i += 1
     cerrar_parrafo()
     return bloques
+
+
+PREAMBULO_TABLA = r'''\documentclass[border=5pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,multirow,makecell,array}
+\usepackage{siunitx}
+\usepackage[table]{xcolor}
+\setlength{\textwidth}{15cm}
+'''
+
+
+def imagen_tabla(tabular, main_tex, destino, bib=None):
+    """Compila la tabla sola (sin titulo) y la deja como PNG."""
+    import tempfile, shutil
+    macros = ''
+    if main_tex and os.path.exists(main_tex):
+        macros = '\n'.join(l for l in open(main_tex, encoding='utf8').read().split('\n')
+                           if (l.startswith('\\newcommand') and '\\todo' not in l) or l.startswith('\\definecolor'))
+    if bib is not None:
+        tabular = reemplazar_cmd(tabular, 'citeA', 1, lambda k: '; '.join('%s (%s)' % nombre_cita(x.strip(), bib) for x in k.split(',')))
+        tabular = reemplazar_cmd(tabular, 'cite', 1, lambda k: '(' + '; '.join('%s, %s' % nombre_cita(x.strip(), bib) for x in k.split(',')) + ')')
+    d = tempfile.mkdtemp()
+    open(os.path.join(d, 't.tex'), 'w', encoding='utf8').write(
+        PREAMBULO_TABLA + macros + '\n\\begin{document}\n' + tabular + '\n\\end{document}\n')
+    subprocess.run(['pdflatex', '-interaction=nonstopmode', 't.tex'], cwd=d, stdout=subprocess.DEVNULL)
+    subprocess.run(['pdftoppm', '-png', '-r', '160', '-singlefile', os.path.join(d, 't.pdf'), destino], check=True)
+    shutil.rmtree(d)
 
 
 def partes_de(b, lab, bib):
@@ -434,7 +503,12 @@ def main():
     bloques = bloques_capitulo(open(a.tex, encoding='utf8').read(), a.cap, lab)
     os.makedirs(os.path.join(a.out, 'img'), exist_ok=True)
     import datetime
-    datos = {'capitulo': a.cap, 'titulo': a.titulo, 'version': datetime.datetime.now().strftime('%Y%m%d%H%M'),
+    macros = {}
+    mt = os.path.join(a.figs, 'main.tex')
+    if os.path.exists(mt):
+        for mm in re.finditer(r'^\\newcommand\{(\\\w+)\}\{(.*)\}\s*(?:%.*)?$', open(mt, encoding='utf8').read(), re.M):
+            macros[mm.group(1)] = mm.group(2)
+    datos = {'capitulo': a.cap, 'titulo': a.titulo, 'macros': macros, 'version': datetime.datetime.now().strftime('%Y%m%d%H%M'),
              'voces': [], 'bloques': []}
     sec_prev = None
     for n, b in enumerate(bloques, 1):
@@ -459,6 +533,11 @@ def main():
                 import shutil; shutil.copy(src, os.path.join(a.out, 'img', base + '.png'))
             b['img'] = 'img/%s.png' % base
             b['partes'][0]['voz'] = 'Figura %s. ' % b['num'].replace('.', ' punto ') + b['partes'][0]['voz']
+        if b['tipo'] == 'tabla':
+            base = 'tabla_' + (b['num'] or b['id']).replace('.', '_')
+            imagen_tabla(b['tabular'], os.path.join(a.figs, 'main.tex'), os.path.join(a.out, 'img', base), bib)
+            b['img'] = 'img/%s.png' % base
+            b['partes'][0]['voz'] = 'Tabla %s. ' % b['num'].replace('.', ' punto ') + b['partes'][0]['voz']
         if b['tipo'] == 'destacado' and b['partes']:
             b['partes'][0]['voz'] = b['titulo'] + ' ' + b['partes'][0]['voz']
         if b['tipo'] == 'item' and b['partes'] and b['etiqueta'] != '•':

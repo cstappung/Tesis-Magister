@@ -138,3 +138,8 @@ td.id { font-weight: 600; cursor: pointer; color: var(--acento); }
   #bSel, #aviso { bottom: 120px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+.md { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 10px 0; overflow-x: auto; }
+.md .mdt { flex: 1; min-width: 0; overflow-x: auto; overflow-y: hidden; }
+.md .mdn { color: var(--borde, #888); font-size: 15px; white-space: nowrap; }
+.figura.tabla img { margin: 10px 0 0; }

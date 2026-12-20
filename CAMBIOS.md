@@ -204,3 +204,31 @@ Basada en la review de Zhang, Chen y Xu (IEEE TPEL, 2025) anotada por el autor.
 - **2.6 Métodos de solución (nueva):** numéricos (Newton–Raphson), algebraicos (Chebyshev) y metaheurísticos (penalización), con la Tabla 2.3 comparativa.
 - **2.7 En línea:** nueva subsección de control en lazo cerrado (Holtz y Beyer, MP³C, MPC de conjunto finito).
 - **Bibliografía:** 16 referencias nuevas tomadas de la lista de la review, sin DOI por ahora.
+
+## Ronda 7: comentarios del lector al Cap. 2 (P01–P38)
+- **Texto 2.1–2.3:**
+  - La introducción ya no nombra las secciones.
+  - "Antiserie" se explica como conexión en serie con polaridades opuestas.
+  - La Figura 2.1 indica que corresponde a corriente positiva.
+  - Se reescribió la comparación con el NPC y se aclaró que S1 y S4 deben bloquear Vdc aunque conmuten bajo Vdc/2.
+  - Se mencionan las menores pérdidas de conmutación y la menor resistencia de conducción del SiC frente al silicio.
+  - Se precisó cómo el Cap. 6 considera el rizado del lado del convertidor y por qué importan los armónicos cerca de la resonancia.
+  - IEEE 519 pasa de lista a párrafo, sin ";".
+- **Figuras y tablas:**
+  - Nueva Figura 2.2, una rama NPC y una T-Type con el camino de la corriente en el estado P (`figures/fig_npc_ttype.tex`).
+  - La Tabla 2.2 trae ahora todas las filas de razón de cortocircuito de IEEE 519.
+  - La línea de tiempo se rehízo con la cita de cada hito. Pérdidas acotadas pasa a 2023 (Koukoula y cols.) y el cálculo en línea con red distorsionada a 2024 (Tsekouras y cols.).
+- **Texto 2.4–2.5:**
+  - Se amplió la introducción de la modulación.
+  - Se precisó la regla de m_f impar y múltiplo de tres.
+  - Se explicó la inyección de sexto armónico y por qué m_f = 57 y 81 son los menores valores que cumplen.
+  - SV-GDPWM pasa a llamarse H6-GDPWM en toda la tesis.
+  - Turnbull sin el año repetido.
+  - K y N pasan a d, 2d y 4d.
+  - El SHC se ejemplifica como filtro activo, con un TODO de referencia.
+  - Se agregó que no se encontraron trabajos con las pérdidas como función objetivo.
+- **Ángulo virtual:** la Sección 2.5.4 trae la definición y la demostración de la eliminación de Δu_i. El Cap. 3 remite a ella.
+- **Lector:**
+  - Las ecuaciones se muestran con KaTeX y las tablas como imagen.
+  - Los títulos de `\paragraph` aparecen en negrita y las listas `description` se separan por ítem.
+  - Las citas usan "y cols.".
