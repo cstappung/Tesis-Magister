@@ -232,3 +232,4 @@ Basada en la review de Zhang, Chen y Xu (IEEE TPEL, 2025) anotada por el autor.
   - Las ecuaciones se muestran con KaTeX y las tablas como imagen.
   - Los títulos de `\paragraph` aparecen en negrita y las listas `description` se separan por ítem.
   - Las citas usan "y cols.".
+- **Figura 2.3:** se reemplazó la figura ilustrativa por el espectro simulado del paper (`fig_tdd_b.png`, la misma del Cap. 7), con su texto y pie actualizados. En la leyenda de la imagen, SV-GDPWM pasa a H6-GDPWM.
