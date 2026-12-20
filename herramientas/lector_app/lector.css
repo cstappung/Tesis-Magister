@@ -143,3 +143,11 @@ td.id { font-weight: 600; cursor: pointer; color: var(--acento); }
 .md .mdt { flex: 1; min-width: 0; overflow-x: auto; overflow-y: hidden; }
 .md .mdn { color: var(--borde, #888); font-size: 15px; white-space: nowrap; }
 .figura.tabla img { margin: 10px 0 0; }
+
+#items li.cap { display: flex; align-items: center; gap: 6px; padding: 12px 12px 8px; font-size: 13px; font-weight: 700;
+  cursor: pointer; border-top: 1px solid var(--borde); user-select: none; }
+#items li.cap:first-child { border-top: 0; }
+#items li.cap:hover { background: var(--acento2); }
+#items li.cap .fl { width: 12px; color: var(--suave); }
+#items li.cap .cn { margin-left: auto; font-weight: 500; color: var(--suave); font-size: 12px; }
+#items li.cap.plegado { color: var(--suave); }

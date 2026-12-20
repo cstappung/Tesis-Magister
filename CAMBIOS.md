@@ -245,3 +245,13 @@ Basada en la review de Zhang, Chen y Xu (IEEE TPEL, 2025) anotada por el autor.
 - **Síntesis:** se quitó "y no solo una restricción".
 - **Penalización de los metaheurísticos:** la suma usa K en lugar de N.
 - **Araus y cols. (2026, TPEL):** nueva referencia, compartida por el autor. Se cita en el Cap. 2 (redes neuronales, crecimiento exponencial de la tabla y la Tabla 2.4) y en el Cap. 1 (tamaño de las tablas y redes neuronales).
+
+## Ronda 9: revisión del Cap. 3 con la guía y el estilo del autor
+- **Introducción:** se conecta con el Cap. 2 (el ángulo virtual aún deja una restricción entera de nivel), sin referencias a secciones y sin el arranque literario.
+- **Sin repetir el Cap. 2:**
+  - La notación del patrón y las simetrías remiten a las Secciones 2.5 y 2.5.2.
+  - Se quitó la subsección "Formulación con variables enteras".
+  - Los coeficientes en ángulos reales se identifican con (2.6).
+- **Coherencia:** "onda completa" pasa a "sin simetría", con 4d ángulos en la Tabla 3.1.
+- **Estilo:** se eliminaron los conectores ":" y ";" del texto, de los pies de figura, de la lista del conjunto factible y de la síntesis. La separación de γ_d y γ_{d+1} respecto de π se menciona una sola vez.
+- **Lector:** ahora admite varios capítulos en un mismo artifact (`combinar.py` y `--prefijo`), con capítulos plegables en el índice.

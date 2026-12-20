@@ -36,6 +36,20 @@ se publica como artifact **solo cuando el autor la pide**.
    como `vendor/`.
 5. Publicar SALIDA como artifact desde archivos (todo lo que hay dentro, salvo LICENSE).
 
+## Varios capítulos en un lector
+
+Para dejar varios capítulos en el mismo artifact, cada uno se genera con `--prefijo C<n>` (los ids
+quedan como `C3P01`) y luego se combinan:
+
+```bash
+python3 -I herramientas/lector_app/combinar.py --out SALIDA DIR_C1:colapsado DIR_C2:colapsado DIR_C3
+```
+
+`:colapsado` deja el capítulo plegado en el índice. Tocar el título de un capítulo lo pliega o
+despliega. La exportación incluye los ids con su prefijo, así que se sabe a qué capítulo pertenece
+cada comentario. Con tres capítulos y tres voces hay más de 256 archivos, así que se publican en
+dos llamadas: la primera con `mode: replace` y la segunda con `mode: patch`.
+
 ## Ecuaciones, tablas y listas
 
 - Las ecuaciones en bloque (`equation`, `align`) se muestran con KaTeX, con su número a la derecha, y no se leen en voz alta. Las macros sin argumentos de `main.tex` (`\Vdc`, `\fsw`, …) se pasan a KaTeX.

@@ -498,6 +498,7 @@ def main():
                                                     help='carpeta con voces Piper (cada una en su subcarpeta)')
     ap.add_argument('--voz', action='append', default=[], help="'piper:RUTA.onnx' o 'kokoro:CARPETA:ef_dora' (repetible)")
     ap.add_argument('--out', required=True); ap.add_argument('--sin-audio', action='store_true')
+    ap.add_argument('--prefijo', default='', help="prefijo de los ids de bloque, p. ej. 'C3' (para combinar capitulos)")
     a = ap.parse_args()
     lab, bib = leer_aux(a.aux), leer_bib(a.bib)
     bloques = bloques_capitulo(open(a.tex, encoding='utf8').read(), a.cap, lab)
@@ -512,7 +513,8 @@ def main():
              'voces': [], 'bloques': []}
     sec_prev = None
     for n, b in enumerate(bloques, 1):
-        b['id'] = 'P%02d' % n
+        b['id'] = a.prefijo + 'P%02d' % n
+        b['cap'] = a.cap
         b['partes'] = partes_de(b, lab, bib)
         enc = []
         lugar = b['subsec'] or b['sec']
@@ -547,7 +549,7 @@ def main():
             elif et.startswith('('):
                 et = 'Punto ' + {'(i)': 'uno', '(ii)': 'dos', '(iii)': 'tres', '(iv)': 'cuatro'}.get(et, et)
             b['partes'][0]['voz'] = et.rstrip('.') + '. ' + b['partes'][0]['voz']
-        datos['bloques'].append({k: b[k] for k in ('id', 'tipo', 'sec', 'subsec', 'partes', 'encabezado_voz')
+        datos['bloques'].append({k: b[k] for k in ('id', 'cap', 'tipo', 'sec', 'subsec', 'partes', 'encabezado_voz')
                                  if k in b} | {k: b[k] for k in ('titulo', 'etiqueta', 'img', 'num') if k in b} |
                                 {'tex': b['tex']})
     if not a.sin_audio:
