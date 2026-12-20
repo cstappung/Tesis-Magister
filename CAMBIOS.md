@@ -176,3 +176,21 @@ Hay copias de respaldo de cada paso en el scratchpad de la sesión (`backup_r2` 
 ## Versión parcial para el profesor (`main_ch1.tex`)
 - **`main_ch1.tex`:** sale de `main.tex` y contiene las páginas preliminares, el Capítulo 1 y solo las referencias que cita ese capítulo.
 - **`compilar_ch1.sh`:** extrae de `main.aux` las etiquetas de los Capítulos 2 a 8 y de los anexos a `main_ext.aux` y compila. Así, las referencias a otros capítulos muestran su número en vez de "??".
+
+## Ronda 5: propuestas de Claude para el Cap. 2
+El autor pidió aplicar todas las propuestas de la ronda antes de leer el capítulo con el lector.
+- **Redacción:**
+  - Nueva entrada del capítulo, sin imágenes literarias.
+  - Se quitaron unos ocho conectores ":".
+  - Se eliminaron "interfaz" y "El precio de esa atenuación".
+  - Nuevo título para 2.5.1: "Planteamiento como problema de optimización".
+  - Se corrigió la redundancia "optimizador en línea… los optimiza en línea".
+- **Coherencia con el Cap. 1:**
+  - Se acortó la comparación con el NPC, que remite a la Sección 1.1.
+  - "NPC con IGCT" pasa a "NPC con dispositivos de silicio, como IGBT e IGCT", también en la Tabla 2.3.
+- **Figura 2.1:** el pie indica que en rojo van los interruptores encendidos y el camino de la corriente.
+- **Referencias nuevas para los tres TODO del capítulo:**
+  - Schweizer y Kolar (2013) para el T-Type;
+  - Liserre, Blaabjerg y Hansen (2005) para el filtro LCL;
+  - Holmes y Lipo (2003) para PD-PWM.
+- **Sin cambios:** el TODO de verificación de la Tabla 2.2 contra el texto de IEEE 519 sigue pendiente.
