@@ -255,3 +255,22 @@ Basada en la review de Zhang, Chen y Xu (IEEE TPEL, 2025) anotada por el autor.
 - **Coherencia:** "onda completa" pasa a "sin simetría", con 4d ángulos en la Tabla 3.1.
 - **Estilo:** se eliminaron los conectores ":" y ";" del texto, de los pies de figura, de la lista del conjunto factible y de la síntesis. La separación de γ_d y γ_{d+1} respecto de π se menciona una sola vez.
 - **Lector:** ahora admite varios capítulos en un mismo artifact (`combinar.py` y `--prefijo`), con capítulos plegables en el índice.
+
+## Ronda 10: comentarios del autor al Cap. 3 en el lector (P01–P28)
+- **Introducción:** ya no parte recordando el Cap. 2.
+- **3.1:** se quitó la definición de Δu_i con u(α⁺) y los dos párrafos se fundieron en uno.
+- **3.2:** los tres argumentos de la simetría pasan de lista a párrafo. En la Tabla 3.1 se quitó la fila "Elección de esta tesis" y se destacó la columna HWS.
+- **Ángulo virtual:**
+  - La Figura 3.1 se rehízo con el patrón de un período, sin líneas cruzadas.
+  - El texto agrega que los γ_i son los ascensos del período completo.
+  - "Como se demostró" pasa a "Con el ángulo virtual, y como se mostró".
+  - Se quitó la frase sobre solvers basados en gradiente.
+- **Índice de modulación:** se quitó el rango [0, 4/π].
+- **Desigualdades de nivel:**
+  - El ejemplo de la Figura 3.2 se explica completo.
+  - La figura se rehízo en estilo MATLAB y con un pie más breve.
+  - Se quitó la frase sobre la igualdad en (3.9).
+- **Figura 3.3:** se rehízo en PDF, con el eje en español y un pie breve.
+- **LCL y TDD:** se quitaron la frase sobre las ganancias de los órdenes 19 y 23 y la de amplitudes frente a valores eficaces.
+- **Figuras:** el script que las genera queda en `figures/fuentes/figs_cap3.py`.
+- **Lector:** las unidades `\SI` dentro de las fórmulas se muestran y se leen bien.

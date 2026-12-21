@@ -120,7 +120,8 @@ def nombre_hablado(key, bib):
 # --------------------------------------------------------------------------- unidades
 UN = {'watt': ('W', 'vatios'), 'volt': ('V', 'voltios'), 'ampere': ('A', 'amperios'), 'hertz': ('Hz', 'hercios'),
       'second': ('s', 'segundos'), 'ohm': ('Ω', 'ohmios'), 'byte': ('B', 'bytes'), 'joule': ('J', 'julios'),
-      'minute': ('min', 'minutos'), 'radian': ('rad', 'radianes')}
+      'minute': ('min', 'minutos'), 'radian': ('rad', 'radianes'), 'henry': ('H', 'henrios'),
+      'farad': ('F', 'faradios')}
 PR = {'kilo': ('k', 'kilo'), 'mega': ('M', 'mega'), 'milli': ('m', 'mili'), 'micro': ('µ', 'micro'),
       'tera': ('T', 'tera'), 'giga': ('G', 'giga'), 'nano': ('n', 'nano')}
 
@@ -136,6 +137,17 @@ def unidad(u, hablar):
         elif t == 'per':
             s += ' por ' if hablar else '/'
     return s
+
+
+def si_en_mate(s, hablar):
+    """Reemplaza \\SI{v}{u} dentro de $...$ por texto que KaTeX o la voz entienden."""
+    def f(m):
+        if hablar:
+            r = lambda v, u: r'\mathrm{ %s %s }' % (numero_hablado(v), unidad(u, True))
+        else:
+            r = lambda v, u: r'%s\,\mathrm{%s}' % (v, unidad(u, False).replace('µ', r'\mu ').replace('Ω', r'\Omega'))
+        return '$' + reemplazar_cmd(m.group(1), 'SI', 2, r) + '$'
+    return re.sub(r'\$([^$]*\\SI\{[^$]*)\$', f, s)
 
 
 def numero_hablado(v):
@@ -196,6 +208,7 @@ def ecuacion_html(env, cuerpo, lab):
 
 
 def a_html(s, lab, bib):
+    s = si_en_mate(s, False)
     disp = []
     s = re.sub(DISP, lambda m: disp.append(ecuacion_html(m.group(1), m.group(2), lab)) or '\u0003%d\u0003' % (len(disp) - 1),
                s, flags=re.S)
@@ -225,6 +238,7 @@ def a_html(s, lab, bib):
 
 def a_voz(s, lab, bib):
     s = re.sub(DISP, ' ', s, flags=re.S)
+    s = si_en_mate(s, True)
     maths = []
     s = re.sub(r'\$([^$]+)\$', lambda m: maths.append(m.group(1)) or '\u0000%d\u0000' % (len(maths) - 1), s)
     s = acentos(s)
