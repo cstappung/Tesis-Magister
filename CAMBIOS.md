@@ -275,3 +275,19 @@ Basada en la review de Zhang, Chen y Xu (IEEE TPEL, 2025) anotada por el autor.
 - **Figuras:** el script que las genera queda en `figures/fuentes/figs_cap3.py`.
 - **Lector:** las unidades `\SI` dentro de las fórmulas se muestran y se leen bien.
 - **Figura 3.1, segunda versión:** vuelve a la idea del paso del eje α al eje γ, ahora con el patrón del semiciclo encima. Los descensos llegan por carriles que no se cruzan y la regla del ángulo virtual va en un recuadro. El texto y el pie vuelven a describir la correspondencia de un semiciclo. El script queda en `figures/fuentes/fig_angulo_virtual.py`.
+
+## Ronda 11: revisión del Cap. 4 con la guía y el estilo del autor
+- **Introducción:** sin la pregunta inicial y sin referencias a secciones.
+- **Estilo:**
+  - Se eliminaron los ":" y ";" del texto.
+  - Las listas de regularidad y de supuestos pasan a párrafos.
+  - "Refinarse" se cambió por "corregirse" y se quitó "energía por radián".
+- **Contenido nuevo:**
+  - Se agrega que E_on es unas veinte veces E_off, de modo que la ubicación de los ascensos domina el costo de conmutación.
+  - Nuevo párrafo con el balance entre ahorro de conducción y costo de conmutación de un pulso.
+- **Figuras** (estilo MATLAB y circuitikz, en castellano, a partir de las láminas del autor):
+  - 4.1: conducción por dispositivo y ahorro |t_i| de cada pulso.
+  - 4.2: secuencia P→O con ZVS.
+  - 4.3: corriente conmutada en cada ascenso y descenso.
+  - 4.4: ahorro frente a costo en vatios según la posición del pulso.
+- **Fuentes de las figuras:** `figures/fuentes/fig_cap4_dispositivos.py`, `figures/fuentes/fig_perdidas_cap4.py` y `figures/fig_zvs.tex`.
