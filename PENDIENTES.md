@@ -26,7 +26,7 @@ Total: 27 pendientes.
 
 ## capitulos/cap4_perdidas.tex
 
-- [capitulos/cap4_perdidas.tex:151](capitulos/cap4_perdidas.tex#L151) [verificar] los valores de E y P_sw,0 de la tabla son los del codigo en tiempo real (RTOPP_D19_simple_rip.m). P_sw,0 = 3.84 W por rama no es compatible con las perdidas de conmutacion de ~3 W trifasicas de la Fig. 7.1(e); confirmar contra el modelo usado en Julia para la LUT y las figuras. Opcional: figura del ajuste.
+- [capitulos/cap4_perdidas.tex:160](capitulos/cap4_perdidas.tex#L160) [verificar] los valores de E y P_sw,0 de la tabla son los del codigo en tiempo real (RTOPP_D19_simple_rip.m). P_sw,0 = 3.84 W por rama no es compatible con las perdidas de conmutacion de ~3 W trifasicas de la Fig. 7.1(e); confirmar contra el modelo usado en Julia para la LUT y las figuras. Opcional: figura del ajuste.
 
 ## capitulos/cap5_offline.tex
 

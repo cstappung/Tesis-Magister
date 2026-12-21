@@ -1,0 +1,41 @@
+\documentclass[border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{circuitikz}
+\definecolor{camino}{HTML}{C0392B}
+\definecolor{tenue}{HTML}{9A9A9A}
+\begin{document}
+\begin{circuitikz}[font=\small, line width=0.6pt]
+\ctikzset{transistors/scale=0.9}
+\tikzset{on/.style={color=camino, line width=1.3pt}}
+% #1 xshift, #2 estilo rama P y S1, #3 estilo rama O (S3, S2), #4 titulo
+\newcommand{\ttype}[5]{%
+\begin{scope}[xshift=#1]
+\draw[#2] (0,8) node[left, black]{P} -- (4,8) -- (4,7);
+\draw (0,0) node[left]{N} -- (4,0);
+\draw (0,8) to[C] (0,4) to[C] (0,0);
+\node[left] at (0,4) {O};
+\draw[#2] (4,7) node[nigfete, bodydiode, anchor=D, #2] (T1) {};
+\draw[#2] (T1.S) -- (4,4) coordinate (OUT);
+\draw (OUT) -- (4,2.6) node[nigfete, bodydiode, anchor=D] (T4) {};
+\draw (T4.S) -- (4,0);
+\node[anchor=east] at ([xshift=-1pt,yshift=7pt]T1.G) {$S_1$};
+\node[anchor=east] at ([xshift=-1pt,yshift=7pt]T4.G) {$S_4$};
+\draw[#4] (0,4) -- (0.7,4) node[nigfete, bodydiode, rotate=90, anchor=D, #3] (T3) {};
+\draw[#4] (T3.S) -- (2.1,4) node[nigfete, bodydiode, rotate=-90, xscale=-1, anchor=S, #4] (T2) {};
+\draw[#4] (T2.D) -- (OUT);
+\node[above] at ([yshift=13pt]T3.center) {$S_3$};
+\node[above] at ([yshift=13pt]T2.center) {$S_2$};
+\draw[on, -{Latex[length=2.5mm]}] (OUT) -- (5.2,4);
+\node[right] at (5.2,4) {$i>0$};
+\node[font=\normalsize, align=center, anchor=north] at (2.6,-0.5) {#5};
+\end{scope}}
+\ttype{0cm}{on}{}{}{(a) Estado P\\[1pt]\footnotesize conduce $S_1$}
+\ttype{8.2cm}{}{color=black, line width=0.6pt}{on}{(b) Tiempo muerto\\[1pt]\footnotesize $S_1$ apagado, la corriente\\\footnotesize pasa por el diodo de $S_3$}
+\draw[camino, line width=0.9pt] (T3.center) circle (0.5);
+\node[camino] at ([xshift=-0.7cm,yshift=-0.62cm]T3.center) {$D_3$};
+\ttype{16.4cm}{}{on}{on}{(c) Estado O\\[1pt]\footnotesize $S_3$ se enciende con ZVS}
+% flechas entre paneles
+\foreach \x in {6.5, 14.7} \draw[-{Latex[length=3mm,width=3mm]}, line width=2.4pt, camino!80] (\x,5.0) -- ++(1.0,0);
+\end{circuitikz}
+\end{document}
