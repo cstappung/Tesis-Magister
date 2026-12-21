@@ -274,3 +274,4 @@ Basada en la review de Zhang, Chen y Xu (IEEE TPEL, 2025) anotada por el autor.
 - **LCL y TDD:** se quitaron la frase sobre las ganancias de los órdenes 19 y 23 y la de amplitudes frente a valores eficaces.
 - **Figuras:** el script que las genera queda en `figures/fuentes/figs_cap3.py`.
 - **Lector:** las unidades `\SI` dentro de las fórmulas se muestran y se leen bien.
+- **Figura 3.1, segunda versión:** vuelve a la idea del paso del eje α al eje γ, ahora con el patrón del semiciclo encima. Los descensos llegan por carriles que no se cruzan y la regla del ángulo virtual va en un recuadro. El texto y el pie vuelven a describir la correspondencia de un semiciclo. El script queda en `figures/fuentes/fig_angulo_virtual.py`.
