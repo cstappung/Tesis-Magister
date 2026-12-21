@@ -79,3 +79,10 @@ En un computador con acceso a Hugging Face (por ejemplo, con VoiceStudio) se pue
 más pesados (XTTS-v2, F5-TTS, Chatterbox u OmniVoice) o clonar una voz. Para eso hay que agregar a
 `generar.py` una clase con un método `sintetizar(texto) -> (pcm_int16_bytes, sample_rate)` y un `id`,
 igual que `VozKokoro`, y registrarla en `cargar_voz`. El resto (frases, tiempos y MP3) no cambia.
+
+## Límite de archivos
+
+Un artifact admite como máximo 512 archivos por versión, y cada llamada de publicación admite 256 rutas
+entre `files` y `remove`. Con cuatro o más capítulos conviene publicar dos voces (Dora y Daniela),
+quitando la tercera de `voces` en `datos.js`. Los capítulos que no cambian no se vuelven a subir:
+basta un publish en modo patch con `datos.js`, las imágenes nuevas y el audio de los capítulos nuevos.
