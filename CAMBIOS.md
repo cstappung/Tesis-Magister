@@ -348,3 +348,5 @@ Basada en la review de Zhang, Chen y Xu (IEEE TPEL, 2025) anotada por el autor.
   - La semilla alterna con las dos celdas siguientes en φ, no con las adyacentes.
   - El peso del rizado lleva el factor V_dc/2, que faltaba.
 - **Cap. 6, figuras:** 6.1 (iteraciones y reparto en cinco períodos) y 6.3 (pesos) rehechas. Nueva 6.2 con el efecto del cuadrado en las pérdidas.
+- **Algoritmo 1:** palabras clave en castellano (repetir, si, entonces, fin).
+- **Lector:** muestra proposiciones, demostraciones y algoritmos, resuelve las referencias dentro de las tablas y lee con palabras los símbolos y operadores de las fórmulas.

@@ -157,20 +157,41 @@ def numero_hablado(v):
 
 
 # --------------------------------------------------------------------------- matematica hablada
-GRIEGO = {'varphi': 'fi', 'phi': 'fi', 'delta': 'delta', 'theta': 'theta', 'gamma': 'gamma', 'alpha': 'alfa',
-          'lambda': 'lambda', 'kappa': 'kappa', 'rho': 'ro', 'mu': 'mu', 'omega': 'omega', 'pi': 'pi'}
+HABLADO = {
+    'varphi': 'fi', 'phi': 'fi', 'gamma': 'gama', 'alpha': 'alfa', 'rho': 'ro', 'varepsilon': 'épsilon', 'epsilon': 'épsilon',
+    'Delta': 'delta', 'psi': 'psi', 'ell': 'ele', 'infty': 'infinito', 'partial': 'derivada parcial de', 'sum': 'suma de',
+    # macros de la tesis
+    'bgam': 'gama', 'dgam': 'delta gama', 'vx': 'equis', 'vxr': 'equis asterisco', 'vxe': 'equis e', 'vr': 'erre', 'vt': 'te', 've': 'e',
+    'mJ': 'jota', 'mQ': 'cu', 'mW': 'doble u', 'mI': 'i', 'mBt': 'be te', 'mBe': 'be e', 'Nset': 'ene', 'ITDD': 'TDD', 'Vdc': 've de ce',
+    'Pcond': 'pe de conducción', 'Psw': 'pe de conmutación', 'Ptot': 'pe total', 'Icond': 'i de conducción', 'Inom': 'i nominal',
+    'rds': 'erre de ese', 'Eon': 'e de encendido', 'Eoff': 'e de apagado', 'epsep': 'épsilon de separación', 'fres': 'efe de resonancia',
+    'fsw': 'efe de conmutación', 'sgn': 'signo de', 'diag': 'diagonal de',
+    # operadores
+    'approx': 'aproximadamente', 'pm': 'más menos', 'times': 'por', 'cdot': 'por', 'ge': 'mayor o igual que', 'geq': 'mayor o igual que',
+    'le': 'menor o igual que', 'leq': 'menor o igual que', 'preceq': 'menor o igual que', 'succeq': 'mayor o igual que', 'propto': 'proporcional a', 'in': 'en', 'to': 'a', 'gets': 'pasa a',
+    'dots': 'hasta', 'ldots': 'hasta', 'cdots': 'hasta', 'sin': 'seno de', 'cos': 'coseno de', 'ln': 'logaritmo de',
+    'max': 'máximo', 'min': 'mínimo', 'ast': 'asterisco', 'star': 'asterisco', 'quad': ', ', 'qquad': ', ',
+    'left': '', 'right': '', 'big': '', 'Big': '', 'bigl': '', 'bigr': '', 'mathcal': '', 'mathbb': '', 'text': '', 'tfrac': '', 'hat': ''}
 
 
 def mate_hablada(m):
+    m = re.sub(r'\\left\[\\begin\{smallmatrix\}.*?\\end\{smallmatrix\}\\right\]', ' por bloques ', m)
+    m = re.sub(r'\\[,;!:| ]', ' ', m).replace('\\%', ' por ciento ')
+    m = re.sub(r'\^\s*\{?\s*(\\(?:max|min|ast|star))\b\s*\}?', r' \1 ', m)
     m = re.sub(r'\\mathrm\{([^}]*)\}', r'\1', m)
     m = re.sub(r'\\(?:boldsymbol|mathbf|bm)\{([^}]*)\}', r'\1', m)
-    m = re.sub(r'\\([A-Za-z]+)', lambda x: ' ' + GRIEGO.get(x.group(1), x.group(1)) + ' ', m)
+    m = re.sub(r'\\([A-Za-z]+)', lambda x: ' ' + HABLADO.get(x.group(1), x.group(1)) + ' ', m)
+    for pot, voz in (('2', 'al cuadrado'), ('3', 'al cubo'), ('T', 'transpuesta'), ('0', 'cero')):
+        m = re.sub(r'\^\s*(?:\{\s*%s\s*\}|%s)' % (pot, pot), ' ' + voz + ' ', m)
     m = re.sub(r'_\{?([A-Za-z]+)\}?', lambda x: ' ' + ' '.join(x.group(1)) + ' ', m)
-    m = m.replace('{', ' ').replace('}', ' ')
+    m = re.sub(r'\^', ' a la ', m).replace('_', ' ').replace('|', ' ').replace("'", ' prima ')
+    m = re.sub(r'[{}\[\]]', ' ', m)
     m = re.sub(r'(?<![\w)])-(\d)', r' menos \1', m)
     m = re.sub(r'(?<![\w)])\+(\d)', r' más \1', m)
+    m = re.sub(r'(?<=[\w)])\s*\+\s*(?=\w)', ' más ', m)
+    m = re.sub(r'(?<=[\w)])\s*-\s*(?=\w)', ' menos ', m)
     m = m.replace('<', ' menor que ').replace('>', ' mayor que ').replace('=', ' igual a ')
-    m = m.replace('/', ' sobre ').replace(',', ', ').replace('(', ' ').replace(')', ' ')
+    m = re.sub(r'(?<!\d),|,(?!\d)', ', ', m.replace('/', ' sobre ')).replace('(', ' ').replace(')', ' ')
     m = re.sub(r'\b(\d+)\.(\d+)', r'\1,\2', m)
     return re.sub(r'\s+', ' ', m).strip()
 
@@ -199,6 +220,10 @@ def siglas_habladas(t):
 DISP = r'\\begin\{(equation\*?|align\*?)\}(.*?)\\end\{\1\}'
 
 
+def sin_subeq(s):
+    return re.sub(r'\\(?:begin|end)\{subequations\}(?:\\label\{[^}]*\})?', ' ', s)
+
+
 def ecuacion_html(env, cuerpo, lab):
     lb = re.search(r'\\label\{([^}]*)\}', cuerpo)
     num = '(%s)' % lab.get(lb.group(1), '?') if lb and not env.endswith('*') else ''
@@ -210,6 +235,7 @@ def ecuacion_html(env, cuerpo, lab):
 
 
 def a_html(s, lab, bib):
+    s = sin_subeq(s)
     s = si_en_mate(s, False)
     disp = []
     s = re.sub(DISP, lambda m: disp.append(ecuacion_html(m.group(1), m.group(2), lab)) or '\u0003%d\u0003' % (len(disp) - 1),
@@ -240,7 +266,7 @@ def a_html(s, lab, bib):
 
 
 def a_voz(s, lab, bib):
-    s = re.sub(DISP, ' ', s, flags=re.S)
+    s = re.sub(DISP, ' ', sin_subeq(s), flags=re.S)
     s = si_en_mate(s, True)
     maths = []
     s = re.sub(r'\$([^$]+)\$', lambda m: maths.append(m.group(1)) or '\u0000%d\u0000' % (len(maths) - 1), s)
@@ -253,6 +279,7 @@ def a_voz(s, lab, bib):
     s = reemplazar_cmd(s, 'citeA', 1, lambda k: ' y '.join(nombre_hablado(x.strip(), bib) for x in k.split(',')))
     s = re.sub(r'\s*\\cite\{[^}]*\}', '', s)
     s = reemplazar_cmd(s, 'eqref', 1, lambda k: 'la ecuación %s' % lab.get(k, ''))
+    s = re.sub(r'(problema|nivel|estructura|signo|totales|fundamental) la ecuación', r'\1 de la ecuación', s)
     s = reemplazar_cmd(s, 'ref', 1, lambda k: lab.get(k, '').replace('.', ' punto '))
     s = reemplazar_cmd(s, 'label', 1, lambda k: '')
     for c in ('textit', 'emph', 'textbf'):
@@ -310,6 +337,7 @@ def items_de(cuerpo):
 
 def bloques_capitulo(tex, cap, lab):
     tex = sin_comentarios(tex)
+    tex = tex.replace('\\begin{proof}\n', '\\textbf{Demostración.} ').replace('\\end{proof}', '').replace('\\medskip', '')
     bloques, sec, subsec = [], '', ''
     nsec, nsub = 0, 0
     i = 0
@@ -336,7 +364,7 @@ def bloques_capitulo(tex, cap, lab):
                 nsub += 1
                 subsec = '%d.%d.%d %s' % (cap, nsec, nsub, titulo)
             i += 1; continue
-        m = re.match(r'\\begin\{(figure|table|destacado|enumerate|itemize|description)\}(\[[^\]]*\])?(\[[^\]]*\])?', st)
+        m = re.match(r'\\begin\{(figure|table|algorithm|proposicion|destacado|enumerate|itemize|description)\}(\[[^\]]*\])?(\[[^\]]*\])?', st)
         if m:
             cerrar_parrafo()
             env = m.group(1)
@@ -368,6 +396,17 @@ def bloques_capitulo(tex, cap, lab):
                 bloques.append({'tipo': 'tabla', 'sec': sec, 'subsec': subsec, 'tabular': cuerpo_t,
                                 'lab': lb.group(1) if lb else '', 'num': lab.get(lb.group(1), '') if lb else '',
                                 'tex': cap_txt.strip()})
+            elif env == 'algorithm':
+                cap_txt, fin = arg(inner, inner.index('{', inner.index('\\caption')))
+                lb = re.search(r'\\label\{([^}]*)\}', inner)
+                bloques.append({'tipo': 'tabla', 'rotulo': 'Algoritmo', 'sec': sec, 'subsec': subsec,
+                                'tabular': inner[inner.index('\\begin{algorithmic}'):].strip(),
+                                'num': lab.get(lb.group(1), '') if lb else '', 'tex': cap_txt.strip()})
+            elif env == 'proposicion':
+                lb = re.search(r'\\label\{([^}]*)\}', st + inner)
+                bloques.append({'tipo': 'destacado', 'sec': sec, 'subsec': subsec,
+                                'titulo': 'Proposición %s.' % (lab.get(lb.group(1), '') if lb else ''),
+                                'tex': re.sub(r'\\label\{[^}]*\}', '', inner).strip()})
             elif env == 'destacado':
                 titulo = (m.group(2) or '[]')[1:-1]
                 bloques.append({'tipo': 'destacado', 'sec': sec, 'subsec': subsec, 'titulo': acentos(titulo),
@@ -401,22 +440,27 @@ PREAMBULO_TABLA = r'''\documentclass[border=5pt]{standalone}
 \usepackage{siunitx}
 \usepackage[table]{xcolor}
 \setlength{\textwidth}{15cm}
+\usepackage{algpseudocode,varwidth}
 '''
 
 
-def imagen_tabla(tabular, main_tex, destino, bib=None):
+def imagen_tabla(tabular, main_tex, destino, bib=None, lab=None):
     """Compila la tabla sola (sin titulo) y la deja como PNG."""
     import tempfile
     macros = ''
     if main_tex and os.path.exists(main_tex):
         macros = '\n'.join(l for l in open(main_tex, encoding='utf8').read().split('\n')
-                           if (l.startswith('\\newcommand') and '\\todo' not in l) or l.startswith('\\definecolor'))
+                           if (l.startswith(('\\newcommand', '\\algrenewcommand')) and '\\todo' not in l) or l.startswith('\\definecolor'))
     if bib is not None:
         tabular = reemplazar_cmd(tabular, 'citeA', 1, lambda k: '; '.join('%s (%s)' % nombre_cita(x.strip(), bib) for x in k.split(',')))
         tabular = reemplazar_cmd(tabular, 'cite', 1, lambda k: '(' + '; '.join('%s, %s' % nombre_cita(x.strip(), bib) for x in k.split(',')) + ')')
+    if lab:
+        tabular = reemplazar_cmd(tabular, 'eqref', 1, lambda k: '(%s)' % lab.get(k, '?'))
+        tabular = reemplazar_cmd(tabular, 'ref', 1, lambda k: lab.get(k, '?'))
     d = tempfile.mkdtemp()
     open(os.path.join(d, 't.tex'), 'w', encoding='utf8').write(
-        PREAMBULO_TABLA + macros + '\n\\begin{document}\n' + tabular + '\n\\end{document}\n')
+        PREAMBULO_TABLA + macros + '\n\\begin{document}\n' +
+        ('\\begin{varwidth}{\\textwidth}%s\\end{varwidth}' % tabular if 'algorithmic' in tabular else tabular) + '\n\\end{document}\n')
     subprocess.run(['pdflatex', '-interaction=nonstopmode', 't.tex'], cwd=d, stdout=subprocess.DEVNULL)
     subprocess.run(['pdftocairo', '-png', '-r', '260', '-singlefile', os.path.join(d, 't.pdf'), destino], check=True)
     shutil.rmtree(d)
@@ -568,10 +612,11 @@ def main():
             b['img'] = 'img/%s.png' % base
             b['partes'][0]['voz'] = 'Figura %s. ' % b['num'].replace('.', ' punto ') + b['partes'][0]['voz']
         if b['tipo'] == 'tabla':
-            base = 'tabla_' + (b['num'] or b['id']).replace('.', '_')
-            imagen_tabla(b['tabular'], os.path.join(a.figs, 'main.tex'), os.path.join(a.out, 'img', base), bib)
+            rot = b.get('rotulo', 'Tabla')
+            base = ('algoritmo_' if rot == 'Algoritmo' else 'tabla_') + (b['num'] or b['id']).replace('.', '_')
+            imagen_tabla(b['tabular'], os.path.join(a.figs, 'main.tex'), os.path.join(a.out, 'img', base), bib, lab)
             b['img'] = 'img/%s.png' % base
-            b['partes'][0]['voz'] = 'Tabla %s. ' % b['num'].replace('.', ' punto ') + b['partes'][0]['voz']
+            b['partes'][0]['voz'] = rot + ' %s. ' % b['num'].replace('.', ' punto ') + b['partes'][0]['voz']
         if b['tipo'] == 'destacado' and b['partes']:
             b['partes'][0]['voz'] = b['titulo'] + ' ' + b['partes'][0]['voz']
         if b['tipo'] == 'item' and b['partes'] and b['etiqueta'] != '•':
@@ -582,7 +627,7 @@ def main():
                 et = 'Punto ' + {'(i)': 'uno', '(ii)': 'dos', '(iii)': 'tres', '(iv)': 'cuatro'}.get(et, et)
             b['partes'][0]['voz'] = et.rstrip('.') + '. ' + b['partes'][0]['voz']
         datos['bloques'].append({k: b[k] for k in ('id', 'cap', 'tipo', 'sec', 'subsec', 'partes', 'encabezado_voz')
-                                 if k in b} | {k: b[k] for k in ('titulo', 'etiqueta', 'img', 'num') if k in b} |
+                                 if k in b} | {k: b[k] for k in ('titulo', 'etiqueta', 'img', 'num', 'rotulo') if k in b} |
                                 {'tex': b['tex']})
     if not a.sin_audio:
         specs = list(a.voz) + (['piper:' + d for d in sorted(glob.glob(os.path.join(a.voces, '*', '*.onnx')))]

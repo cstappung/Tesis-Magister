@@ -6,9 +6,9 @@ Total: 20 pendientes.
 
 ## main.tex
 
-- [main.tex:142](main.tex#L142) nombre completo del autor
-- [main.tex:149](main.tex#L149) correo institucional
-- [main.tex:154](main.tex#L154) completar comision, invitado y representante de Postgrado
+- [main.tex:146](main.tex#L146) nombre completo del autor
+- [main.tex:153](main.tex#L153) correo institucional
+- [main.tex:158](main.tex#L158) completar comision, invitado y representante de Postgrado
 
 ## capitulos/apendiceA.tex
 
