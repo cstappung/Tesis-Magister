@@ -291,3 +291,14 @@ Basada en la review de Zhang, Chen y Xu (IEEE TPEL, 2025) anotada por el autor.
   - 4.3: corriente conmutada en cada ascenso y descenso.
   - 4.4: ahorro frente a costo en vatios según la posición del pulso.
 - **Fuentes de las figuras:** `figures/fuentes/fig_cap4_dispositivos.py`, `figures/fuentes/fig_perdidas_cap4.py` y `figures/fig_zvs.tex`.
+
+## Ronda 12: comentarios del autor al Cap. 4 en el lector (P01–P14, hasta 4.2.5)
+- **Introducción:** se quitaron "a posteriori", la discusión de regularidad y las menciones al Cap. 7.
+- **4.2.2:** pasa a llamarse "Pérdida media de conducción". El problema de S2 y S3 se explica con los límites concretos de tres tramos de la Figura 4.1.
+- **Figuras** (patrón d = 5 de la Figura 3.3):
+  - 4.1: patrón, dispositivos que conducen y potencia.
+  - 4.2 (nueva): descomposición paso a paso.
+- **4.2.3:** el primer paso se presenta como una constante para el optimizador.
+- **4.2.4 (nueva):** separa el modelo fuera de línea (regla de Simpson, recuperada de la primera versión del paper) del modelo en línea (primitiva exacta). Los Caps. 5 y 6 citan la expresión que corresponde.
+- **Valores del caso de estudio:** los 4.4 W pasan al Cap. 7.
+- **4.4:** se ajustó el texto para que no hable de regularidad y sea coherente con la nueva 4.2.4.

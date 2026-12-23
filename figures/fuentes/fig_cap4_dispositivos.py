@@ -37,61 +37,113 @@ def escalon(ax, tr, **kw):
     ax.plot(xs, ys, **kw)
 
 
-# =============================================== conduccion por dispositivo (d = 4)
+# =============================================== conduccion (patron d = 5 de la Fig. 3.3)
 phi = 0.12
-g_up = [0.423, 0.714, 1.423, 2.554]
-g_dn = [0.132, 1.104, 2.224, 2.906]          # gamma_{i+d} - pi
-d = 4
+d = 5
+g_up = [0.394, 0.508, 1.091, 2.411, 3.028]
+g_dn = [0.274, 0.772, 2.113, 2.708, 2.894]          # gamma_{i+d} - pi
 tr = sorted([(a, 1) for a in g_up] + [(a, -1) for a in g_dn])
 u = nivel(tr, th)
 s2 = np.sin(th - phi) ** 2
 p = np.where(u == 0, 2 * s2, s2)
+pulsos = [(min(a, b), max(a, b), 1 if a < b else -1) for a, b in zip(g_up, g_dn)]
+bordes = [0] + sorted(g_up + g_dn) + [PI]
+tramos_O = [(a, b) for a, b in zip(bordes[:-1], bordes[1:]) if nivel(tr, np.array([(a + b) / 2]))[0] == 0]
 
-fig, (a1, a2) = plt.subplots(2, 1, figsize=(6.3, 4.4), sharex=True,
-                             gridspec_kw=dict(height_ratios=[1.15, 1], hspace=0.08))
-a1.fill_between(th, 0, p, where=(u == 0), color=ROc, lw=0, step=None)
-a1.fill_between(th, 0, p, where=(u != 0), color=AZc, lw=0)
-a1.fill_between(th, s2, 2 * s2, where=(u != 0), facecolor='none', edgecolor=AZ, hatch='////', lw=0, alpha=0.6)
-a1.plot(th, 2 * s2, color='0.4', lw=1.1, ls='--')
-a1.plot(th, p, color='k', lw=1.5)
-a1.fill_between([], [], color=ROc, label=r'$S_2$ y $S_3$ en serie, estado O')
-a1.fill_between([], [], color=AZc, label=r'$S_1$ o $S_4$, un dispositivo')
-a1.fill_between([], [], facecolor='none', edgecolor=AZ, hatch='////', lw=0, label=r'ahorro del pulso, $|t_i|$')
-a1.plot([], [], color='0.4', lw=1.1, ls='--', label=r'estado O todo el período')
-a1.set_ylim(0, 2.9); a1.set_yticks([0, 1, 2])
-a1.set_ylabel(r'$p_{\mathrm{cond}}\,/\,(r_{\mathrm{ds,on}}I_{\mathrm{cond}}^2)$')
-a1.legend(loc='upper left', fontsize=8.3, ncol=2, handlelength=1.6, columnspacing=1.0)
 
-# patron con dispositivos
-for a, b, n in zip(sorted(g_dn + g_up)[::1][:-1], sorted(g_dn + g_up)[1:], range(10)):
-    pass
-for i in range(d):
-    l, r = sorted((g_up[i], g_dn[i]))
-    n = 1 if g_up[i] < g_dn[i] else -1
-    a2.fill_between([l, r], 0, n, color=AZc, lw=0)
-    a2.text((l + r) / 2, n / 2, '$S_1$' if n > 0 else '$S_4$', ha='center', va='center', color=AZ, fontsize=11)
-# tramos en O
-x0 = 0
-for a in sorted(g_up + g_dn) + [PI]:
-    if nivel(tr, np.array([(x0 + a) / 2]))[0] == 0 and a - x0 > 1e-3:
-        a2.plot([x0, a], [0, 0], color=RO, lw=4.5, solid_capstyle='butt', alpha=0.85, zorder=2)
-    x0 = a
-a2.text(1.26, -0.28, '$S_2$ y $S_3$', ha='center', va='top', color=RO, fontsize=10.5)
-escalon(a2, tr, color='k', lw=1.5, zorder=3)
-for i, a in enumerate(g_up):
-    a2.text(a, 1.08 if nivel(tr, np.array([a + 1e-4]))[0] > 0 else -1.08, r'$\gamma_%d$' % (i + 1),
-            ha='center', va='bottom' if nivel(tr, np.array([a + 1e-4]))[0] > 0 else 'top', color=AZ, fontsize=9.5)
-for i, a in enumerate(g_dn):
-    pos = nivel(tr, np.array([a - 1e-4]))[0] > 0
-    a2.text(a, 1.08 if pos else -1.08, r'$\gamma_{%d+d}-\pi$' % (i + 1), ha='center',
-            va='bottom' if pos else 'top', color=RO, fontsize=9.5)
-a2.set_ylim(-1.75, 1.75); a2.set_yticks([-1, 0, 1])
-a2.set_ylabel(r'Nivel $u$')
-a2.set_xlim(0, PI); a2.set_xticks(*TX)
-a2.set_xlabel(r'Ángulo $\theta$ [rad]')
-fig.align_ylabels([a1, a2])
+def letra(ax, t, y=0.93):
+    ax.text(0.012, y, t, transform=ax.transAxes, ha='left', va='top', fontsize=10, zorder=9,
+            bbox=dict(fc='white', ec='none', pad=1))
+
+
+# --------------------------- figura 1: que dispositivo conduce en cada tramo
+fig, (a1, a2, a3) = plt.subplots(3, 1, figsize=(6.3, 5.3), sharex=True,
+                                 gridspec_kw=dict(height_ratios=[1.25, 0.85, 1.15], hspace=0.08))
+for l, r, n in pulsos:
+    a1.fill_between([l, r], 0, n, color=AZc, lw=0)
+escalon(a1, tr, color='k', lw=1.6, zorder=3)
+v = 0
+for a, du in tr:
+    a1.plot([a, a], [v, v + du], color=AZ if du > 0 else RO, lw=2.0, zorder=4, solid_capstyle='butt')
+    v += du
+for i, (a, b) in enumerate(zip(g_up, g_dn)):
+    pos = a < b
+    y, va = (1.1, 'bottom') if pos else (-1.1, 'top')
+    ha_a, ha_b = ('center', 'center') if pos else ('left', 'right')
+    if i == 1:
+        ha_b = 'left'
+    a1.text(a + (0 if ha_a == 'center' else -0.01), y, r'$\gamma_%d$' % (i + 1), color=AZ, ha=ha_a, va=va)
+    a1.text(b + {0: 0.03, 1: -0.05}.get(i, 0), y, r'$\gamma_{%d+d}\!-\!\pi$' % (i + 1), color=RO, ha=ha_b, va=va,
+            fontsize=9)
+a1.set_ylim(-1.75, 1.75); a1.set_yticks([-1, 0, 1]); a1.set_ylabel(r'Nivel $u$')
+letra(a1, '(a)')
+
+filas = {'S1': 2, 'O': 1, 'S4': 0}
+for l, r, n in pulsos:
+    f = filas['S1'] if n > 0 else filas['S4']
+    a2.fill_between([l, r], f - 0.33, f + 0.33, color=AZ, lw=0, alpha=0.85, zorder=3)
+for l, r in tramos_O:
+    a2.fill_between([l, r], 0.67, 1.33, color=RO, lw=0, alpha=0.85, zorder=3)
+for a in g_up + g_dn:
+    for ax in (a2, a3):
+        ax.axvline(a, color='0.6', lw=0.6, ls=(0, (2, 2)), zorder=1)
+a2.set_ylim(-0.6, 2.6); a2.set_yticks([0, 1, 2], ['$S_4$', '$S_2$ y $S_3$', '$S_1$'])
+a2.set_ylabel('Conduce'); a2.grid(False)
+letra(a2, '(b)')
+
+a3.fill_between(th, 0, p, where=(u == 0), color=ROc, lw=0)
+a3.fill_between(th, 0, p, where=(u != 0), color=AZc, lw=0)
+a3.plot(th, p, color='k', lw=1.5)
+a3.fill_between([], [], color=AZc, label=r'$S_1$ o $S_4$')
+a3.fill_between([], [], color=ROc, label=r'$S_2$ y $S_3$ en serie')
+a3.set_ylim(0, 2.3); a3.set_yticks([0, 1, 2])
+a3.set_ylabel(r'$p\,/\,(r_{\mathrm{ds,on}}I_{\mathrm{cond}}^2)$')
+a3.legend(loc='upper right', fontsize=8.5, handlelength=1.5)
+letra(a3, '(c)')
+a3.set_xlim(0, PI); a3.set_xticks(*TX); a3.set_xlabel(r'Ángulo $\theta$ [rad]')
+fig.align_ylabels([a1, a2, a3])
 fig.savefig(OUT + 'fig_conduccion.pdf'); fig.savefig(OUT + 'fig_conduccion.png', dpi=130)
 plt.close(fig)
+
+# --------------------------- figura 2: descomposicion paso a paso
+en_p = (u != 0)
+pasos = [('(a)', r'$S_2$ y $S_3$ todo el período', 2 * s2, np.ones_like(en_p), ROc, RO, ''),
+         ('(b)', r'se resta $S_2$ y $S_3$ en los pulsos', 2 * s2, en_p, ROc, RO, '$-$'),
+         ('(c)', r'se suma $S_1$ o $S_4$ en los pulsos', s2, en_p, AZc, AZ, '$+$'),
+         ('(d)', r'resultado', p, None, None, None, '$=$')]
+fig, axs = plt.subplots(4, 1, figsize=(6.3, 5.9), sharex=True, gridspec_kw=dict(hspace=0.10))
+for ax, (l, t, y, m, cf, cl, op) in zip(axs, pasos):
+    if m is not None:
+        ax.fill_between(th, 0, y, where=m, color=cf, lw=0)
+        ax.plot(th, np.where(m, y, 0), color=cl, lw=1.5)
+    else:
+        ax.fill_between(th, 0, y, where=~en_p, color=ROc, lw=0)
+        ax.fill_between(th, 0, y, where=en_p, color=AZc, lw=0)
+        ax.fill_between(th, s2, 2 * s2, where=en_p, facecolor='none', edgecolor='0.45', hatch='////', lw=0)
+        ax.plot(th, 2 * s2, color='0.4', lw=1.1, ls='--')
+        ax.plot(th, y, color='k', lw=1.5)
+        for i in (2, 3):
+            xm = (pulsos[i][0] + pulsos[i][1]) / 2
+            ax.text(xm, 1.5 * np.sin(xm - phi) ** 2, r'$|t_%d|$' % (i + 1), ha='center', va='center',
+                    fontsize=9.5, zorder=6, bbox=dict(fc='white', ec='none', pad=1.2))
+    ax.set_ylim(0, 2.75); ax.set_yticks([0, 1, 2])
+    ax.text(0.012, 0.92, l + '  ' + t, transform=ax.transAxes, ha='left', va='top', fontsize=10, zorder=9,
+            bbox=dict(fc='white', ec='none', pad=1))
+    if op:
+        ax.text(-0.115, 0.5, op, transform=ax.transAxes, ha='center', va='center', fontsize=17)
+axs[-1].set_xlim(0, PI); axs[-1].set_xticks(*TX); axs[-1].set_xlabel(r'Ángulo $\theta$ [rad]')
+fig.supylabel(r'Potencia de conducción $/\,(r_{\mathrm{ds,on}}I_{\mathrm{cond}}^2)$', fontsize=10, x=-0.035)
+fig.savefig(OUT + 'fig_descomposicion.pdf'); fig.savefig(OUT + 'fig_descomposicion.png', dpi=130)
+plt.close(fig)
+
+# control numerico: (a) - (b) + (c) = (d), y Simpson frente a la primitiva
+G = lambda x: x / 2 - np.sin(2 * x) / 4
+f = lambda x: np.sin(x - phi) ** 2
+exa = sum(abs(G(b - phi) - G(a - phi)) for a, b in zip(g_up, g_dn))
+sim = sum(abs(b - a) / 6 * (f(a) + 4 * f((a + b) / 2) + f(b)) for a, b in zip(g_up, g_dn))
+num = np.trapezoid(p, th) / PI
+print('media numerica %.5f, formula %.5f, Simpson %.5f' % (num, 1 - exa / PI, 1 - sim / PI))
+assert np.allclose(2 * s2 - np.where(en_p, 2 * s2, 0) + np.where(en_p, s2, 0), p)
 
 # =============================================== corriente conmutada (d = 9)
 phi = 0.11

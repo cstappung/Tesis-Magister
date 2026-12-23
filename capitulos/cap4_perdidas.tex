@@ -2,9 +2,9 @@
 % CAPITULO 4 - PERDIDAS DEL CONVERTIDOR T-TYPE EN FUNCION DE LOS ANGULOS
 % ============================================================================
 
-Este cap\'itulo expresa las p\'erdidas del convertidor T-Type como funciones expl\'icitas del vector de \'angulos virtuales $\bgam$. Escritas as\'i, las p\'erdidas pueden ser el objetivo del problema de optimizaci\'on y no solo una magnitud que se eval\'ua \textit{a posteriori}, porque el \textit{solver} las eval\'ua junto con sus gradientes sin simular el patr\'on en cada iteraci\'on. Primero se define la corriente y el \'angulo de desplazamiento sobre los que se eval\'ua el modelo. Luego la p\'erdida se escribe como la suma de un t\'ermino de conducci\'on y uno de conmutaci\'on, ambos en forma cerrada. Por \'ultimo se discute la regularidad de esas expresiones y se hacen expl\'icitos los supuestos del modelo, que se contrastan con mediciones en el Cap\'itulo~\ref{ch7}.
+Este cap\'itulo expresa las p\'erdidas del convertidor T-Type como funciones expl\'icitas del vector de \'angulos virtuales $\bgam$. Escritas as\'i, las p\'erdidas pueden ser el objetivo del problema de optimizaci\'on, porque el \textit{solver} las eval\'ua junto con sus gradientes sin simular el patr\'on en cada iteraci\'on. Primero se define la corriente y el \'angulo de desplazamiento sobre los que se eval\'ua el modelo. Luego la p\'erdida se escribe como la suma de un t\'ermino de conducci\'on y uno de conmutaci\'on. Por \'ultimo se hacen expl\'icitos los supuestos del modelo.
 
-Los modelos se escriben para una rama del convertidor. Como las tres ramas operan con el mismo patr\'on desplazado $\pm2\pi/3$ y con corrientes sim\'etricas, las p\'erdidas del convertidor trif\'asico son tres veces las de una rama, y todas las p\'erdidas que se reportan en el Cap\'itulo~\ref{ch7} son trif\'asicas.
+Los modelos se escriben para una rama del convertidor. Como las tres ramas operan con el mismo patr\'on desplazado $\pm2\pi/3$ y con corrientes sim\'etricas, las p\'erdidas del convertidor trif\'asico son tres veces las de una rama.
 
 %------------------------------------------------------------------------------
 \section{Corriente de fase y \'angulo de desplazamiento}\label{sec:ch4_corriente}
@@ -30,50 +30,70 @@ Como los dispositivos son MOSFET de SiC, su ca\'ida en conducci\'on es resistiva
   p_{\mathrm{cond}}(\theta) = \rds\, i^2(\theta) = \rds\, \Icond^2 \sin^2(\theta-\varphi).
   \label{eq:ch4_pcon}
 \end{equation}
-El T-Type tiene tres estados de conducci\'on (Tabla~\ref{tab:ch2_estados} y Figura~\ref{fig:ch2_ttype}). En los estados P y N conduce un \'unico dispositivo, $S_1$ o $S_4$, que disipa~\eqref{eq:ch4_pcon}. En el estado O conducen $S_2$ y $S_3$ en serie, y la potencia es el doble.
+El T-Type tiene tres estados de conducci\'on (Tabla~\ref{tab:ch2_estados} y Figura~\ref{fig:ch2_ttype}). En los estados P y N conduce un \'unico dispositivo, $S_1$ o $S_4$, que disipa~\eqref{eq:ch4_pcon}. En el estado O conducen $S_2$ y $S_3$ en serie, y las p\'erdidas se duplican.
 
-\subsection{Dificultades para integrar sobre el patr\'on}
+\subsection{P\'erdida media de conducci\'on}
 
-La p\'erdida media se obtiene integrando la potencia instant\'anea sobre el per\'iodo, intervalo por intervalo seg\'un el estado, pero hay dos dificultades para hacerlo de forma directa.
+La p\'erdida media se obtiene integrando la potencia instant\'anea sobre el per\'iodo, tramo por tramo, seg\'un los dispositivos que conducen en cada uno. La Figura~\ref{fig:ch4_conduccion} muestra esos tramos para el patr\'on con $d=5$ de la Figura~\ref{fig:ch3_patron}. Los dispositivos exteriores y los interiores plantean dificultades distintas.
 
-La primera afecta a los dispositivos exteriores. Cada par $(\gamma_i,\gamma_{i+d})$ delimita un pulso con bordes $\gamma_i$ y $\gamma_{i+d}-\pi$, durante el cual conduce $S_1$ o $S_4$ (Secci\'on~\ref{sec:ch3_niveles}). Los bordes aparecen en ese orden si el pulso es de nivel $+1$ y en el orden inverso si es de nivel $-1$. Como en un patr\'on multipolar los pulsos pueden ser de cualquier polaridad, no se sabe \textit{a priori} cu\'al de los dos bordes es mayor, y la integral sobre el pulso debe tomarse en valor absoluto.
+Los dispositivos exteriores conducen durante los pulsos. Cada par $(\gamma_i,\gamma_{i+d})$ delimita un pulso con bordes $\gamma_i$ y $\gamma_{i+d}-\pi$, durante el cual conduce $S_1$ o $S_4$ (Secci\'on~\ref{sec:ch3_niveles}). Los bordes aparecen en ese orden si el pulso es de nivel $+1$ y en el orden inverso si es de nivel $-1$. Como en un patr\'on multipolar los pulsos pueden ser de cualquier polaridad, no se sabe \textit{a priori} cu\'al de los dos bordes es mayor, y la integral sobre el pulso debe tomarse en valor absoluto.
 
-La segunda afecta a los dispositivos interiores. Los intervalos de conducci\'on de $S_2$ y $S_3$ son los complementos de los pulsos y no son una funci\'on simple de los \'angulos, porque dependen de c\'omo se intercalen los pulsos de ambas polaridades.
-
-\subsection{Estrategia de descomposici\'on}
-
-Ambas dificultades se resuelven con una descomposici\'on en dos pasos. Primero, las p\'erdidas se calculan como si $S_2$ y $S_3$ condujeran durante todo el per\'iodo. Despu\'es se corrige la contribuci\'on de los pulsos, durante los cuales un \'unico dispositivo reemplaza a ese par. La Figura~\ref{fig:ch4_conduccion} muestra ambos pasos sobre un patr\'on con $d=4$. Abajo se indica qu\'e dispositivos conducen en cada tramo, y arriba, la potencia resultante frente a la del estado O durante todo el per\'iodo.
+Los dispositivos interiores conducen en los tramos que quedan entre un pulso y el siguiente. El problema es que los l\'imites de esos tramos cambian seg\'un la polaridad de los pulsos vecinos. En la Figura~\ref{fig:ch4_conduccion}, el tramo entre los pulsos 2 y 3, ambos de nivel $+1$, va desde el descenso $\gamma_{2+d}-\pi$ hasta el ascenso $\gamma_3$. El tramo entre los pulsos 1 y 2, de polaridad opuesta, va en cambio de un ascenso a otro, de $\gamma_1$ a $\gamma_2$, y el tramo entre los pulsos 4 y 5 va de un descenso a otro, de $\gamma_{4+d}-\pi$ a $\gamma_{5+d}-\pi$. Como la polaridad de cada pulso es un resultado de la optimizaci\'on, no es posible fijar de antemano qu\'e \'angulos delimitan la conducci\'on de $S_2$ y $S_3$.
 
 \begin{figure}[tb]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_conduccion.pdf}
-  \caption[Descomposici\'on de las p\'erdidas de conducci\'on]{Potencia de conducci\'on (arriba) y dispositivos que conducen (abajo) en un semiciclo de un patr\'on con $d=4$. El \'area rayada es el ahorro $|t_i|$ de cada pulso. Ejemplo ilustrativo.}
+  \caption[Dispositivos que conducen y potencia de conducci\'on]{Conducci\'on en un semiciclo de un patr\'on con $d=5$. (a) Patr\'on de pulsos. (b) Dispositivos que conducen en cada tramo. (c) Potencia de conducci\'on normalizada. Ejemplo ilustrativo.}
   \label{fig:ch4_conduccion}
 \end{figure}
 
-El primer paso es inmediato. Con $S_2$ y $S_3$ en serie todo el per\'iodo, la potencia instant\'anea es $2\rds\Icond^2\sin^2(\theta-\varphi)$, y como el valor medio de $\sin^2$ es $1/2$, su valor medio es $\rds\Icond^2$. Este t\'ermino no depende de $\bgam$.
+\subsection{Estrategia de descomposici\'on}
 
-Para el segundo paso se usa la primitiva de $\sin^2\psi$,
+Para no depender de los l\'imites de $S_2$ y $S_3$, la p\'erdida se calcula en los pasos de la Figura~\ref{fig:ch4_descomposicion}. Primero se supone que $S_2$ y $S_3$ conducen durante todo el per\'iodo. Despu\'es, en cada pulso, se resta la p\'erdida de ese par y se suma la del \'unico dispositivo que realmente conduce, $S_1$ o $S_4$. De este modo solo se integra sobre los pulsos, cuyos bordes s\'i se conocen.
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_descomposicion.pdf}
+  \caption[Descomposici\'on de las p\'erdidas de conducci\'on]{Descomposici\'on de la potencia de conducci\'on para el patr\'on de la Figura~\ref{fig:ch4_conduccion}. El \'area rayada es el ahorro $|t_i|$ de cada pulso.}
+  \label{fig:ch4_descomposicion}
+\end{figure}
+
+El primer paso se integra sobre todo el per\'iodo y da $\rds\Icond^2$, que no depende de los \'angulos y es, por lo tanto, una constante para el optimizador.
+
+Para la correcci\'on de los pulsos se define la integral con signo de $\sin^2(\theta-\varphi)$ entre los bordes del pulso $i$,
 \begin{equation}
-  G(\psi) = \frac{\psi}{2} - \frac{\sin 2\psi}{4},
-  \label{eq:ch4_G}
-\end{equation}
-y se define la integral con signo de $\sin^2(\theta-\varphi)$ entre los bordes del pulso $i$,
-\begin{equation}
-  t_i(\bgam) = G(\gamma_{i+d}-\pi-\varphi) - G(\gamma_i-\varphi), \qquad i=1,\dots,d.
+  t_i(\bgam) = \int_{\gamma_i}^{\gamma_{i+d}-\pi}\sin^2(\theta-\varphi)\,d\theta, \qquad i=1,\dots,d,
   \label{eq:ch4_ti}
 \end{equation}
-El signo de $t_i$ indica la polaridad del pulso, positivo para uno de nivel $+1$ y negativo para uno de nivel $-1$, y su valor absoluto es la integral sobre el pulso en ambos casos. Durante un pulso conduce un solo dispositivo, con la mitad de la resistencia de $S_2$ y $S_3$ en serie, as\'i que cada pulso descuenta la mitad de lo que el t\'ermino de per\'iodo completo le hab\'ia asignado en ese intervalo. Como bajo HWS ambos semiciclos contribuyen por igual, basta promediar sobre medio per\'iodo, y se obtiene
+que es positiva para un pulso de nivel $+1$ y negativa para uno de nivel $-1$. En ambos casos su valor absoluto es la integral sobre el pulso. Al reemplazar dos dispositivos en serie por uno solo, cada pulso ahorra la mitad de la p\'erdida que el primer paso le hab\'ia asignado. Como bajo HWS ambos semiciclos contribuyen por igual, basta promediar sobre medio per\'iodo, y se obtiene
 \begin{equation}
   \Pcond(\bgam) = \rds\,\Icond^2\Big(1 - \frac{1}{\pi}\sum_{i=1}^{d} \big|t_i(\bgam)\big|\Big).
   \label{eq:ch4_pcond}
 \end{equation}
 
+\subsection{Evaluaci\'on de la integral de cada pulso}\label{sec:ch4_evaluacion}
+
+La integral~\eqref{eq:ch4_ti} se eval\'ua de forma distinta en cada etapa de la optimizaci\'on.
+
+\paragraph{Modelo fuera de l\'inea} El optimizador del Cap\'itulo~\ref{ch5} aproxima la integral de cada pulso con la regla de Simpson, a partir de la corriente en los dos bordes y en el centro del pulso,
+\begin{equation}
+  |t_i| \approx \frac{|\Delta_i|}{6}\Big[\sin^2(\gamma_i-\varphi) + 4\sin^2\!\Big(\frac{\gamma_i+\gamma_{i+d}-\pi}{2}-\varphi\Big) + \sin^2(\gamma_{i+d}-\pi-\varphi)\Big],
+  \label{eq:ch4_simpson}
+\end{equation}
+donde $\Delta_i=\gamma_{i+d}-\pi-\gamma_i$ es el ancho con signo del pulso.
+
+\paragraph{Modelo en l\'inea} El optimizador en tiempo real del Cap\'itulo~\ref{ch6} necesita las derivadas de $t_i$ en forma expl\'icita, y por eso usa la primitiva de $\sin^2$, con la que la integral es exacta,
+\begin{equation}
+  t_i(\bgam) = \frac{\Delta_i}{2} - \frac{\sin 2(\gamma_{i+d}-\varphi) - \sin 2(\gamma_i-\varphi)}{4}.
+  \label{eq:ch4_primitiva}
+\end{equation}
+Sus derivadas son $\partial t_i/\partial\gamma_i=-\sin^2(\gamma_i-\varphi)$ y $\partial t_i/\partial\gamma_{i+d}=\sin^2(\gamma_{i+d}-\varphi)$, que solo requieren evaluar la corriente en los bordes del pulso.
+
+Ambas evaluaciones son casi equivalentes. Sobre todos los patrones de la tabla, la diferencia entre~\eqref{eq:ch4_simpson} y~\eqref{eq:ch4_primitiva} es menor que el 2\% de $\Pcond$. % fuente: bitacora del paper (max. 1.9 % de P_cond, 0.06 W; media 0.7 %).
+
 \subsection{Interpretaci\'on}
 
-En~\eqref{eq:ch4_pcond}, $\rds\Icond^2$ es la p\'erdida de la rama con $S_2$ y $S_3$ conduciendo todo el per\'iodo, y toda la dependencia de $\bgam$ est\'a en la suma. Cada $|t_i|$ es el ancho del pulso ponderado por $\sin^2$ de la corriente, que en la Figura~\ref{fig:ch4_conduccion} corresponde al \'area rayada. Reducir la conducci\'on equivale entonces a maximizar esa suma, es decir, a ubicar los pulsos, de cualquier polaridad, donde la corriente es grande y a dejar el estado O para los intervalos de corriente peque\~na. Esta lectura anticipa la forma de los patrones que se obtienen en el Cap\'itulo~\ref{ch5}.
-
-Con los valores del caso de estudio, $\Icond=\SI{20}{\ampere}$ y $\rds=\SI{11}{\milli\ohm}$ (Tabla~\ref{tab:ch4_parametros}), la p\'erdida de referencia $c=\rds\Icond^2$ vale \SI{4.4}{\watt}.
+En~\eqref{eq:ch4_pcond}, $\rds\Icond^2$ es la p\'erdida de la rama con $S_2$ y $S_3$ conduciendo todo el per\'iodo, y toda la dependencia de $\bgam$ est\'a en la suma. Cada $|t_i|$ es el ancho del pulso ponderado por $\sin^2$ de la corriente, que en la Figura~\ref{fig:ch4_descomposicion} corresponde al \'area rayada. Reducir la conducci\'on equivale entonces a maximizar esa suma, es decir, a ubicar los pulsos, de cualquier polaridad, donde la corriente es grande y a dejar el estado O para los intervalos de corriente peque\~na.
 
 %------------------------------------------------------------------------------
 \section{P\'erdidas de conmutaci\'on}\label{sec:ch4_conmutacion}
@@ -184,13 +204,13 @@ La p\'erdida total de una rama, que es la funci\'on objetivo del problema fuera 
   \Ptot(\bgam) = \Pcond(\bgam) + \Psw(\bgam).
   \label{eq:ch4_ptot}
 \end{equation}
-Ambos t\'erminos son funciones cerradas de $\bgam$ que se eval\'uan con un costo $\mathcal{O}(d)$. Su regularidad merece un comentario, porque determina qu\'e \textit{solvers} pueden usarse.
+Ambos t\'erminos son funciones expl\'icitas de $\bgam$ que se eval\'uan con un costo $\mathcal{O}(d)$. Son derivables salvo en dos casos puntuales.
 
-El t\'ermino de conducci\'on es suave salvo en los pulsos de ancho nulo. Cada $t_i$ es suave en $\bgam$, con derivadas $\partial t_i/\partial\gamma_i=-\sin^2(\gamma_i-\varphi)$ y $\partial t_i/\partial\gamma_{i+d}=\sin^2(\gamma_{i+d}-\varphi)$. Como $G$ es creciente, $t_i$ solo se anula cuando el pulso tiene ancho nulo, y el valor absoluto de~\eqref{eq:ch4_pcond} introduce un quiebre \'unicamente en ese caso. Las restricciones no excluyen ese punto, porque $\gamma_i$ y $\gamma_{i+d}-\pi$ no est\'an ligados por ninguna desigualdad de ordenamiento, pero un pulso de ancho nulo no aporta al objetivo. En la etapa en tiempo real el quiebre desaparece, porque la conducci\'on se reescribe con $t_i$ con signo (Cap\'itulo~\ref{ch6}).
+El primero son los pulsos de ancho nulo. Como el integrando de~\eqref{eq:ch4_ti} no es negativo, $t_i$ solo se anula cuando el pulso tiene ancho nulo, y el valor absoluto de~\eqref{eq:ch4_pcond} introduce un quiebre \'unicamente en ese caso. Las restricciones no excluyen ese punto, porque $\gamma_i$ y $\gamma_{i+d}-\pi$ no est\'an ligados por ninguna desigualdad de ordenamiento, pero un pulso de ancho nulo no aporta al objetivo. En la etapa en tiempo real el quiebre desaparece, porque la conducci\'on se reescribe con $t_i$ con signo (Cap\'itulo~\ref{ch6}).
 
-El t\'ermino de conmutaci\'on es continuo y diferenciable salvo cuando una conmutaci\'on coincide con un cruce por cero de la corriente. Esos puntos tienen medida nula, pero pueden quedar activos en el \'optimo, porque el propio objetivo atrae las conmutaciones hacia los cruces por cero. En la etapa en tiempo real, el signo de la corriente en cada conmutaci\'on se trata como un dato de la linealizaci\'on (Cap\'itulo~\ref{ch6}).
+El segundo son las conmutaciones que coinciden con un cruce por cero de la corriente, donde el valor absoluto de~\eqref{eq:ch4_psw} tambi\'en introduce un quiebre. Esos puntos pueden quedar activos en el \'optimo, porque el propio objetivo atrae las conmutaciones hacia los cruces por cero. En la etapa en tiempo real, el signo de la corriente en cada conmutaci\'on se trata como un dato de la linealizaci\'on (Cap\'itulo~\ref{ch6}).
 
-La descomposici\'on de la Secci\'on~\ref{sec:ch4_conduccion} no cambia la funci\'on de p\'erdidas, sino su representaci\'on. En lugar de una expresi\'on por tramos sobre los intervalos de conducci\'on de $S_2$ y $S_3$, que cambiar\'ia de forma cada vez que un pulso invierte su polaridad, se obtiene una \'unica expresi\'on cerrada en la que toda la no diferenciabilidad queda aislada en el valor absoluto. Esa representaci\'on es la que permite escribir de forma directa los gradientes que usan los \textit{solvers} de los Cap\'itulos~\ref{ch5} y~\ref{ch6}.
+La descomposici\'on de la Secci\'on~\ref{sec:ch4_conduccion} no cambia la funci\'on de p\'erdidas, sino su representaci\'on. En lugar de una expresi\'on por tramos sobre los intervalos de conducci\'on de $S_2$ y $S_3$, que cambiar\'ia de forma cada vez que un pulso invierte su polaridad, se obtiene una \'unica expresi\'on en la que toda la no diferenciabilidad queda aislada en el valor absoluto. Esa representaci\'on es la que permite escribir de forma directa los gradientes que usan los \textit{solvers} de los Cap\'itulos~\ref{ch5} y~\ref{ch6}.
 
 %------------------------------------------------------------------------------
 \section{Supuestos y limitaciones del modelo}\label{sec:ch4_supuestos}
@@ -215,5 +235,5 @@ Aun con estos supuestos, el modelo cumple su prop\'osito, que es identificar la 
 %------------------------------------------------------------------------------
 
 \begin{destacado}[En s\'intesis.]
-Las p\'erdidas de una rama del T-Type quedan expresadas en forma cerrada sobre $\bgam$. La conducci\'on depende de la suma de los pesos $|t_i|$ de los pulsos, y la conmutaci\'on, de la corriente en el instante de cada evento. Con la formulaci\'on del Cap\'itulo~\ref{ch3} como conjunto factible y~\eqref{eq:ch4_ptot} como objetivo, el problema de dise\~no del patr\'on queda planteado, y el Cap\'itulo~\ref{ch5} lo resuelve.
+Las p\'erdidas de una rama del T-Type quedan expresadas como funciones expl\'icitas de $\bgam$. La conducci\'on depende de la suma de los pesos $|t_i|$ de los pulsos, y la conmutaci\'on, de la corriente en el instante de cada evento. Con la formulaci\'on del Cap\'itulo~\ref{ch3} como conjunto factible y~\eqref{eq:ch4_ptot} como objetivo, el problema de dise\~no del patr\'on queda planteado, y el Cap\'itulo~\ref{ch5} lo resuelve.
 \end{destacado}
