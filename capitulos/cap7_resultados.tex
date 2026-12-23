@@ -90,7 +90,7 @@ La comparaci\'on cubre el rango de operaci\'on en el plano $(I_d,I_q)$, con ampl
 
 \subsection{Distorsi\'on total}
 
-La Figura~\ref{fig:ch7_tdd_a} muestra la TDD de corriente simulada a lo largo de un barrido de potencia. Las tres estrategias quedan muy por debajo del l\'imite de 5\%: el RT-OPP entre 1.1 y 2.0\%, PWM en torno a 1.2\% y H6-GDPWM entre 0.6 y 0.9\%. Como se anticip\'o en la Secci\'on~\ref{sec:ch2_igualcumpl}, en las portadoras esa holgura es un subproducto de la frecuencia de portadora. Los patrones fuera de l\'inea, en cambio, se sit\'uan en el l\'imite de 5\%, como corresponde a un problema que minimiza p\'erdidas con la TDD como restricci\'on, y la etapa en tiempo real reduce la TDD a un costo en p\'erdidas que, seg\'un el modelo, es casi nulo; esa reducci\'on deja margen para la distorsi\'on de fondo de la red.
+La Figura~\ref{fig:ch7_tdd_a} muestra la TDD de corriente simulada a lo largo de un barrido de potencia. Las tres estrategias quedan muy por debajo del l\'imite de 5\%: el RT-OPP entre 1.1 y 2.0\%, PWM en torno a 1.2\% y H6-GDPWM entre 0.6 y 0.9\%. Como se anticip\'o en la Secci\'on~\ref{sec:ch2_igualcumpl}, en las portadoras esa holgura es un subproducto de la frecuencia de portadora. Los patrones fuera de l\'inea, en cambio, se sit\'uan en el 4\% impuesto en su dise\~no, como corresponde a un problema que minimiza p\'erdidas con la TDD como restricci\'on, y la etapa en tiempo real reduce la TDD a un costo en p\'erdidas que, seg\'un el modelo, es casi nulo; esa reducci\'on deja margen para la distorsi\'on de fondo de la red.
 
 \subsection{Componentes individuales}
 
@@ -264,6 +264,7 @@ La Figura~\ref{fig:ch7_tdd_perdidas} resume el argumento central del cap\'itulo 
   \includegraphics[width=0.85\textwidth]{figures/fig_tdd_perdidas.pdf}
   \caption[El margen arm\'onico como recurso]{El margen arm\'onico como recurso. Eje horizontal: TDD de corriente simulada (Secci\'on~\ref{sec:ch7_armonicos}); eje vertical: p\'erdidas totales modeladas, promediadas sobre los ocho puntos ensayados (Tabla~\ref{tab:ch7_resumen}). El OPP de la tabla opera con la TDD en el l\'imite; la etapa en l\'inea la reduce sin cambiar apreciablemente las p\'erdidas modeladas (menos de 0.4\%). El punto del OPP de la tabla se ubica en el l\'imite por construcci\'on de~\eqref{eq:ch5_tdd}, no por simulaci\'on, y su ordenada es la del RT-OPP.}
   \label{fig:ch7_tdd_perdidas}
+  % TODO: la figura ubica el OPP de la tabla en 5 %. Los angulos de la tabla dan una TDD de 4.00 %; rehacer con ese valor si el autor lo confirma.
 \end{figure}
 
 \begin{destacado}[S\'intesis de los resultados.]

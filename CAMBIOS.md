@@ -309,3 +309,21 @@ Basada en la review de Zhang, Chen y Xu (IEEE TPEL, 2025) anotada por el autor.
 - **Función objetivo:** se declara que el cuadrado es una elección, con su alternativa (signos fijos) y sus costos (condición sobre λ_u y cambio de peso relativo).
 - **Peso relativo:** "varios órdenes de magnitud" pasa a "entre seis y siete", con su causa.
 - **Separación mínima:** actúa entre transiciones del mismo sentido y no evita los pulsos de ancho nulo (Caps. 3 y 6), como en el código en tiempo real.
+
+## Ronda 14: resto de comentarios al Cap. 4 (P06–P41) y revisión del Cap. 5
+- **Cap. 4, texto:**
+  - Se quitaron el porcentaje de Simpson, "ejemplo ilustrativo", los adelantos al Cap. 7, los casos puntuales de derivabilidad y el quinto supuesto.
+  - Los supuestos quedan en cuatro frases breves.
+  - Las energías se explican con la energía a corriente nula y la pendiente, sin los factores de corrección por R_G.
+- **Cap. 4, figuras y tablas:**
+  - 4.2: la descomposición es una resta, a − b = c.
+  - 4.3: ZVS rehecha, con circuitos y formas de onda.
+  - 4.4: dos familias de conmutaciones, ascensos y descensos.
+  - 4.5 (nueva): energías de la hoja de datos y recta del modelo.
+  - Se eliminó la figura de ahorro frente a costo.
+  - Tabla 4.1 rehecha por ascensos y descensos, con color.
+- **Corrección de circuitos:** en las Figuras 2.2 y 4.3, S2 y S3 estaban invertidos. Quedan en drenador común, como en la Figura 2.1 y en el módulo.
+- **Cap. 5, texto:** introducción sin pregunta ni secciones, estilo del autor, etapas en párrafos y esquema en lugar de la Tabla 5.1. Rango de M unificado en 0.83–0.91. Referencias de Julia, JuMP e Ipopt.
+- **Cap. 5, figuras:** rehechas en castellano con los ángulos reales, extraídos de la figura vectorial del paper. Nueva figura con el espectro del patrón de la tabla.
+- **TDD fuera de línea:** los ángulos de la tabla dan 4.00 %, no 5 %. Se corrigió en los Caps. 5, 6 y 7. Queda pendiente la Figura de margen armónico del Cap. 7 y la confirmación del autor.
+- **Tabla 4.2:** los valores no se reproducen con la hoja de datos (detalle en el TODO).

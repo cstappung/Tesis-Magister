@@ -1,41 +1,99 @@
-\documentclass[border=3pt]{standalone}
+% Secuencia P -> O con i>0 y ZVS de S3.
+% S2 y S3 en drenador comun, como en el modulo CHB011M12GM4T: fuente de S3 en O, fuente de S2 en la salida.
+\documentclass[border=2pt]{standalone}
 \usepackage[T1]{fontenc}
 \usepackage{times}
+\usepackage{amsmath}
 \usepackage{circuitikz}
-\definecolor{camino}{HTML}{C0392B}
-\definecolor{tenue}{HTML}{9A9A9A}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\definecolor{camino}{HTML}{C62828}
+\definecolor{azul}{HTML}{1F4FBF}
+\definecolor{azulc}{HTML}{DCE6FA}
+\definecolor{gris}{HTML}{A8A8A8}
+\definecolor{fondo}{HTML}{F6F6F4}
+\definecolor{tm}{HTML}{FFF3DC}
 \begin{document}
-\begin{circuitikz}[font=\small, line width=0.6pt]
-\ctikzset{transistors/scale=0.9}
-\tikzset{on/.style={color=camino, line width=1.3pt}}
-% #1 xshift, #2 estilo rama P y S1, #3 estilo rama O (S3, S2), #4 titulo
-\newcommand{\ttype}[5]{%
+\begin{circuitikz}[font=\small, line width=0.55pt, >={Latex[length=1.9mm]}]
+\ctikzset{transistors/scale=0.72, bipoles/capacitor/height=0.42, bipoles/capacitor/width=0.14, bipoles/diode/height=0.3, bipoles/diode/width=0.24}
+\tikzset{act/.style={color=camino, line width=1.25pt}, ina/.style={color=black!60, line width=0.55pt},
+  on/.style={fill=azulc, draw=azul, text=azul, rounded corners=1.5pt, inner sep=1.6pt, line width=0.5pt, font=\small},
+  off/.style={text=black!65, inner sep=1.6pt, font=\small}}
+% --- MOSFET horizontal con su diodo aparte: #1 nombre #2 x del borde izq. #3 fuente a la izq.(1)/der.(0) #4 estilo canal #5 estilo diodo
+\newcommand{\mosh}[5]{%
+  \ifnum#3=1
+    \draw[#4] (#2,0) node[nigfete, rotate=-90, xscale=-1, anchor=S, #4] (#1) {};
+    \coordinate (#1r) at (#1.D);
+    \draw[#5] (#2,0) -- ++(0,0.5) coordinate (tmpA); \draw[#5] (tmpA) to[full diode, bipoles/length=0.72cm] (tmpA -| #1r) -- (#1r);
+  \else
+    \draw[#4] (#2,0) node[nigfete, rotate=90, anchor=D, #4] (#1) {};
+    \coordinate (#1r) at (#1.S);
+    \draw[#5] (#1r) -- ++(0,0.5) coordinate (tmpA); \draw[#5] (tmpA) to[full diode, bipoles/length=0.72cm] (tmpA -| #1.D) -- (#1.D);
+  \fi
+  \fill[#5] (#1.S) circle (1.1pt) (#1.D) circle (1.1pt);}
+% #1 xshift #2 titulo #3 camino P #4 camino O #5 canal S3 #6 diodo S3 #7 canal S2 #8 etiquetas S1/S2/S3
+\newcommand{\panel}[8]{%
 \begin{scope}[xshift=#1]
-\draw[#2] (0,8) node[left, black]{P} -- (4,8) -- (4,7);
-\draw (0,0) node[left]{N} -- (4,0);
-\draw (0,8) to[C] (0,4) to[C] (0,0);
-\node[left] at (0,4) {O};
-\draw[#2] (4,7) node[nigfete, bodydiode, anchor=D, #2] (T1) {};
-\draw[#2] (T1.S) -- (4,4) coordinate (OUT);
-\draw (OUT) -- (4,2.6) node[nigfete, bodydiode, anchor=D] (T4) {};
-\draw (T4.S) -- (4,0);
-\node[anchor=east] at ([xshift=-1pt,yshift=7pt]T1.G) {$S_1$};
-\node[anchor=east] at ([xshift=-1pt,yshift=7pt]T4.G) {$S_4$};
-\draw[#4] (0,4) -- (0.7,4) node[nigfete, bodydiode, rotate=90, anchor=D, #3] (T3) {};
-\draw[#4] (T3.S) -- (2.1,4) node[nigfete, bodydiode, rotate=-90, xscale=-1, anchor=S, #4] (T2) {};
-\draw[#4] (T2.D) -- (OUT);
-\node[above] at ([yshift=13pt]T3.center) {$S_3$};
-\node[above] at ([yshift=13pt]T2.center) {$S_2$};
-\draw[on, -{Latex[length=2.5mm]}] (OUT) -- (5.2,4);
-\node[right] at (5.2,4) {$i>0$};
-\node[font=\normalsize, align=center, anchor=north] at (2.6,-0.5) {#5};
+  \fill[fondo, rounded corners=3pt] (-0.35,-2.55) rectangle (4.75,3.05);
+  \node[font=\small\bfseries] at (2.2,2.72) {#2};
+  \draw[ina] (0.25,-2.1) -- (3.35,-2.1);
+  \draw[ina] (0.25,2.1) to[C] (0.25,0) to[C] (0.25,-2.1);
+  \draw[#3] (0.25,2.1) -- (3.35,2.1) -- (3.35,1.62);
+  \draw[#3] (3.35,1.62) node[nigfete, bodydiode, anchor=D, #3] (S1) {} (S1.S) -- (3.35,0);
+  \draw[ina] (3.35,0) -- (3.35,-0.5) node[nigfete, bodydiode, anchor=D, ina] (S4) {} (S4.S) -- (3.35,-2.1);
+  \draw[#4] (0.25,0) -- (0.62,0);
+  \mosh{S3}{0.62}{1}{#5}{#6}
+  \draw[#4] (S3r) -- (1.92,0);
+  \mosh{S2}{1.92}{0}{#7}{ina}
+  \draw[#4] (S2r) -- (3.35,0);
+  \draw[act,->] (3.35,0) -- (4.35,0);
+  \fill[camino] (3.35,0) circle (1.4pt);
+  \node[camino, above] at (4.05,0.02) {$i$};
+  \node[left, font=\footnotesize] at (0.2,2.1) {P}; \node[left, font=\footnotesize] at (0.2,0) {O}; \node[left, font=\footnotesize] at (0.2,-2.1) {N};
+  #8
 \end{scope}}
-\ttype{0cm}{on}{}{}{(a) Estado P\\[1pt]\footnotesize conduce $S_1$}
-\ttype{8.2cm}{}{color=black, line width=0.6pt}{on}{(b) Tiempo muerto\\[1pt]\footnotesize $S_1$ apagado, la corriente\\\footnotesize pasa por el diodo de $S_3$}
-\draw[camino, line width=0.9pt] (T3.center) circle (0.5);
-\node[camino] at ([xshift=-0.7cm,yshift=-0.62cm]T3.center) {$D_3$};
-\ttype{16.4cm}{}{on}{on}{(c) Estado O\\[1pt]\footnotesize $S_3$ se enciende con ZVS}
-% flechas entre paneles
-\foreach \x in {6.5, 14.7} \draw[-{Latex[length=3mm,width=3mm]}, line width=2.4pt, camino!80] (\x,5.0) -- ++(1.0,0);
+\panel{0cm}{(a) Estado P}{act}{ina}{ina}{ina}{ina}{%
+  \node[on] at (2.62,1.62) {$S_1$}; \node[off] at (2.62,-1.35) {$S_4$}; \node[off] at (0.98,0.98) {$S_3$}; \node[on] at (2.3,0.98) {$S_2$};}
+\panel{5.5cm}{(b) Tiempo muerto}{ina}{act}{ina}{act}{act}{%
+  \node[off] at (2.62,1.62) {$S_1$}; \node[off] at (2.62,-1.35) {$S_4$}; \node[off] at (0.98,0.98) {$S_3$}; \node[on] at (2.3,0.98) {$S_2$};
+  \node[camino, font=\footnotesize] at (1.55,-1.05) {conduce $D_3$};}
+\panel{11cm}{(c) Estado O}{ina}{act}{act}{ina}{act}{%
+  \node[off] at (2.62,1.62) {$S_1$}; \node[off] at (2.62,-1.35) {$S_4$}; \node[on] at (0.98,0.98) {$S_3$}; \node[on] at (2.3,0.98) {$S_2$};}
+\node[on, font=\footnotesize, anchor=east] at (13.45,-2.88) {$S$}; \node[anchor=west, font=\footnotesize] at (13.45,-2.88) {compuerta encendida};
+% ---------------------------------------------------------------- formas de onda
+\begin{scope}[yshift=-8.45cm]
+  \def\ta{5.15}\def\tb{10.65}\def\xo{-0.35}\def\xf{15.75}
+  \fill[tm] (\ta,-0.35) rectangle (\tb,4.75);
+  \draw[black!45, densely dashed] (\ta,-0.35) -- (\ta,5.1) (\tb,-0.35) -- (\tb,5.1);
+  \node[font=\footnotesize, black!70] at (2.4,4.95) {estado P};
+  \node[font=\footnotesize, black!70] at (7.9,4.95) {tiempo muerto};
+  \node[font=\footnotesize, black!70] at (13.2,4.95) {estado O};
+  % compuertas
+  \draw[black!35] (\xo,3.55) -- (\xf,3.55);
+  \draw[azul, line width=1.1pt] (\xo,4.25) -- (\ta,4.25) -- (\ta,3.55) -- (\xf,3.55);
+  \draw[azul, line width=1.1pt, densely dashed] (\xo,3.6) -- (\tb,3.6) -- (\tb,4.25) -- (\xf,4.25);
+  \node[azul, above, font=\footnotesize] at (1.2,4.22) {compuerta de $S_1$};
+  \node[azul, above, font=\footnotesize] at (13.3,4.22) {compuerta de $S_3$};
+  % S1
+  \draw[black!35] (\xo,1.9) -- (\xf,1.9);
+  \fill[camino!28] (5.75,1.9) -- (6.75,2.95) -- (7.75,1.9) -- cycle;
+  \draw[camino, line width=1.1pt] (\xo,2.95) -- (6.75,2.95) -- (7.75,1.9) -- (\xf,1.9);
+  \draw[black, line width=1.1pt] (\xo,1.94) -- (5.75,1.94) -- (6.75,2.99) -- (\xf,2.99);
+  \node[camino, above, font=\footnotesize] at (1.2,2.93) {corriente de $S_1$};
+  \node[above, font=\footnotesize] at (13.3,2.97) {tensi\'on de $S_1$, $V_{\mathrm{dc}}/2$};
+  \draw[camino, line width=0.5pt] (6.95,2.3) -- (8.05,2.42);
+  \node[camino, right, font=\footnotesize] at (8.0,2.42) {apagado con p\'erdidas};
+  % S3
+  \draw[black!35] (\xo,0.1) -- (\xf,0.1);
+  \draw[black, line width=1.1pt] (\xo,1.15) -- (5.75,1.15) -- (6.75,0.14) -- (\xf,0.14);
+  \draw[camino, line width=1.1pt] (\xo,0.1) -- (6.75,0.1) -- (7.75,1.15) -- (\xf,1.15);
+  \node[above, font=\footnotesize] at (1.6,1.13) {tensi\'on de $S_3$, $V_{\mathrm{dc}}/2$};
+  \node[camino, above, font=\footnotesize] at (13.3,1.13) {corriente de $S_3$};
+  \node[camino, font=\footnotesize] at (9.25,0.82) {por $D_3$}; \node[camino, font=\footnotesize] at (11.5,0.82) {por el canal};
+  \draw[azul, line width=0.9pt] (\tb,0.14) circle (0.16);
+  \draw[azul, line width=0.6pt] (10.81,0.06) -- (11.3,-0.13);
+  \node[azul, right, font=\footnotesize] at (11.25,-0.15) {encendido con tensi\'on casi nula (ZVS)};
+  \draw[->, black!70] (\xo,-0.35) -- (\xf+0.15,-0.35) node[below left, font=\footnotesize, inner sep=1pt, yshift=-2pt] {tiempo};
+  \node[font=\footnotesize\bfseries, anchor=west] at (\xo-0.1,5.5) {(d) Formas de onda};
+\end{scope}
 \end{circuitikz}
 \end{document}

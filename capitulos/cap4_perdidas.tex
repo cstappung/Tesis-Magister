@@ -34,27 +34,27 @@ El T-Type tiene tres estados de conducci\'on (Tabla~\ref{tab:ch2_estados} y Figu
 
 \subsection{P\'erdida media de conducci\'on}
 
-La p\'erdida media se obtiene integrando la potencia instant\'anea sobre el per\'iodo, tramo por tramo, seg\'un los dispositivos que conducen en cada uno. La Figura~\ref{fig:ch4_conduccion} muestra esos tramos para el patr\'on con $d=5$ de la Figura~\ref{fig:ch3_patron}. Los dispositivos exteriores y los interiores plantean dificultades distintas.
+La p\'erdida media se obtiene integrando la potencia instant\'anea sobre el per\'iodo, tramo por tramo, seg\'un los dispositivos que conducen en cada uno. La Figura~\ref{fig:ch4_conduccion} muestra esos tramos para un patr\'on con $d=5$. Los dispositivos exteriores y los interiores plantean dificultades distintas.
 
-Los dispositivos exteriores conducen durante los pulsos. Cada par $(\gamma_i,\gamma_{i+d})$ delimita un pulso con bordes $\gamma_i$ y $\gamma_{i+d}-\pi$, durante el cual conduce $S_1$ o $S_4$ (Secci\'on~\ref{sec:ch3_niveles}). Los bordes aparecen en ese orden si el pulso es de nivel $+1$ y en el orden inverso si es de nivel $-1$. Como en un patr\'on multipolar los pulsos pueden ser de cualquier polaridad, no se sabe \textit{a priori} cu\'al de los dos bordes es mayor, y la integral sobre el pulso debe tomarse en valor absoluto.
+Los dispositivos exteriores conducen durante los pulsos. Cada par $(\gamma_i,\gamma_{i+d})$ delimita un pulso con bordes $\gamma_i$ y $\gamma_{i+d}-\pi$, durante el cual conduce $S_1$ o $S_4$. Los bordes aparecen en ese orden si el pulso es de nivel $+1$ y en el orden inverso si es de nivel $-1$. Como en un patr\'on multipolar los pulsos pueden ser de cualquier polaridad, no se sabe \textit{a priori} cu\'al de los dos bordes es mayor, y la integral sobre el pulso debe tomarse en valor absoluto.
 
-Los dispositivos interiores conducen en los tramos que quedan entre un pulso y el siguiente. El problema es que los l\'imites de esos tramos cambian seg\'un la polaridad de los pulsos vecinos. En la Figura~\ref{fig:ch4_conduccion}, el tramo entre los pulsos 2 y 3, ambos de nivel $+1$, va desde el descenso $\gamma_{2+d}-\pi$ hasta el ascenso $\gamma_3$. El tramo entre los pulsos 1 y 2, de polaridad opuesta, va en cambio de un ascenso a otro, de $\gamma_1$ a $\gamma_2$, y el tramo entre los pulsos 4 y 5 va de un descenso a otro, de $\gamma_{4+d}-\pi$ a $\gamma_{5+d}-\pi$. Como la polaridad de cada pulso es un resultado de la optimizaci\'on, no es posible fijar de antemano qu\'e \'angulos delimitan la conducci\'on de $S_2$ y $S_3$.
+Los dispositivos interiores conducen en los tramos que quedan entre un pulso y el siguiente. El problema es que los l\'imites de esos tramos cambian seg\'un la polaridad de cada pulso. En la Figura~\ref{fig:ch4_conduccion}, el tramo entre los pulsos 2 y 3, ambos de nivel $+1$, va desde el descenso $\gamma_{2+d}-\pi$ hasta el ascenso $\gamma_3$. El tramo entre los pulsos 1 y 2, de polaridad opuesta, va en cambio de un ascenso a otro, de $\gamma_1$ a $\gamma_2$, y el tramo entre los pulsos 4 y 5 va de un descenso a otro, de $\gamma_{4+d}-\pi$ a $\gamma_{5+d}-\pi$. Como la polaridad de cada pulso es un resultado de la optimizaci\'on, no es posible fijar de antemano qu\'e \'angulos delimitan la conducci\'on de $S_2$ y $S_3$.
 
 \begin{figure}[tb]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_conduccion.pdf}
-  \caption[Dispositivos que conducen y potencia de conducci\'on]{Conducci\'on en un semiciclo de un patr\'on con $d=5$. (a) Patr\'on de pulsos. (b) Dispositivos que conducen en cada tramo. (c) Potencia de conducci\'on normalizada. Ejemplo ilustrativo.}
+  \caption[Dispositivos que conducen y potencia de conducci\'on]{Conducci\'on en un semiciclo de un patr\'on con $d=5$. (a) Patr\'on de pulsos. (b) Dispositivos que conducen en cada tramo. (c) Potencia de conducci\'on normalizada.}
   \label{fig:ch4_conduccion}
 \end{figure}
 
 \subsection{Estrategia de descomposici\'on}
 
-Para no depender de los l\'imites de $S_2$ y $S_3$, la p\'erdida se calcula en los pasos de la Figura~\ref{fig:ch4_descomposicion}. Primero se supone que $S_2$ y $S_3$ conducen durante todo el per\'iodo. Despu\'es, en cada pulso, se resta la p\'erdida de ese par y se suma la del \'unico dispositivo que realmente conduce, $S_1$ o $S_4$. De este modo solo se integra sobre los pulsos, cuyos bordes s\'i se conocen.
+Para no depender de los l\'imites de $S_2$ y $S_3$, la p\'erdida se calcula como una resta, que se muestra en la Figura~\ref{fig:ch4_descomposicion}. Primero se supone que $S_2$ y $S_3$ conducen durante todo el per\'iodo. Despu\'es se descuenta el ahorro de cada pulso, en el que un \'unico dispositivo reemplaza a ese par y disipa la mitad. El resultado es la p\'erdida de conducci\'on del patr\'on. De este modo solo se integra sobre los pulsos, cuyos bordes s\'i se conocen.
 
 \begin{figure}[tb]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_descomposicion.pdf}
-  \caption[Descomposici\'on de las p\'erdidas de conducci\'on]{Descomposici\'on de la potencia de conducci\'on para el patr\'on de la Figura~\ref{fig:ch4_conduccion}. El \'area rayada es el ahorro $|t_i|$ de cada pulso.}
+  \caption[Descomposici\'on de las p\'erdidas de conducci\'on]{P\'erdida de conducci\'on como la diferencia entre (a) la de $S_2$ y $S_3$ durante todo el per\'iodo y (b) el ahorro $|t_i|$ de cada pulso.}
   \label{fig:ch4_descomposicion}
 \end{figure}
 
@@ -65,7 +65,7 @@ Para la correcci\'on de los pulsos se define la integral con signo de $\sin^2(\t
   t_i(\bgam) = \int_{\gamma_i}^{\gamma_{i+d}-\pi}\sin^2(\theta-\varphi)\,d\theta, \qquad i=1,\dots,d,
   \label{eq:ch4_ti}
 \end{equation}
-que es positiva para un pulso de nivel $+1$ y negativa para uno de nivel $-1$. En ambos casos su valor absoluto es la integral sobre el pulso. Al reemplazar dos dispositivos en serie por uno solo, cada pulso ahorra la mitad de la p\'erdida que el primer paso le hab\'ia asignado. Como bajo HWS ambos semiciclos contribuyen por igual, basta promediar sobre medio per\'iodo, y se obtiene
+que es positiva para un pulso de nivel $+1$ y negativa para uno de nivel $-1$. El valor absoluto asegura que el ahorro de cada pulso sea siempre positivo, como corresponde a su sentido f\'isico, sin importar la polaridad. Como bajo HWS ambos semiciclos contribuyen por igual, basta promediar sobre medio per\'iodo, y se obtiene
 \begin{equation}
   \Pcond(\bgam) = \rds\,\Icond^2\Big(1 - \frac{1}{\pi}\sum_{i=1}^{d} \big|t_i(\bgam)\big|\Big).
   \label{eq:ch4_pcond}
@@ -82,14 +82,12 @@ La integral~\eqref{eq:ch4_ti} se eval\'ua de forma distinta en cada etapa de la 
 \end{equation}
 donde $\Delta_i=\gamma_{i+d}-\pi-\gamma_i$ es el ancho con signo del pulso.
 
-\paragraph{Modelo en l\'inea} El optimizador en tiempo real del Cap\'itulo~\ref{ch6} necesita las derivadas de $t_i$ en forma expl\'icita, y por eso usa la primitiva de $\sin^2$, con la que la integral es exacta,
+\paragraph{Modelo en l\'inea} El optimizador en tiempo real del Cap\'itulo~\ref{ch6} necesita las derivadas de $t_i$ en forma expl\'icita, y por eso usa la primitiva de $\sin^2$. A diferencia de la regla de Simpson, que es una aproximaci\'on, esta expresi\'on es exacta,
 \begin{equation}
   t_i(\bgam) = \frac{\Delta_i}{2} - \frac{\sin 2(\gamma_{i+d}-\varphi) - \sin 2(\gamma_i-\varphi)}{4}.
   \label{eq:ch4_primitiva}
 \end{equation}
 Sus derivadas son $\partial t_i/\partial\gamma_i=-\sin^2(\gamma_i-\varphi)$ y $\partial t_i/\partial\gamma_{i+d}=\sin^2(\gamma_{i+d}-\varphi)$, que solo requieren evaluar la corriente en los bordes del pulso.
-
-Ambas evaluaciones son casi equivalentes. Sobre todos los patrones de la tabla, la diferencia entre~\eqref{eq:ch4_simpson} y~\eqref{eq:ch4_primitiva} es menor que el 2\% de $\Pcond$. % fuente: bitacora del paper (max. 1.9 % de P_cond, 0.06 W; media 0.7 %).
 
 \subsection{Interpretaci\'on}
 
@@ -103,48 +101,59 @@ En~\eqref{eq:ch4_pcond}, $\rds\Icond^2$ es la p\'erdida de la rama con $S_2$ y $
 
 Las p\'erdidas de conmutaci\'on dependen de la tensi\'on y de la corriente en el instante de cada conmutaci\'on. Como toda transici\'on es de un solo nivel, la tensi\'on conmutada es siempre $\Vdc/2$ y solo la corriente cambia de un evento a otro.
 
-En cada transici\'on del T-Type intervienen dos dispositivos, uno que deja de conducir y otro que empieza a hacerlo, y solo uno de ellos conmuta bajo tensi\'on. El otro lo hace a tensi\'on cero (\textit{zero voltage switching}, ZVS). La ZVS ocurre durante el tiempo muerto entre se\~nales de compuerta complementarias. En ese intervalo la corriente, cuyo sentido fija la carga, pasa al diodo antiparalelo del interruptor entrante, que luego se enciende con una tensi\'on pr\'acticamente nula. La Figura~\ref{fig:ch4_zvs} muestra la secuencia para la transici\'on P$\to$O con $i>0$. Adem\'as, la carga de recuperaci\'on inversa del diodo de SiC es despreciable, de modo que tanto el encendido con ZVS como el bloqueo del diodo tienen p\'erdidas despreciables. La Tabla~\ref{tab:ch4_zvs} resume, para ambos signos de la corriente, qu\'e dispositivo conmuta con p\'erdidas en cada transici\'on y cu\'al lo hace con ZVS. Con $i>0$ los ascensos son encendidos con p\'erdidas y los descensos son apagados. Con $i<0$ los papeles se invierten y las p\'erdidas recaen en $S_3$ y $S_4$.
+En cada transici\'on del T-Type intervienen dos dispositivos, uno que deja de conducir y otro que empieza a hacerlo, y solo uno de ellos conmuta bajo tensi\'on. El otro lo hace a tensi\'on cero (\textit{zero voltage switching}, ZVS). La ZVS ocurre durante el tiempo muerto entre se\~nales de compuerta complementarias. En ese intervalo la corriente, cuyo sentido fija la carga, pasa al diodo antiparalelo del interruptor entrante, que luego se enciende con una tensi\'on pr\'acticamente nula. La Figura~\ref{fig:ch4_zvs} muestra la secuencia para la transici\'on P$\to$O con $i>0$. Al apagarse $S_1$, su tensi\'on sube mientras a\'un conduce la corriente, y ese traslape es la p\'erdida de apagado. La corriente pasa entonces al diodo de $S_3$, cuya tensi\'on cae casi a cero, y cuando la compuerta de $S_3$ se enciende ya no hay tensi\'on que conmutar. Adem\'as, con la resistencia de compuerta utilizada, las p\'erdidas de recuperaci\'on inversa de los diodos son despreciables.
+
+La Tabla~\ref{tab:ch4_zvs} resume qu\'e dispositivo conmuta con p\'erdidas en cada transici\'on y cu\'al lo hace con ZVS. Con $i>0$, los dos ascensos son encendidos con p\'erdidas y los dos descensos son apagados con p\'erdidas. Con $i<0$ los papeles se invierten y las p\'erdidas recaen en $S_3$ y $S_4$.
 
 \begin{figure}[tb]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_zvs.pdf}
-  \caption[Secuencia de conmutaci\'on con ZVS]{Transici\'on P$\to$O con $i>0$. Durante el tiempo muerto la corriente pasa por el diodo de $S_3$, que luego se enciende a tensi\'on cero.}
+  \caption[Secuencia de conmutaci\'on con ZVS]{Transici\'on P$\to$O con $i>0$. (a)--(c) Camino de la corriente, en rojo. (d) Formas de onda de $S_1$, que se apaga con p\'erdidas, y de $S_3$, que se enciende con ZVS.}
   \label{fig:ch4_zvs}
 \end{figure}
 
-\begin{table}[t]
+\begin{table}[tb]
   \centering
-  \caption{Transiciones de conmutaci\'on y condiciones de ZVS.}
+  \caption[Conmutaci\'on con p\'erdidas y con ZVS en cada transici\'on]{Conmutaci\'on con p\'erdidas y con ZVS en cada transici\'on. En azul, los encendidos con p\'erdidas, y en rojo, los apagados con p\'erdidas.}
   \label{tab:ch4_zvs}
-  \begin{tabular}{cccc}
+  \small
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{llcccc}
     \toprule
-    Transici\'on & Condici\'on & \makecell{Conmutaci\'on\\con p\'erdidas} & \makecell{Conmutaci\'on\\con ZVS} \\
+    & & \multicolumn{2}{c}{Corriente $i>0$} & \multicolumn{2}{c}{Corriente $i<0$} \\
+    \cmidrule(lr){3-4}\cmidrule(lr){5-6}
+    \multicolumn{2}{l}{Transici\'on} & Con p\'erdidas & Con ZVS & Con p\'erdidas & Con ZVS \\
     \midrule
-    P$\to$O & $i>0$ & $S_1$ apagado   & $S_3$ encendido \\
-    O$\to$N & $i>0$ & $S_2$ apagado   & $S_4$ encendido \\
-    N$\to$O & $i>0$ & $S_2$ encendido & $S_4$ apagado \\
-    O$\to$P & $i>0$ & $S_1$ encendido & $S_3$ apagado \\
+    Ascenso $\uparrow$ & N$\to$O & \cellcolor{encendido}$S_2$ encendido & $S_4$ apagado & \cellcolor{apagado}$S_4$ apagado & $S_2$ encendido \\
+    & O$\to$P & \cellcolor{encendido}$S_1$ encendido & $S_3$ apagado & \cellcolor{apagado}$S_3$ apagado & $S_1$ encendido \\
     \addlinespace
-    P$\to$O & $i<0$ & $S_3$ encendido & $S_1$ apagado \\
-    O$\to$N & $i<0$ & $S_4$ encendido & $S_2$ apagado \\
-    N$\to$O & $i<0$ & $S_4$ apagado   & $S_2$ encendido \\
-    O$\to$P & $i<0$ & $S_3$ apagado   & $S_1$ encendido \\
+    Descenso $\downarrow$ & P$\to$O & \cellcolor{apagado}$S_1$ apagado & $S_3$ encendido & \cellcolor{encendido}$S_3$ encendido & $S_1$ apagado \\
+    & O$\to$N & \cellcolor{apagado}$S_2$ apagado & $S_4$ encendido & \cellcolor{encendido}$S_4$ encendido & $S_2$ apagado \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \subsection{Potencia de conmutaci\'on}
 
-Como en cada transici\'on solo cuenta el dispositivo que conmuta bajo tensi\'on, basta contar un encendido por cada ascenso $\gamma_i$ y un apagado por cada descenso $\gamma_{i+d}$. Con corriente sinusoidal, la corriente conmutada es proporcional a $\sin(\gamma_i-\varphi)$ en el encendido y a $\sin(\gamma_{i+d}-\pi-\varphi)$ en el apagado, como muestra la Figura~\ref{fig:ch4_conmutacion}.
+De la Tabla~\ref{tab:ch4_zvs} se desprende que, con $i>0$, las conmutaciones forman dos familias. Todos los ascensos $\gamma_i$ son encendidos con p\'erdidas y tienen el mismo costo para una corriente dada, y lo mismo ocurre con todos los descensos $\gamma_{i+d}$, que son apagados. Dentro de cada familia, la energ\'ia solo depende de la corriente en el instante de la conmutaci\'on, proporcional a $\sin(\gamma_i-\varphi)$ en los ascensos y a $\sin(\gamma_{i+d}-\pi-\varphi)$ en los descensos. La Figura~\ref{fig:ch4_conmutacion} muestra ambas familias por separado para el patr\'on con $d=5$.
 
 \begin{figure}[tb]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_conmutacion.pdf}
-  \caption[Corriente conmutada en cada transici\'on]{Corriente conmutada en cada ascenso y descenso (arriba) de un patr\'on con $d=9$ (abajo). Ejemplo ilustrativo.}
+  \caption[Familias de conmutaciones con p\'erdidas]{Familias de conmutaciones con p\'erdidas. (a) Patr\'on de pulsos. (b) Energ\'ia de los ascensos. (c) Energ\'ia de los descensos. La l\'inea discontinua es la energ\'ia que tendr\'ia una conmutaci\'on en cada instante.}
   \label{fig:ch4_conmutacion}
 \end{figure}
 
-Las energ\'ias de conmutaci\'on se ajustan a partir de la hoja de datos del m\'odulo, a la tensi\'on de bloqueo $\Vdc/2$, con una dependencia af\'in de la corriente conmutada, $E = E_0 + E'\,|i|$. El ajuste se corrige seg\'un la resistencia de compuerta $R_G$, multiplicando pendiente y ordenada por un factor $k(R_G)$. Ese factor sale de un ajuste cuadr\'atico de la dependencia de la energ\'ia con $R_G$ que entrega la hoja de datos, normalizado a su valor en $R_G=0$, y para $R_G=\SI{22}{\ohm}$ da los valores de la Tabla~\ref{tab:ch4_parametros}. Las pendientes de encendido y apagado se denotan $\Eon$ y $\Eoff$, y las ordenadas en el origen, $E_{\mathrm{on},0}$ y $E_{\mathrm{off},0}$. Sumando sobre los eventos de un per\'iodo, la potencia de conmutaci\'on es
+Las energ\'ias se obtienen de la hoja de datos del m\'odulo \cite{Wolfspeed2026CHB011}, para la tensi\'on conmutada $\Vdc/2$ y la resistencia de compuerta de \SI{22}{\ohm} usada en el prototipo. Cada una se aproxima con una recta en la corriente conmutada, $E_{\mathrm{on},0}+\Eon|i|$ para el encendido y $E_{\mathrm{off},0}+\Eoff|i|$ para el apagado. Los t\'erminos $E_{\mathrm{on},0}$ y $E_{\mathrm{off},0}$ son las energ\'ias que se pierden aun cuando la corriente es nula, y $\Eon$ y $\Eoff$ son las pendientes. Los primeros se incluyen porque las curvas de la hoja de datos no parten del origen (Figura~\ref{fig:ch4_energias}(a)). Sin ellos la recta tendr\'ia que pasar por cero y su pendiente ser\'ia mayor que la real (Figura~\ref{fig:ch4_energias}(b)), con lo que el optimizador sobrestimar\'ia el beneficio de mover una conmutaci\'on hacia corrientes menores.
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_energias.pdf}
+  \caption[Energ\'ias de conmutaci\'on y recta del modelo]{(a) Energ\'ias de conmutaci\'on de la hoja de datos, a \SI{400}{\volt} y sin resistencia de compuerta externa \cite{Wolfspeed2026CHB011}. (b) Recta del modelo, con y sin la energ\'ia a corriente nula.}
+  \label{fig:ch4_energias}
+\end{figure}
+
+Sumando sobre los eventos de un per\'iodo, la potencia de conmutaci\'on es
 \begin{equation}
   \Psw(\bgam) = P_{\mathrm{sw},0} + 2f_1\Icond\sum_{i=1}^{d}\Big(\Eon\big|\sin(\gamma_i-\varphi)\big| + \Eoff\big|\sin(\gamma_{i+d}-\pi-\varphi)\big|\Big),
   \label{eq:ch4_psw}
@@ -153,7 +162,7 @@ donde $f_1$ es la frecuencia fundamental, el factor 2 cuenta los dos semiciclos 
 \begin{equation}
   P_{\mathrm{sw},0} = 2f_1\,d\,(E_{\mathrm{on},0}+E_{\mathrm{off},0})
 \end{equation}
-es la parte que no depende de $\bgam$. El valor absoluto extiende el modelo al semiciclo negativo de la corriente, donde conmuta bajo tensi\'on el dispositivo complementario. En esos eventos el modelo mantiene $\Eon$ para los ascensos y $\Eoff$ para los descensos, una simplificaci\'on que se discute en la Secci\'on~\ref{sec:ch4_supuestos}.
+es la parte que no depende de $\bgam$. El valor absoluto extiende el modelo al semiciclo negativo de la corriente, donde conmuta bajo tensi\'on el dispositivo complementario. En esos eventos el modelo mantiene, como simplificaci\'on, $\Eon$ para los ascensos y $\Eoff$ para los descensos.
 
 \begin{table}[tb]
   \centering
@@ -168,15 +177,19 @@ es la parte que no depende de $\bgam$. El valor absoluto extiende el modelo al s
     P\'erdida de conducci\'on de referencia & $c=\rds\Icond^2$ & \SI{4.4}{\watt} \\
     Tensi\'on conmutada & $\Vdc/2$ & \SI{375}{\volt} \\
     Resistencia de compuerta & $R_G$ & \SI{22}{\ohm} \\
-    Factores de correcci\'on por $R_G$ & $k_{\mathrm{on}}$, $k_{\mathrm{off}}$ & 18.82, 17.87 \\
     Pendiente de energ\'ia de encendido & $\Eon$ & \SI{86.0}{\micro\joule\per\ampere} \\
     Pendiente de energ\'ia de apagado & $\Eoff$ & \SI{4.23}{\micro\joule\per\ampere} \\
-    Ordenada en el origen, encendido & $E_{\mathrm{on},0}$ & \SI{1.931}{\milli\joule} \\
-    Ordenada en el origen, apagado & $E_{\mathrm{off},0}$ & \SI{91.6}{\micro\joule} \\
+    Energ\'ia de encendido a corriente nula & $E_{\mathrm{on},0}$ & \SI{1.931}{\milli\joule} \\
+    Energ\'ia de apagado a corriente nula & $E_{\mathrm{off},0}$ & \SI{91.6}{\micro\joule} \\
     T\'ermino constante ($d=19$, $f_1=\SI{50}{\hertz}$) & $P_{\mathrm{sw},0}$ & \SI{3.84}{\watt} \\
     \bottomrule
   \end{tabular}
 \end{table}
+% TODO: [verificar] los valores de la tabla no se reproducen con la hoja de datos Rev. 3. (1) El codigo
+% multiplica por 18.8 (on) y 17.9 (off) para pasar de R_G = 0 a 22 ohm con un ajuste cuadratico, pero la
+% Fig. 15 de la hoja de datos solo llega a 10 ohm y ahi da factores de 9.4 y 11.8 (el ajuste da 11.4 y 9.3).
+% (2) La hoja de datos no entrega energias bajo 20 A. (3) Con esta tabla la conmutacion trifasica nominal seria
+% de unos 16 W, frente a los ~3 W de la Fig. 7.1(e).
 % TODO: [verificar] los valores de E y P_sw,0 de la tabla son los del codigo en tiempo
 % real (RTOPP_D19_simple_rip.m). P_sw,0 = 3.84 W por rama no es compatible con las
 % perdidas de conmutacion de ~3 W trifasicas de la Fig. 7.1(e); confirmar contra el
@@ -184,19 +197,12 @@ es la parte que no depende de $\bgam$. El valor absoluto extiende el modelo al s
 
 \subsection{Interpretaci\'on}
 
-Seg\'un~\eqref{eq:ch4_psw}, cada conmutaci\'on cuesta energ\'ia en proporci\'on al valor absoluto de la corriente en ese instante. Un patr\'on que minimice $\Psw$ tender\'a a agrupar sus conmutaciones cerca de los cruces por cero de la corriente y a espaciarlas en torno a sus m\'aximos, donde cada evento cuesta m\'as. Como $\Eon$ es unas veinte veces mayor que $\Eoff$ (Tabla~\ref{tab:ch4_parametros}), el optimizador no trata por igual los encendidos y los apagados, y la ubicaci\'on de los ascensos pesa mucho m\'as en el objetivo que la de los descensos.
+Seg\'un~\eqref{eq:ch4_psw}, cada conmutaci\'on cuesta energ\'ia en proporci\'on al valor absoluto de la corriente en ese instante. Un patr\'on que minimice $\Psw$ tender\'a a agrupar sus conmutaciones cerca de los cruces por cero de la corriente y a espaciarlas en torno a sus m\'aximos, donde cada evento cuesta m\'as. Como $\Eon$ es unas veinte veces mayor que $\Eoff$ en la Tabla~\ref{tab:ch4_parametros}, el optimizador no trata por igual los encendidos y los apagados, y la ubicaci\'on de los ascensos pesa mucho m\'as en el objetivo que la de los descensos.
 
-La Figura~\ref{fig:ch4_costo} pone ambos t\'erminos en la misma escala. Muestra, en vatios, lo que ahorra en conducci\'on un pulso de \ang{10} y lo que cuestan su ascenso y su descenso, seg\'un la posici\'on del pulso en el semiciclo. Cerca del m\'aximo de la corriente el ahorro del pulso supera el costo de sus conmutaciones, y cerca de los cruces por cero ocurre lo contrario. Ese equilibrio entre ambos t\'erminos, y no cada uno por separado, es lo que define d\'onde conviene ubicar cada pulso.
-
-\begin{figure}[tb]
-  \centering
-  \includegraphics[width=\textwidth]{figures/fig_costo_angulo.pdf}
-  \caption[Ahorro y costo de un pulso seg\'un su posici\'on]{Ahorro de conducci\'on de un pulso de \ang{10} y costo de sus conmutaciones seg\'un su posici\'on en el semiciclo, con los par\'ametros de la Tabla~\ref{tab:ch4_parametros} y $\varphi=0$.}
-  \label{fig:ch4_costo}
-\end{figure}
+La conducci\'on y la conmutaci\'on compiten entre s\'i. Un pulso ubicado cerca del m\'aximo de la corriente es el que m\'as conducci\'on ahorra, pero tambi\'en el que conmuta con m\'as corriente. El patr\'on de menores p\'erdidas resulta de ese compromiso, y no de minimizar cada t\'ermino por separado.
 
 %------------------------------------------------------------------------------
-\section{P\'erdida total y propiedades del modelo}\label{sec:ch4_propiedades}
+\section{P\'erdida total}\label{sec:ch4_propiedades}
 %------------------------------------------------------------------------------
 
 La p\'erdida total de una rama, que es la funci\'on objetivo del problema fuera de l\'inea del Cap\'itulo~\ref{ch5}, es
@@ -204,36 +210,28 @@ La p\'erdida total de una rama, que es la funci\'on objetivo del problema fuera 
   \Ptot(\bgam) = \Pcond(\bgam) + \Psw(\bgam).
   \label{eq:ch4_ptot}
 \end{equation}
-Ambos t\'erminos son funciones expl\'icitas de $\bgam$ que se eval\'uan con un costo $\mathcal{O}(d)$. Son derivables salvo en dos casos puntuales.
-
-El primero son los pulsos de ancho nulo. Como el integrando de~\eqref{eq:ch4_ti} no es negativo, $t_i$ solo se anula cuando el pulso tiene ancho nulo, y el valor absoluto de~\eqref{eq:ch4_pcond} introduce un quiebre \'unicamente en ese caso. Las restricciones no excluyen ese punto, porque $\gamma_i$ y $\gamma_{i+d}-\pi$ no est\'an ligados por ninguna desigualdad de ordenamiento, pero un pulso de ancho nulo no aporta al objetivo. En la etapa en tiempo real el quiebre desaparece, porque la conducci\'on se reescribe con $t_i$ con signo (Cap\'itulo~\ref{ch6}).
-
-El segundo son las conmutaciones que coinciden con un cruce por cero de la corriente, donde el valor absoluto de~\eqref{eq:ch4_psw} tambi\'en introduce un quiebre. Esos puntos pueden quedar activos en el \'optimo, porque el propio objetivo atrae las conmutaciones hacia los cruces por cero. En la etapa en tiempo real, el signo de la corriente en cada conmutaci\'on se trata como un dato de la linealizaci\'on (Cap\'itulo~\ref{ch6}).
-
-La descomposici\'on de la Secci\'on~\ref{sec:ch4_conduccion} no cambia la funci\'on de p\'erdidas, sino su representaci\'on. En lugar de una expresi\'on por tramos sobre los intervalos de conducci\'on de $S_2$ y $S_3$, que cambiar\'ia de forma cada vez que un pulso invierte su polaridad, se obtiene una \'unica expresi\'on en la que toda la no diferenciabilidad queda aislada en el valor absoluto. Esa representaci\'on es la que permite escribir de forma directa los gradientes que usan los \textit{solvers} de los Cap\'itulos~\ref{ch5} y~\ref{ch6}.
+Con ella se cumple el objetivo del cap\'itulo. Las p\'erdidas de conducci\'on y de conmutaci\'on quedan escritas exclusivamente en funci\'on de los \'angulos virtuales $\bgam$, sin variables enteras, y pueden usarse de forma directa como objetivo de la optimizaci\'on.
 
 %------------------------------------------------------------------------------
 \section{Supuestos y limitaciones del modelo}\label{sec:ch4_supuestos}
 %------------------------------------------------------------------------------
 
-El modelo descansa en cinco supuestos que explican buena parte de las diferencias entre modelo y medici\'on del Cap\'itulo~\ref{ch7}.
+El modelo asume cuatro idealizaciones, que lo mantienen lo bastante simple para evaluarlo en cada iteraci\'on del optimizador.
 
-El primero es que la corriente es sinusoidal. La expresi\'on~\eqref{eq:ch4_corriente} ignora el rizado de conmutaci\'on, y un patr\'on de baja frecuencia produce m\'as rizado que una modulaci\'on de portadora de mayor frecuencia. Ese rizado aumenta tanto la corriente eficaz, y con ella la conducci\'on, como la corriente en los instantes de conmutaci\'on.
+La primera es que la corriente es sinusoidal, es decir, se ignora el rizado de conmutaci\'on.
 
-El segundo es que las energ\'ias de conmutaci\'on provienen de la hoja de datos del m\'odulo y no de ensayos de doble pulso sobre el prototipo. Esas energ\'ias son menos representativas a corrientes bajas, que es justamente donde un patr\'on de bajas p\'erdidas tiende a ubicar sus conmutaciones.
+La segunda es que las energ\'ias de conmutaci\'on provienen de la hoja de datos del m\'odulo y no de ensayos de doble pulso sobre el prototipo.
 
-El tercero es que la resistencia de conducci\'on y las energ\'ias se toman constantes, sin dependencia de la temperatura de juntura.
+La tercera es que la resistencia de conducci\'on y las energ\'ias son constantes, sin dependencia de la temperatura de juntura.
 
-El cuarto es la asignaci\'on de las energ\'ias seg\'un el sentido de la transici\'on. El modelo~\eqref{eq:ch4_psw} asigna $\Eon$ a todo ascenso y $\Eoff$ a todo descenso, pero con $i<0$ los ascensos son apagados y los descensos son encendidos (Tabla~\ref{tab:ch4_zvs}), de modo que en ese semiciclo de la corriente las energ\'ias quedan intercambiadas. Se acepta como una limitaci\'on del modelo, que podr\'ia corregirse asignando la energ\'ia seg\'un el signo de la corriente.
+La cuarta es que se asigna $\Eon$ a todo ascenso y $\Eoff$ a todo descenso. Seg\'un la Tabla~\ref{tab:ch4_zvs}, esto es exacto con $i>0$, mientras que con $i<0$ las energ\'ias quedan intercambiadas.
 
-El quinto es que los cuatro dispositivos son id\'enticos, con la misma $\rds$, y que la conducci\'on de los diodos es despreciable, porque solo ocurre durante los tiempos muertos.
-
-Aun con estos supuestos, el modelo cumple su prop\'osito, que es identificar la estrategia de menores p\'erdidas y entregar gradientes que gu\'ien al optimizador. El Cap\'itulo~\ref{ch7} muestra que la estrategia que el modelo predice como de menores p\'erdidas, el RT-OPP, es tambi\'en la de menores p\'erdidas medidas en todos los puntos ensayados, aunque las magnitudes absolutas y las reducciones relativas se desv\'ian de las medidas.
+Aun con estas idealizaciones, el modelo cumple su prop\'osito, que es identificar la estrategia de menores p\'erdidas y entregar gradientes que gu\'ien al optimizador.
 
 %------------------------------------------------------------------------------
 \section{Cierre del cap\'itulo}\label{sec:ch4_cierre}
 %------------------------------------------------------------------------------
 
 \begin{destacado}[En s\'intesis.]
-Las p\'erdidas de una rama del T-Type quedan expresadas como funciones expl\'icitas de $\bgam$. La conducci\'on depende de la suma de los pesos $|t_i|$ de los pulsos, y la conmutaci\'on, de la corriente en el instante de cada evento. Con la formulaci\'on del Cap\'itulo~\ref{ch3} como conjunto factible y~\eqref{eq:ch4_ptot} como objetivo, el problema de dise\~no del patr\'on queda planteado, y el Cap\'itulo~\ref{ch5} lo resuelve.
+Las p\'erdidas de una rama del T-Type quedan expresadas como funciones expl\'icitas de $\bgam$, sin variables enteras. Con la formulaci\'on del Cap\'itulo~\ref{ch3} como conjunto factible y~\eqref{eq:ch4_ptot} como objetivo, el problema de dise\~no del patr\'on queda planteado, y el Cap\'itulo~\ref{ch5} lo resuelve.
 \end{destacado}
