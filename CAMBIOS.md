@@ -325,5 +325,5 @@ Basada en la review de Zhang, Chen y Xu (IEEE TPEL, 2025) anotada por el autor.
 - **Corrección de circuitos:** en las Figuras 2.2 y 4.3, S2 y S3 estaban invertidos. Quedan en drenador común, como en la Figura 2.1 y en el módulo.
 - **Cap. 5, texto:** introducción sin pregunta ni secciones, estilo del autor, etapas en párrafos y esquema en lugar de la Tabla 5.1. Rango de M unificado en 0.83–0.91. Referencias de Julia, JuMP e Ipopt.
 - **Cap. 5, figuras:** rehechas en castellano con los ángulos reales, extraídos de la figura vectorial del paper. Nueva figura con el espectro del patrón de la tabla.
-- **TDD fuera de línea:** los ángulos de la tabla dan 4.00 %, no 5 %. Se corrigió en los Caps. 5, 6 y 7. Queda pendiente la Figura de margen armónico del Cap. 7 y la confirmación del autor.
+- **TDD fuera de línea:** los ángulos de la tabla dan 4.00 %, no 5 %. Se corrigió en los Caps. 5, 6 y 7. El autor confirmó que impuso 4 % para dejar margen. También se ajustaron los Caps. 1 y 8 y se rehízo la figura del margen armónico del Cap. 7.
 - **Tabla 4.2:** los valores no se reproducen con la hoja de datos (detalle en el TODO).

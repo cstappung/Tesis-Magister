@@ -1,7 +1,7 @@
 # Pendientes (TODO) de la tesis
 
 Generado automaticamente desde los comentarios `% TODO` del codigo LaTeX.
-Total: 28 pendientes.
+Total: 26 pendientes.
 
 
 ## main.tex
@@ -31,7 +31,6 @@ Total: 28 pendientes.
 
 ## capitulos/cap5_offline.tex
 
-- [capitulos/cap5_offline.tex:33](capitulos/cap5_offline.tex#L33) [confirmar con el autor] el 4 % se dedujo de los angulos de la tabla (TDD = 4.00 % en los 24 patrones de M = 0.87 y en el barrido en M); el paper dice 5 %.
 - [capitulos/cap5_offline.tex:35](capitulos/cap5_offline.tex#L35) indicar el valor de Delta gamma_max (no se reporta en el paper).
 
 ## capitulos/cap6_tiemporeal.tex
@@ -53,5 +52,4 @@ Total: 28 pendientes.
 - [capitulos/cap7_resultados.tex:200](capitulos/cap7_resultados.tex#L200) cuantificar la incertidumbre de la medicion diferencial de perdidas; con ahorros medidos de 0.5 W en baja carga, condiciona la afirmacion de menores perdidas en todos los puntos.
 - [capitulos/cap7_resultados.tex:216](capitulos/cap7_resultados.tex#L216) si se dispone, agregar trazas de convergencia del optimizador (TDD, pesos kappa_n y perdidas modeladas por iteracion) y evidencia de reinicializaciones.
 - [capitulos/cap7_resultados.tex:232](capitulos/cap7_resultados.tex#L232) si se dispone, respaldar con la corriente eficaz medida con y sin compensacion.
-- [capitulos/cap7_resultados.tex:267](capitulos/cap7_resultados.tex#L267) la figura ubica el OPP de la tabla en 5 %. Los angulos de la tabla dan una TDD de 4.00 %; rehacer con ese valor si el autor lo confirma.
-- [capitulos/cap7_resultados.tex:279](capitulos/cap7_resultados.tex#L279) si se dispone de resultados adicionales (por ejemplo, transitorios ante escalones de referencia de potencia o cambio de celda de phi con reinicializacion), agregarlos aqui; no estan en el paper. El autor tiene fotos y CSV de mediciones.
+- [capitulos/cap7_resultados.tex:278](capitulos/cap7_resultados.tex#L278) si se dispone de resultados adicionales (por ejemplo, transitorios ante escalones de referencia de potencia o cambio de celda de phi con reinicializacion), agregarlos aqui; no estan en el paper. El autor tiene fotos y CSV de mediciones.
