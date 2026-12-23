@@ -41,9 +41,9 @@
 \draw (T4.S) -- (4,0);
 \node[anchor=east] at ([xshift=-1pt,yshift=7pt]T1.G) {$S_1$};
 \node[anchor=east] at ([xshift=-1pt,yshift=7pt]T4.G) {$S_4$};
-\draw (0,4) -- (0.7,4) node[nigfete, bodydiode, rotate=90, anchor=D] (T3) {};
-\draw (T3.S) -- (2.1,4) node[nigfete, bodydiode, rotate=-90, xscale=-1, anchor=S] (T2) {};
-\draw (T2.D) -- (OUTb);
+\draw (0,4) -- (0.7,4) node[nigfete, bodydiode, rotate=-90, xscale=-1, anchor=S] (T3) {};
+\draw (T3.D) -- (2.1,4) node[nigfete, bodydiode, rotate=90, anchor=D] (T2) {};
+\draw (T2.S) -- (OUTb);
 \node[above] at ([yshift=13pt]T3.center) {$S_3$};
 \node[above] at ([yshift=13pt]T2.center) {$S_2$};
 \draw[on, -{Latex[length=2.5mm]}] (OUTb) -- (5.4,4);

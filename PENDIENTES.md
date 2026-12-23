@@ -1,14 +1,14 @@
 # Pendientes (TODO) de la tesis
 
 Generado automaticamente desde los comentarios `% TODO` del codigo LaTeX.
-Total: 27 pendientes.
+Total: 28 pendientes.
 
 
 ## main.tex
 
-- [main.tex:140](main.tex#L140) nombre completo del autor
-- [main.tex:147](main.tex#L147) correo institucional
-- [main.tex:152](main.tex#L152) completar comision, invitado y representante de Postgrado
+- [main.tex:142](main.tex#L142) nombre completo del autor
+- [main.tex:149](main.tex#L149) correo institucional
+- [main.tex:154](main.tex#L154) completar comision, invitado y representante de Postgrado
 
 ## capitulos/apendiceA.tex
 
@@ -26,13 +26,13 @@ Total: 27 pendientes.
 
 ## capitulos/cap4_perdidas.tex
 
-- [capitulos/cap4_perdidas.tex:180](capitulos/cap4_perdidas.tex#L180) [verificar] los valores de E y P_sw,0 de la tabla son los del codigo en tiempo real (RTOPP_D19_simple_rip.m). P_sw,0 = 3.84 W por rama no es compatible con las perdidas de conmutacion de ~3 W trifasicas de la Fig. 7.1(e); confirmar contra el modelo usado en Julia para la LUT y las figuras. Opcional: figura del ajuste.
+- [capitulos/cap4_perdidas.tex:188](capitulos/cap4_perdidas.tex#L188) [verificar] los valores de la tabla no se reproducen con la hoja de datos Rev. 3. (1) El codigo multiplica por 18.8 (on) y 17.9 (off) para pasar de R_G = 0 a 22 ohm con un ajuste cuadratico, pero la Fig. 15 de la hoja de datos solo llega a 10 ohm y ahi da factores de 9.4 y 11.8 (el ajuste da 11.4 y 9.3). (2) La hoja de datos no entrega energias bajo 20 A. (3) Con esta tabla la conmutacion trifasica nominal seria de unos 16 W, frente a los ~3 W de la Fig. 7.1(e).
+- [capitulos/cap4_perdidas.tex:193](capitulos/cap4_perdidas.tex#L193) [verificar] los valores de E y P_sw,0 de la tabla son los del codigo en tiempo real (RTOPP_D19_simple_rip.m). P_sw,0 = 3.84 W por rama no es compatible con las perdidas de conmutacion de ~3 W trifasicas de la Fig. 7.1(e); confirmar contra el modelo usado en Julia para la LUT y las figuras. Opcional: figura del ajuste.
 
 ## capitulos/cap5_offline.tex
 
+- [capitulos/cap5_offline.tex:33](capitulos/cap5_offline.tex#L33) [confirmar con el autor] el 4 % se dedujo de los angulos de la tabla (TDD = 4.00 % en los 24 patrones de M = 0.87 y en el barrido en M); el paper dice 5 %.
 - [capitulos/cap5_offline.tex:35](capitulos/cap5_offline.tex#L35) indicar el valor de Delta gamma_max (no se reporta en el paper).
-- [capitulos/cap5_offline.tex:55](capitulos/cap5_offline.tex#L55) agregar referencias bibliograficas de Julia, JuMP e Ipopt.
-- [capitulos/cap5_offline.tex:98](capitulos/cap5_offline.tex#L98) agregar el espectro o la TDD simulada del OPP de la tabla antes de la optimizacion en linea, que respalde que queda en el limite de 5%.
 
 ## capitulos/cap6_tiemporeal.tex
 
@@ -53,4 +53,5 @@ Total: 27 pendientes.
 - [capitulos/cap7_resultados.tex:200](capitulos/cap7_resultados.tex#L200) cuantificar la incertidumbre de la medicion diferencial de perdidas; con ahorros medidos de 0.5 W en baja carga, condiciona la afirmacion de menores perdidas en todos los puntos.
 - [capitulos/cap7_resultados.tex:216](capitulos/cap7_resultados.tex#L216) si se dispone, agregar trazas de convergencia del optimizador (TDD, pesos kappa_n y perdidas modeladas por iteracion) y evidencia de reinicializaciones.
 - [capitulos/cap7_resultados.tex:232](capitulos/cap7_resultados.tex#L232) si se dispone, respaldar con la corriente eficaz medida con y sin compensacion.
-- [capitulos/cap7_resultados.tex:278](capitulos/cap7_resultados.tex#L278) si se dispone de resultados adicionales (por ejemplo, transitorios ante escalones de referencia de potencia o cambio de celda de phi con reinicializacion), agregarlos aqui; no estan en el paper. El autor tiene fotos y CSV de mediciones.
+- [capitulos/cap7_resultados.tex:267](capitulos/cap7_resultados.tex#L267) la figura ubica el OPP de la tabla en 5 %. Los angulos de la tabla dan una TDD de 4.00 %; rehacer con ese valor si el autor lo confirma.
+- [capitulos/cap7_resultados.tex:279](capitulos/cap7_resultados.tex#L279) si se dispone de resultados adicionales (por ejemplo, transitorios ante escalones de referencia de potencia o cambio de celda de phi con reinicializacion), agregarlos aqui; no estan en el paper. El autor tiene fotos y CSV de mediciones.
