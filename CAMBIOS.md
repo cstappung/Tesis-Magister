@@ -317,7 +317,7 @@ Basada en la review de Zhang, Chen y Xu (IEEE TPEL, 2025) anotada por el autor.
   - Las energías se explican con la energía a corriente nula y la pendiente, sin los factores de corrección por R_G.
 - **Cap. 4, figuras y tablas:**
   - 4.2: la descomposición es una resta, a − b = c.
-  - 4.3: ZVS rehecha, con circuitos y formas de onda.
+  - 4.3: ZVS rehecha con los tres circuitos (se probó una versión con formas de onda y el autor prefirió la original).
   - 4.4: dos familias de conmutaciones, ascensos y descensos.
   - 4.5 (nueva): energías de la hoja de datos y recta del modelo.
   - Se eliminó la figura de ahorro frente a costo.
