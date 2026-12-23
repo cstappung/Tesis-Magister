@@ -328,3 +328,4 @@ Basada en la review de Zhang, Chen y Xu (IEEE TPEL, 2025) anotada por el autor.
 - **TDD fuera de línea:** los ángulos de la tabla dan 4.00 %, no 5 %. Se corrigió en los Caps. 5, 6 y 7. El autor confirmó que impuso 4 % para dejar margen. También se ajustaron los Caps. 1 y 8 y se rehízo la figura del margen armónico del Cap. 7.
 - **Tabla 4.2:** los valores no se reproducen con la hoja de datos (detalle en el TODO).
 - **Lector:** los ángulos en grados (`\ang`) se muestran y se leen bien. La opción `--reusar` copia el audio de los párrafos que no cambiaron.
+- **Tabla 4.2, diagnóstico:** el autor confirmó los valores en Julia y MATLAB. La Figura 7.1 usa otra versión, en la que el factor por R_G solo afecta a las pendientes. Queda anotado en el TODO de la tabla.
