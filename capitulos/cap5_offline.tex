@@ -61,7 +61,7 @@ El problema~\eqref{eq:ch5_nlp} se implement\'o en Julia \cite{Bezanson2017Julia}
   \label{fig:ch5_etapas}
 \end{figure}
 
-La primera etapa busca patrones factibles. Se generaron 1000 conjuntos aleatorios de \'angulos y cada uno se optimiz\'o para obtener la m\'inima TDD, con lo que 440 llegaron a un patr\'on que cumple todos los l\'imites. La segunda etapa toma esos patrones y los vuelve a optimizar, ahora con las p\'erdidas totales~\eqref{eq:ch4_ptot} como objetivo. La tercera recorre la tabla a partir del mejor patr\'on. Cada \'indice de modulaci\'on parte de la soluci\'on del anterior, con la restricci\'on de continuidad~\eqref{eq:ch5_cont} activa.
+La primera etapa busca patrones factibles. Se generaron 1000 conjuntos aleatorios de \'angulos y cada uno se optimiz\'o para obtener la m\'inima TDD, con lo que 440 llegaron a un patr\'on que cumple todos los l\'imites. Cada arranque toma \SI{3.4}{\second}. La segunda etapa toma esos patrones y los vuelve a optimizar, ahora con las p\'erdidas totales~\eqref{eq:ch4_ptot} como objetivo, lo que toma \SI{3.8}{\second} por patr\'on. La tercera recorre la tabla a partir del mejor patr\'on. Cada \'indice de modulaci\'on parte de la soluci\'on del anterior, con la restricci\'on de continuidad~\eqref{eq:ch5_cont} activa.
 
 Que menos de la mitad de los arranques llegue a un patr\'on factible indica que la regi\'on factible es estrecha cuando se imponen todos los l\'imites de la norma, y justifica partir de muchos puntos.
 

@@ -1,34 +1,43 @@
-\documentclass[border=2pt]{standalone}
+% Etapas del diseno fuera de linea. Ancho igual al del texto, para que las letras salgan a tamano real.
+\documentclass[border=0.3pt]{standalone}
 \usepackage[T1]{fontenc}
 \usepackage{times}
-\usepackage{amsmath}
+\usepackage{amsmath,bm}
 \usepackage{tikz}
-\usetikzlibrary{positioning,arrows.meta,shadows,shapes.geometric}
-\definecolor{cajaA}{HTML}{FDF0D5}
-\definecolor{cajaB}{HTML}{F7D9A0}
-\definecolor{borde}{HTML}{5A4A2A}
-\definecolor{datoA}{HTML}{E4F1FB}
-\definecolor{datoB}{HTML}{B9D8F2}
+\usetikzlibrary{arrows.meta}
+\definecolor{azul}{HTML}{1F4E9E}
+\definecolor{azulc}{HTML}{DBE6F6}
 \begin{document}
-\begin{tikzpicture}[font=\small,
-  etapa/.style={draw=borde, line width=0.6pt, top color=cajaA, bottom color=cajaB, minimum width=29mm, minimum height=13mm,
-    align=center, drop shadow={opacity=0.25,shadow xshift=0.6mm,shadow yshift=-0.6mm}},
-  dato/.style={cylinder, shape border rotate=90, aspect=0.16, draw=borde, line width=0.6pt, top color=datoA, bottom color=datoB,
-    minimum width=21mm, minimum height=14mm, align=center},
-  flecha/.style={-{Stealth[length=2mm]}, line width=0.6pt},
-  sobre/.style={font=\footnotesize, align=center, above=0.5mm},
-  nota/.style={font=\footnotesize, align=center, anchor=north}]
-\node[etapa] (a) {\textbf{Etapa 1}\\m\'inima TDD};
-\node[etapa, right=19mm of a] (b) {\textbf{Etapa 2}\\m\'inimas p\'erdidas};
-\node[etapa, right=17mm of b] (c) {\textbf{Etapa 3}\\barrido en $M$};
-\node[dato, right=9mm of c] (t) {Tabla\\$\boldsymbol{\gamma}^0(M,\varphi)$};
-\draw[flecha] ([xshift=-17mm]a.west) -- node[sobre] {1000 arranques\\aleatorios} (a.west);
-\draw[flecha] (a) -- node[sobre] {440 patrones\\factibles} (b);
-\draw[flecha] (b) -- node[sobre] {mejor\\patr\'on} (c);
-\draw[flecha] (c) -- (t);
-\node[nota] at ([yshift=-2mm]a.south) {3.4~s por arranque};
-\node[nota] at ([yshift=-2mm]b.south) {3.8~s por patr\'on};
-\node[nota] at ([yshift=-2mm]c.south) {cada $M$ parte de la\\soluci\'on anterior};
-\node[nota] at ([yshift=-1.5mm]t.south) {9 valores de $M$\\25 valores de $\varphi$};
+\begin{tikzpicture}[x=1mm,y=1mm,font=\fontsize{9}{11}\selectfont,line width=0.6pt,
+  flecha/.style={-{Latex[length=2.2mm,width=1.7mm]}}, txt/.style={align=center,inner sep=0pt},
+  rot/.style={txt,font=\itshape\fontsize{8.5}{10}\selectfont,text=black!60}]
+% #1 x izquierda, #2 numero, #3 nombre, #4 objetivo, #5 punto de partida, #6 resultado
+\newcommand{\etapa}[6]{\begin{scope}[xshift=#1mm]
+  \fill[azulc] (0,34.5) rectangle (34,46);
+  \draw[black!35,line width=0.4pt] (0,15.2) -- (34,15.2) ;
+  \node[txt,font=\bfseries\fontsize{10}{11}\selectfont,anchor=base] at (17,41.3) {Etapa #2};
+  \node[txt,anchor=base] at (17,36.8) {#3};
+  \node[txt,font=\fontsize{10.5}{12}\selectfont,anchor=base] at (17,29) {#4};
+  \draw[black!35,line width=0.4pt] (0,24.6) -- (34,24.6);
+  \node[txt] at (17,19.9) {#5};
+  \node[rot,anchor=base] at (17,11) {resultado};
+  \node[txt] at (17,5.6) {#6};
+  \draw (0,0) rectangle (34,46) (0,34.5) -- (34,34.5);
+\end{scope}}
+\etapa{0}{1}{m\'inima distorsi\'on}{$\min\limits_{\bm{\gamma}}\ I_{\mathrm{TDD}}(\bm{\gamma})$}{desde 1000 conjuntos\\aleatorios de \'angulos}{440 patrones\\factibles}
+\etapa{40}{2}{m\'inimas p\'erdidas}{$\min\limits_{\bm{\gamma}}\ P_{\mathrm{tot}}(\bm{\gamma})$}{desde cada patr\'on\\factible}{el patr\'on de\\menores p\'erdidas}
+\etapa{80}{3}{barrido en $M$}{$\min\limits_{\bm{\gamma}}\ P_{\mathrm{tot}}(\bm{\gamma})$}{desde la soluci\'on\\en $M-\Delta M$}{patrones continuos\\en $M$}
+\foreach \x in {34,74,114} \draw[flecha] (\x,23) -- ++(6,0);
+% tabla: 9 valores de M por 25 de phi
+\begin{scope}[shift={(129.5,7.2)}]
+  \fill[azulc] (0,0) rectangle (20,31.6);
+  \foreach \k in {0,...,8} \foreach \j in {0,...,24} \fill[azul] ({1.6+2.1*\k},{1.4+1.2*\j}) circle (0.3);
+  \draw (0,0) rectangle (20,31.6);
+  \node[txt,font=\bfseries\fontsize{10}{11}\selectfont,anchor=base] at (10,34.1) {Tabla $\bm{\gamma}^0$};
+  \begin{scope}[font=\fontsize{8.5}{10}\selectfont]
+  \node[txt,anchor=base] at (1.6,-3.7) {0.83}; \node[txt,anchor=base] at (18.4,-3.7) {0.91}; \node[txt,anchor=base,font=\fontsize{9.5}{11}\selectfont] at (10,-3.7) {$M$};
+  \node[txt,anchor=east] at (-1,30.2) {$180^\circ$}; \node[txt,anchor=east] at (-1,1.4) {$-180^\circ$}; \node[txt,anchor=east,font=\fontsize{9.5}{11}\selectfont] at (-3,15.8) {$\varphi$};
+  \end{scope}
+\end{scope}
 \end{tikzpicture}
 \end{document}

@@ -4,8 +4,14 @@
 - lut_phi0.json: barrido en M para phi = 0, digitalizado del PNG vigente (resolucion 0.003 rad, solo para graficar).
 """
 import json, os
-from matplotlib.colors import ListedColormap, BoundaryNorm
+from matplotlib.colors import ListedColormap, BoundaryNorm, LinearSegmentedColormap
+from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
+from matplotlib.ticker import MultipleLocator
+import matplotlib.patheffects as pe
 from estilo import *
+
+revista()
 
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'datos')
 LUT = {int(k): v for k, v in json.load(open(os.path.join(D, 'lut_M087.json'))).items()}
@@ -25,21 +31,26 @@ def tramos(tr):
     return out
 
 
+def eje_theta(ax, menor=PI / 8):
+    ax.set_xlim(0, 2 * PI); ax.set_xticks(*T2); ax.xaxis.set_minor_locator(MultipleLocator(menor)); ax.set_xlabel(r'Ángulo $\theta$ [rad]')
+
+
 # ------------------------------------------------ patron M = 0.87, phi = 0
 up, dn = LUT[0]; tr = periodo(up, dn); th = np.linspace(0, 2 * PI, 1000)
-fig, ax = plt.subplots(figsize=(6.3, 2.7))
+fig, ax = ejes(2.55)
 for a, b, n in tramos(tr):
-    ax.fill_between([a, b], 0, n, color=AZc if n > 0 else ROc, lw=0)
-escalon(ax, tr, x1=2 * PI, color='k', lw=0.9, zorder=3)
-ax.plot(th, np.sin(th), color='0.35', lw=1.2, ls='--', zorder=4, label='corriente normalizada')
-ax.fill_between([], [], color=AZc, label='nivel $+1$'); ax.fill_between([], [], color=ROc, label='nivel $-1$')
-for x in (PI / 2, 3 * PI / 2): ax.axvline(x, color='0.55', lw=0.8, ls='-', zorder=1)
-for x, y, xt in ((0.134, -1.0, 0.75), (PI + 0.134, 1.0, PI + 0.75)):
-    ax.annotate('polaridad\nopuesta', xy=(x, y * 0.72), xytext=(xt, y * 0.72), fontsize=8.5, ha='left', va='center',
-                arrowprops=dict(arrowstyle='-|>', lw=0.7, color='k', mutation_scale=8))
-ax.set_xlim(0, 2 * PI); ax.set_ylim(-1.2, 1.62); ax.set_yticks([-1, 0, 1]); ax.set_xticks(*T2)
-ax.set_ylabel(r'Nivel $u$'); ax.set_xlabel(r'Ángulo $\theta$ [rad]')
-ax.legend(loc='upper right', ncol=3, fontsize=8.5, handlelength=1.6, columnspacing=1.1)
+    ax.fill([a, a, b, b], [0, n, n, 0], fc=AZr if n > 0 else ROr, ec='none', zorder=2)
+    ax.plot([a, a, b, b], [0, n, n, 0], color=AZo if n > 0 else ROo, lw=0.8, zorder=4, solid_joinstyle='miter')
+ax.axhline(0, color='k', lw=0.6, zorder=3)
+ax.plot(th, np.sin(th), color='0.25', lw=1.1, zorder=5)
+largo = max(tramos(tr), key=lambda t: (t[1] - t[0]) * (t[2] > 0)); print('tramo mas largo [deg]: %.1f' % np.degrees(largo[1] - largo[0]))
+for x0, x1, y in ((largo[0], largo[1], 1.2), (largo[0] + PI, largo[1] + PI, -1.2)):
+    for x in (x0, x1): ax.plot([x, x], [np.sign(y) * 1.05, np.sign(y) * 1.3], color='k', lw=0.5)
+    ax.annotate('', (x0, y), (x1, y), arrowprops=dict(arrowstyle='<|-|>', lw=0.6, color='k', mutation_scale=6, shrinkA=0, shrinkB=0))
+    ax.text((x0 + x1) / 2, y, '63°', ha='center', va='center', bbox=dict(fc='w', ec='none', pad=1.2), zorder=6)
+eje_theta(ax); ax.set_ylim(-1.45, 1.45); ax.set_yticks([-1, 0, 1], ['$-1$', '$0$', '$+1$']); ax.yaxis.set_minor_locator(MultipleLocator(0.25))
+ax.set_ylabel(r'Nivel $u$')
+leyenda(ax, [Patch(fc=AZr, ec=AZo), Patch(fc=ROr, ec=ROo), Line2D([], [], color='0.25', lw=1.1)], ['$u=+1$', '$u=-1$', 'corriente normalizada'])
 guardar(fig, 'fig_lut_patron')
 
 # ------------------------------------------------ espectro frente a IEEE 519
@@ -51,45 +62,53 @@ sp = np.array([np.hypot(np.sin(n * np.array(up)).sum() - np.sin(n * np.array(dn)
 lim = lambda n: 4 if n < 11 else 2 if n < 17 else 1.5 if n < 23 else 0.6 if n < 35 else 0.3
 tdd = np.sqrt((sp ** 2).sum()); print('TDD %.3f %%' % tdd, dict(zip(ns.tolist(), np.round(sp, 2).tolist())))
 act = np.array([s > 0.985 * lim(n) for s, n in zip(sp, ns)]); print('en el limite:', ns[act])
-fig, ax = plt.subplots(figsize=(6.3, 2.6))
+fig, ax = ejes(2.55)
 bl = [2, 11, 17, 23, 35, 50]; hl = [4, 2, 1.5, 0.6, 0.3]
 xs, ys = [], []
 for a, b, h in zip(bl[:-1], bl[1:], hl): xs += [a, b]; ys += [h, h]
-ax.fill_between(xs, 0, ys, color='0.92', lw=0, zorder=0); ax.plot(xs, ys, color='k', lw=1.1, label='límite individual de IEEE 519')
-ax.bar(ns[act], sp[act], width=1.1, color=RO, zorder=3, label='armónico en su límite')
-ax.bar(ns[~act], sp[~act], width=1.1, color=AZ, zorder=3, label='armónico con holgura')
-ax.set_xlim(2, 50); ax.set_ylim(0, 4.6); ax.set_xticks(ns); ax.tick_params(axis='x', labelsize=8.5); ax.grid(axis='x', visible=False)
-ax.set_xlabel('Orden armónico $n$'); ax.set_ylabel(r'$I_n/I_{\mathrm{nom}}$ [%]'); ax.legend(loc='upper right', fontsize=8.5)
+ax.fill_between(xs, 0, ys, color='0.945', lw=0, zorder=0); ax.plot(xs, ys, color='k', lw=0.9, zorder=2)
+for m, c, r in ((~act, AZo, '#5b86cf'), (act, ROo, '#dd6a60')): ax.bar(ns[m], sp[m], width=0.95, fc=r, ec=c, lw=0.7, zorder=3)
+ax.set_xlim(2, 50); ax.set_ylim(0, 4.5); ax.set_xticks(ns); ax.set_yticks(range(5)); ax.yaxis.set_minor_locator(MultipleLocator(0.25))
+ax.tick_params(axis='x', top=False, labelsize=9); ax.grid(axis='x', visible=False)
+ax.set_xlabel('Orden armónico $n$'); ax.set_ylabel(r'$I_n$ [\% de $I_{\mathrm{nom}}$]'.replace('\\%', '%'))
+ax.text(49, 3.5, r'$I_{\mathrm{TDD}}=4.0\,$%', ha='right', va='center')
+leyenda(ax, [Line2D([], [], color='k', lw=0.9), Patch(fc='#5b86cf', ec=AZo), Patch(fc='#dd6a60', ec=ROo)],
+        ['límite de IEEE 519', 'bajo el límite', 'en el límite'])
 guardar(fig, 'fig_lut_espectro')
 
 # ------------------------------------------------ mapas para todos los phi
-ph = list(range(-180, 181, 15))
-fig, (a1, a2) = plt.subplots(1, 2, figsize=(6.5, 3.15), sharey=True, gridspec_kw=dict(wspace=0.07, width_ratios=[1, 1.17]))
+ph = list(range(-180, 181, 15)); alto = 3.05; w = 2.33; h = 2.2; x1 = 0.62; x2 = x1 + w + 0.2
+fig = plt.figure(figsize=(ANCHO, alto)); caja = lambda x, an: [x / ANCHO, 0.46 / alto, an / ANCHO, h / alto]
+a1 = fig.add_axes(caja(x1, w)); a2 = fig.add_axes(caja(x2, w)); ac = fig.add_axes(caja(x2 + w + 0.08, 0.12))
 H = np.zeros((25, 24))
 for i, p in enumerate(ph):
     u, d = LUT[-180 if p == 180 else p]; t = periodo(u, d)
-    for a, b, n in tramos(t): a1.fill_between([a, b], p - 6.3, p + 6.3, color='#7f9bdb' if n > 0 else '#e08a8a', lw=0)
+    for a, b, n in tramos(t):
+        a1.fill([a, a, b, b], [p - 5.6, p + 5.6, p + 5.6, p - 5.6], fc=AZr if n > 0 else ROr, ec=AZo if n > 0 else ROo, lw=0.35)
     H[i] = np.histogram([a % (2 * PI) for a, _ in t], bins=24, range=(0, 2 * PI))[0]
 print('eventos por periodo', sorted(set(H.sum(1))), 'maximo por celda', H.max())
-n = int(H.max()); cm = ListedColormap(plt.get_cmap('Blues')(np.linspace(0.0, 1.0, n + 1)))
-im = a2.pcolormesh(np.linspace(0, 2 * PI, 25), np.arange(-187.5, 188, 15), H, cmap=cm, norm=BoundaryNorm(np.arange(-.5, n + 1), n + 1), lw=0.3, edgecolors='w')
-for ax, l in ((a1, '(a)'), (a2, '(b)')):
+n = int(H.max()); cm = ListedColormap(LinearSegmentedColormap.from_list('az', ['#ffffff', '#c9d9f0', '#6f96d2', '#1f4e9e', '#0c2450'])(np.linspace(0, 1, n + 1)))
+im = a2.pcolormesh(np.linspace(0, 2 * PI, 25), np.arange(-187.5, 188, 15), H, cmap=cm, norm=BoundaryNorm(np.arange(-.5, n + 1), n + 1), lw=0)
+halo = [pe.Stroke(linewidth=2.3, foreground='w'), pe.Normal()]
+for ax in (a1, a2):
     for k in range(-2, 4):
-        ax.plot(th, np.degrees(th - PI / 2 - k * PI), color='k', lw=1.3)
-        ax.plot(th, np.degrees(th - k * PI), color='k', lw=1.3, ls=(0, (1.2, 1.4)))
-    ax.set_xlim(0, 2 * PI); ax.set_ylim(-187.5, 187.5); ax.set_xticks(*T2); ax.set_yticks(range(-180, 181, 90)); ax.grid(False)
-    ax.set_xlabel(r'Ángulo $\theta$ [rad]'); ax.set_title(l, fontsize=10, loc='left')
-a1.set_ylabel(r'Desplazamiento $\varphi$ [°]')
-cb = fig.colorbar(im, ax=a2, ticks=range(0, n + 1), pad=0.03); cb.set_label(r'Conmutaciones por cada 15°', fontsize=9.5)
+        ax.plot(th, np.degrees(th - PI / 2 - k * PI), color='k', lw=1.0, path_effects=halo)
+        ax.plot(th, np.degrees(th - k * PI), color='w', lw=2.6)
+        ax.plot(th, np.degrees(th - k * PI), color='k', lw=1.2, ls=(0, (1, 1.2)))
+    eje_theta(ax); ax.set_ylim(-187.5, 187.5); ax.grid(False)
+    ax.set_yticks(range(-180, 181, 90), ['−180°', '−90°', '0°', '90°', '180°']); ax.yaxis.set_minor_locator(MultipleLocator(45))
+a2.set_yticklabels([]); a1.set_ylabel(r'Desplazamiento $\varphi$', labelpad=1)
+a1.set_title('(a) Nivel del patrón', loc='left', pad=5); a2.set_title('(b) Conmutaciones por cada 15°', loc='left', pad=5)
+cb = fig.colorbar(im, cax=ac, ticks=range(0, n + 1)); cb.ax.tick_params(length=0, pad=3); cb.ax.minorticks_off(); cb.outline.set_linewidth(0.7)
 guardar(fig, 'fig_lut_mapas')
 
 # ------------------------------------------------ angulos en funcion de M
 q = json.load(open(os.path.join(D, 'lut_phi0.json'))); g = np.array(q['gamma'])
-fig, ax = plt.subplots(figsize=(6.3, 3.0))
-for i in range(38): ax.plot(q['M'], g[i], 'o-', color=AZ if i < 19 else RO, lw=1.0, ms=2.6)
-ax.plot([], [], 'o-', color=AZ, lw=1.0, ms=3, label=r'ascensos, $\gamma_1,\dots,\gamma_{19}$')
-ax.plot([], [], 'o-', color=RO, lw=1.0, ms=3, label=r'descensos, $\gamma_{20},\dots,\gamma_{38}$')
-ax.set_xlim(0.825, 0.915); ax.set_ylim(0, 2 * PI * 1.16); ax.set_yticks(*T2); ax.set_xticks(q['M'])
-ax.set_xlabel('Índice de modulación $M$'); ax.set_ylabel(r'Ángulo $\gamma_i$ [rad]'); ax.legend(loc='upper center', ncol=2, fontsize=8.5)
+fig, ax = ejes(3.0)
+for i in range(38): ax.plot(q['M'], g[i], 'o-', color=AZo if i < 19 else ROo, lw=0.8, ms=2.6, mfc='w', mew=0.7, clip_on=False, zorder=3)
+ax.set_xlim(0.825, 0.915); ax.set_ylim(-0.12, 2 * PI + 0.12); ax.set_yticks(*T2); ax.yaxis.set_minor_locator(MultipleLocator(PI / 8)); ax.set_xticks(q['M'], ['%.2f' % m for m in q['M']])
+ax.set_xlabel('Índice de modulación $M$'); ax.set_ylabel(r'Ángulo virtual $\gamma_i$ [rad]')
+leyenda(ax, [Line2D([], [], color=c, marker='o', lw=0.8, ms=3, mfc='w', mew=0.7) for c in (AZo, ROo)],
+        [r'ascensos, $\gamma_1$ a $\gamma_{19}$', r'descensos, $\gamma_{20}$ a $\gamma_{38}$'])
 print('salto maximo entre columnas [rad]: %.3f' % np.abs(np.diff(g, axis=1)).max())
 guardar(fig, 'fig_lut_angulos')

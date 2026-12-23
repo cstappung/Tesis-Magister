@@ -328,3 +328,7 @@ Basada en la review de Zhang, Chen y Xu (IEEE TPEL, 2025) anotada por el autor.
 - **TDD fuera de línea:** los ángulos de la tabla dan 4.00 %, no 5 %. Se corrigió en los Caps. 5, 6 y 7. El autor confirmó que impuso 4 % para dejar margen. También se ajustaron los Caps. 1 y 8 y se rehízo la figura del margen armónico del Cap. 7.
 - **Lector:** los ángulos en grados (`\ang`) se muestran y se leen bien. La opción `--reusar` copia el audio de los párrafos que no cambiaron.
 - **Tabla 4.2:** queda con las energías que indicó el autor, E_on = 0.158 + 0.0413·|i| mJ y E_off = 0.0234·|i| mJ (22 Ω, 375 V), que son las de la Figura 7.1. Se ajustaron el texto, la Figura 4.4 y P_sw,0 (0.30 W por rama).
+
+## Ronda 15: figuras del Cap. 5
+- **Figuras 5.2 a 5.5:** estilo de revista, como la figura de MATLAB del paper (marcas menores, grilla punteada, relleno tenue con borde, leyenda sobre el eje). Se dibujan al ancho del texto, con las letras a tamaño real y los márgenes alineados. El estilo queda en `estilo.py` (`revista`, `ejes`, `leyenda`).
+- **Figura 5.1:** rediseñada. Cada etapa muestra su objetivo, su punto de partida y su resultado, y la tabla se dibuja con sus nodos (9 valores de M por 25 de φ). Los tiempos por arranque y por patrón pasan al texto.
