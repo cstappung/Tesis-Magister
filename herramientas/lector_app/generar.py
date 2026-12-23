@@ -418,7 +418,7 @@ def imagen_tabla(tabular, main_tex, destino, bib=None):
     open(os.path.join(d, 't.tex'), 'w', encoding='utf8').write(
         PREAMBULO_TABLA + macros + '\n\\begin{document}\n' + tabular + '\n\\end{document}\n')
     subprocess.run(['pdflatex', '-interaction=nonstopmode', 't.tex'], cwd=d, stdout=subprocess.DEVNULL)
-    subprocess.run(['pdftoppm', '-png', '-r', '160', '-singlefile', os.path.join(d, 't.pdf'), destino], check=True)
+    subprocess.run(['pdftocairo', '-png', '-r', '260', '-singlefile', os.path.join(d, 't.pdf'), destino], check=True)
     shutil.rmtree(d)
 
 
@@ -560,7 +560,8 @@ def main():
             base = os.path.splitext(os.path.basename(b['img']))[0]
             src = os.path.join(a.figs, b['img'])
             if src.endswith('.pdf'):
-                subprocess.run(['pdftoppm', '-png', '-r', '130', '-singlefile', src,
+                # pdftocairo y no pdftoppm, que ajusta las lineas a pixeles enteros y les cambia el grosor
+                subprocess.run(['pdftocairo', '-png', '-r', '260', '-singlefile', src,
                                 os.path.join(a.out, 'img', base)], check=True)
             else:
                 shutil.copy(src, os.path.join(a.out, 'img', base + '.png'))

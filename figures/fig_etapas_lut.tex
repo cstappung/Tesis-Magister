@@ -8,17 +8,17 @@
 \definecolor{azul}{HTML}{1F4E9E}
 \definecolor{azulc}{HTML}{DBE6F6}
 \begin{document}
-\begin{tikzpicture}[x=1mm,y=1mm,font=\fontsize{9}{11}\selectfont,line width=0.6pt,
+\begin{tikzpicture}[x=1mm,y=1mm,font=\fontsize{9}{11}\selectfont,line width=0.8pt,
   flecha/.style={-{Latex[length=2.2mm,width=1.7mm]}}, txt/.style={align=center,inner sep=0pt},
   rot/.style={txt,font=\itshape\fontsize{8.5}{10}\selectfont,text=black!60}]
 % #1 x izquierda, #2 numero, #3 nombre, #4 objetivo, #5 punto de partida, #6 resultado
 \newcommand{\etapa}[6]{\begin{scope}[xshift=#1mm]
   \fill[azulc] (0,34.5) rectangle (34,46);
-  \draw[black!35,line width=0.4pt] (0,15.2) -- (34,15.2) ;
+  \draw[black!35] (0,15.2) -- (34,15.2) ;
   \node[txt,font=\bfseries\fontsize{10}{11}\selectfont,anchor=base] at (17,41.3) {Etapa #2};
   \node[txt,anchor=base] at (17,36.8) {#3};
   \node[txt,font=\fontsize{10.5}{12}\selectfont,anchor=base] at (17,29) {#4};
-  \draw[black!35,line width=0.4pt] (0,24.6) -- (34,24.6);
+  \draw[black!35] (0,24.6) -- (34,24.6);
   \node[txt] at (17,19.9) {#5};
   \node[rot,anchor=base] at (17,11) {resultado};
   \node[txt] at (17,5.6) {#6};
