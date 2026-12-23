@@ -185,15 +185,11 @@ es la parte que no depende de $\bgam$. El valor absoluto extiende el modelo al s
     \bottomrule
   \end{tabular}
 \end{table}
-% TODO: [verificar] los valores de la tabla no se reproducen con la hoja de datos Rev. 3. (1) El codigo
-% multiplica por 18.8 (on) y 17.9 (off) para pasar de R_G = 0 a 22 ohm con un ajuste cuadratico, pero la
-% Fig. 15 de la hoja de datos solo llega a 10 ohm y ahi da factores de 9.4 y 11.8 (el ajuste da 11.4 y 9.3).
-% (2) La hoja de datos no entrega energias bajo 20 A. (3) Con esta tabla la conmutacion trifasica nominal seria
-% de unos 16 W, frente a los ~3 W de la Fig. 7.1(e).
-% TODO: [verificar] los valores de E y P_sw,0 de la tabla son los del codigo en tiempo
-% real (RTOPP_D19_simple_rip.m). P_sw,0 = 3.84 W por rama no es compatible con las
-% perdidas de conmutacion de ~3 W trifasicas de la Fig. 7.1(e); confirmar contra el
-% modelo usado en Julia para la LUT y las figuras. Opcional: figura del ajuste.
+% TODO: [resolver] el autor confirmo que Julia y MATLAB usan hoy los valores de esta tabla (R_G = 22 ohm, 375 V, 25 C).
+% La Fig. 7.1 y las medias del Cap. 7 no salen de ellos. Con los angulos reales de la tabla, sus 8 puntos se reproducen con
+% error de 0.1 W si solo las pendientes E_on y E_off llevan el factor por R_G (unos 15 ohm) y E_on,0 y E_off,0 quedan sin factor.
+% Con la tabla tal como esta, el modelo daria 24.7 W en el punto nominal y 18.3 W de media, mas que los 15.6 W y 10.2 W medidos. Falta encontrar el script
+% de la Fig. 7.1 y unificar. Ademas, la hoja de datos solo entrega energias hasta R_G = 10 ohm y desde 20 A.
 
 \subsection{Interpretaci\'on}
 
