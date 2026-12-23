@@ -47,7 +47,7 @@ El problema es no convexo, porque los coeficientes de Fourier son sumas de senos
 
 \subsection{Soluci\'on en tres etapas}
 
-El problema~\eqref{eq:ch5_nlp} se implement\'o en Julia \cite{Bezanson2017Julia} y se resolvi\'o con Ipopt \cite{Wachter2006Ipopt}, un \textit{solver} local de punto interior. Como la formulaci\'on es continua, no se necesita un \textit{solver} mixto entero ni uno de optimizaci\'on global. El procedimiento tiene tres etapas, que se resumen en la Figura~\ref{fig:ch5_etapas} y usan el mismo \textit{solver}.
+El problema~\eqref{eq:ch5_nlp} se implement\'o en Julia \cite{Bezanson2017Julia} con el lenguaje de modelado JuMP \cite{Dunning2017JuMP} y se resolvi\'o con Ipopt \cite{Wachter2006Ipopt}, un \textit{solver} local de punto interior. Como la formulaci\'on es continua, no se necesita un \textit{solver} mixto entero ni uno de optimizaci\'on global. El procedimiento tiene tres etapas, que se resumen en la Figura~\ref{fig:ch5_etapas} y usan el mismo \textit{solver}.
 
 \begin{figure}[tb]
   \centering
