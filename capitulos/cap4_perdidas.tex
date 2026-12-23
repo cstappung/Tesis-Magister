@@ -144,12 +144,12 @@ De la Tabla~\ref{tab:ch4_zvs} se desprende que, con $i>0$, las conmutaciones for
   \label{fig:ch4_conmutacion}
 \end{figure}
 
-Las energ\'ias se obtienen de la hoja de datos del m\'odulo \cite{Wolfspeed2026CHB011}, para la tensi\'on conmutada $\Vdc/2$ y la resistencia de compuerta de \SI{22}{\ohm} usada en el prototipo. Cada una se aproxima con una recta en la corriente conmutada, $E_{\mathrm{on},0}+\Eon|i|$ para el encendido y $E_{\mathrm{off},0}+\Eoff|i|$ para el apagado. Los t\'erminos $E_{\mathrm{on},0}$ y $E_{\mathrm{off},0}$ son las energ\'ias que se pierden aun cuando la corriente es nula, y $\Eon$ y $\Eoff$ son las pendientes. Los primeros se incluyen porque las curvas de la hoja de datos no parten del origen (Figura~\ref{fig:ch4_energias}(a)). Sin ellos la recta tendr\'ia que pasar por cero y su pendiente ser\'ia mayor que la real (Figura~\ref{fig:ch4_energias}(b)), con lo que el optimizador sobrestimar\'ia el beneficio de mover una conmutaci\'on hacia corrientes menores.
+Las energ\'ias se obtienen de la hoja de datos del m\'odulo \cite{Wolfspeed2026CHB011}, para la tensi\'on conmutada $\Vdc/2$ y la resistencia de compuerta de \SI{22}{\ohm} usada en el prototipo. Cada una se aproxima con una recta en la corriente conmutada, $E_{\mathrm{on},0}+\Eon|i|$ para el encendido y $\Eoff|i|$ para el apagado, donde $\Eon$ y $\Eoff$ son las pendientes. El t\'ermino $E_{\mathrm{on},0}$ es la energ\'ia de encendido que se pierde aun cuando la corriente es nula. Se incluye porque la curva de encendido de la hoja de datos no parte del origen, mientras que la de apagado s\'i tiende a cero (Figura~\ref{fig:ch4_energias}(a)). Sin \'el la recta de encendido tendr\'ia que pasar por cero y su pendiente ser\'ia mayor que la real (Figura~\ref{fig:ch4_energias}(b)), con lo que se sobrestimar\'ia el beneficio de mover una conmutaci\'on hacia corrientes menores.
 
 \begin{figure}[tb]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_energias.pdf}
-  \caption[Energ\'ias de conmutaci\'on y recta del modelo]{(a) Energ\'ias de conmutaci\'on de la hoja de datos, a \SI{400}{\volt} y sin resistencia de compuerta externa \cite{Wolfspeed2026CHB011}. (b) Recta del modelo, con y sin la energ\'ia a corriente nula.}
+  \caption[Energ\'ias de conmutaci\'on y recta del modelo]{(a) Energ\'ias de conmutaci\'on de la hoja de datos, a \SI{400}{\volt} y sin resistencia de compuerta externa \cite{Wolfspeed2026CHB011}. (b) Recta del modelo para el encendido, con y sin la energ\'ia a corriente nula.}
   \label{fig:ch4_energias}
 \end{figure}
 
@@ -160,7 +160,7 @@ Sumando sobre los eventos de un per\'iodo, la potencia de conmutaci\'on es
 \end{equation}
 donde $f_1$ es la frecuencia fundamental, el factor 2 cuenta los dos semiciclos y
 \begin{equation}
-  P_{\mathrm{sw},0} = 2f_1\,d\,(E_{\mathrm{on},0}+E_{\mathrm{off},0})
+  P_{\mathrm{sw},0} = 2f_1\,d\,E_{\mathrm{on},0}
 \end{equation}
 es la parte que no depende de $\bgam$. El valor absoluto extiende el modelo al semiciclo negativo de la corriente, donde conmuta bajo tensi\'on el dispositivo complementario. En esos eventos el modelo mantiene, como simplificaci\'on, $\Eon$ para los ascensos y $\Eoff$ para los descensos.
 
@@ -177,23 +177,18 @@ es la parte que no depende de $\bgam$. El valor absoluto extiende el modelo al s
     P\'erdida de conducci\'on de referencia & $c=\rds\Icond^2$ & \SI{4.4}{\watt} \\
     Tensi\'on conmutada & $\Vdc/2$ & \SI{375}{\volt} \\
     Resistencia de compuerta & $R_G$ & \SI{22}{\ohm} \\
-    Pendiente de energ\'ia de encendido & $\Eon$ & \SI{86.0}{\micro\joule\per\ampere} \\
-    Pendiente de energ\'ia de apagado & $\Eoff$ & \SI{4.23}{\micro\joule\per\ampere} \\
-    Energ\'ia de encendido a corriente nula & $E_{\mathrm{on},0}$ & \SI{1.931}{\milli\joule} \\
-    Energ\'ia de apagado a corriente nula & $E_{\mathrm{off},0}$ & \SI{91.6}{\micro\joule} \\
-    T\'ermino constante ($d=19$, $f_1=\SI{50}{\hertz}$) & $P_{\mathrm{sw},0}$ & \SI{3.84}{\watt} \\
+    Pendiente de energ\'ia de encendido & $\Eon$ & \SI{41.3}{\micro\joule\per\ampere} \\
+    Pendiente de energ\'ia de apagado & $\Eoff$ & \SI{23.4}{\micro\joule\per\ampere} \\
+    Energ\'ia de encendido a corriente nula & $E_{\mathrm{on},0}$ & \SI{158}{\micro\joule} \\
+    T\'ermino constante ($d=19$, $f_1=\SI{50}{\hertz}$) & $P_{\mathrm{sw},0}$ & \SI{0.30}{\watt} \\
     \bottomrule
   \end{tabular}
 \end{table}
-% TODO: [resolver] el autor confirmo que Julia y MATLAB usan hoy los valores de esta tabla (R_G = 22 ohm, 375 V, 25 C).
-% La Fig. 7.1 y las medias del Cap. 7 no salen de ellos. Con los angulos reales de la tabla, sus 8 puntos se reproducen con
-% error de 0.1 W si solo las pendientes E_on y E_off llevan el factor por R_G (unos 15 ohm) y E_on,0 y E_off,0 quedan sin factor.
-% Con la tabla tal como esta, el modelo daria 24.7 W en el punto nominal y 18.3 W de media, mas que los 15.6 W y 10.2 W medidos. Falta encontrar el script
-% de la Fig. 7.1 y unificar. Ademas, la hoja de datos solo entrega energias hasta R_G = 10 ohm y desde 20 A.
+% fuente: valores indicados por el autor (hoja de datos, R_G = 22 ohm, 375 V, 25 C), los mismos de la Fig. 7.1.
 
 \subsection{Interpretaci\'on}
 
-Seg\'un~\eqref{eq:ch4_psw}, cada conmutaci\'on cuesta energ\'ia en proporci\'on al valor absoluto de la corriente en ese instante. Un patr\'on que minimice $\Psw$ tender\'a a agrupar sus conmutaciones cerca de los cruces por cero de la corriente y a espaciarlas en torno a sus m\'aximos, donde cada evento cuesta m\'as. Como $\Eon$ es unas veinte veces mayor que $\Eoff$ en la Tabla~\ref{tab:ch4_parametros}, el optimizador no trata por igual los encendidos y los apagados, y la ubicaci\'on de los ascensos pesa mucho m\'as en el objetivo que la de los descensos.
+Seg\'un~\eqref{eq:ch4_psw}, cada conmutaci\'on cuesta energ\'ia en proporci\'on al valor absoluto de la corriente en ese instante. Un patr\'on que minimice $\Psw$ tender\'a a agrupar sus conmutaciones cerca de los cruces por cero de la corriente y a espaciarlas en torno a sus m\'aximos, donde cada evento cuesta m\'as. Como $\Eon$ es casi el doble de $\Eoff$ (Tabla~\ref{tab:ch4_parametros}), el optimizador no trata por igual los encendidos y los apagados, y la ubicaci\'on de los ascensos pesa m\'as en el objetivo que la de los descensos.
 
 La conducci\'on y la conmutaci\'on compiten entre s\'i. Un pulso ubicado cerca del m\'aximo de la corriente es el que m\'as conducci\'on ahorra, pero tambi\'en el que conmuta con m\'as corriente. El patr\'on de menores p\'erdidas resulta de ese compromiso, y no de minimizar cada t\'ermino por separado.
 

@@ -1,7 +1,7 @@
 # Pendientes (TODO) de la tesis
 
 Generado automaticamente desde los comentarios `% TODO` del codigo LaTeX.
-Total: 25 pendientes.
+Total: 23 pendientes.
 
 
 ## main.tex
@@ -24,10 +24,6 @@ Total: 25 pendientes.
 - [capitulos/cap2_fundamentos.tex:68](capitulos/cap2_fundamentos.tex#L68) verificar los valores de la Tabla y la regla de 25 % para pares con el texto de IEEE Std 519-2022 (Tabla 2, V <= 69 kV); los valores impares coinciden con la escalera de la Fig. 6(b) del paper.
 - [capitulos/cap2_fundamentos.tex:318](capitulos/cap2_fundamentos.tex#L318) ampliar la revision con trabajos adicionales (por ejemplo, de los ultimos dos a\~nos) si el comite lo solicita; el paper base cita 30 referencias.
 
-## capitulos/cap4_perdidas.tex
-
-- [capitulos/cap4_perdidas.tex:188](capitulos/cap4_perdidas.tex#L188) [resolver] el autor confirmo que Julia y MATLAB usan hoy los valores de esta tabla (R_G = 22 ohm, 375 V, 25 C). La Fig. 7.1 y las medias del Cap. 7 no salen de ellos. Con los angulos reales de la tabla, sus 8 puntos se reproducen con error de 0.1 W si solo las pendientes E_on y E_off llevan el factor por R_G (unos 15 ohm) y E_on,0 y E_off,0 quedan sin factor. Con la tabla tal como esta, el modelo daria 24.7 W en el punto nominal y 18.3 W de media, mas que los 15.6 W y 10.2 W medidos. Falta encontrar el script de la Fig. 7.1 y unificar. Ademas, la hoja de datos solo entrega energias hasta R_G = 10 ohm y desde 20 A.
-
 ## capitulos/cap5_offline.tex
 
 - [capitulos/cap5_offline.tex:35](capitulos/cap5_offline.tex#L35) indicar el valor de Delta gamma_max (no se reporta en el paper).
@@ -46,7 +42,6 @@ Total: 25 pendientes.
 
 - [capitulos/cap7_resultados.tex:66](capitulos/cap7_resultados.tex#L66) si se dispone, agregar el espectro medido de PWM y H6-GDPWM en el prototipo para respaldar la igualdad de cumplimiento.
 - [capitulos/cap7_resultados.tex:72](capitulos/cap7_resultados.tex#L72) agregar la validacion en PLECS (modelo de simulacion, que se valido y como se compara con el prototipo); el autor la agregara mas adelante.
-- [capitulos/cap7_resultados.tex:118](capitulos/cap7_resultados.tex#L118) cuantificar P_sw,0 frente a la parte dependiente de la corriente.
 - [capitulos/cap7_resultados.tex:134](capitulos/cap7_resultados.tex#L134) confirmar el significado de los circulos punteados en I_d < 0 de las Figs. 8-9 del paper.
 - [capitulos/cap7_resultados.tex:200](capitulos/cap7_resultados.tex#L200) cuantificar la incertidumbre de la medicion diferencial de perdidas; con ahorros medidos de 0.5 W en baja carga, condiciona la afirmacion de menores perdidas en todos los puntos.
 - [capitulos/cap7_resultados.tex:216](capitulos/cap7_resultados.tex#L216) si se dispone, agregar trazas de convergencia del optimizador (TDD, pesos kappa_n y perdidas modeladas por iteracion) y evidencia de reinicializaciones.
