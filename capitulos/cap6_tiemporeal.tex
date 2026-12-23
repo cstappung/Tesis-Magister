@@ -117,11 +117,13 @@ Este t\'ermino de rizado no tiene l\'imite asociado y no compite con los t\'ermi
 \section{T\'erminos de p\'erdidas}\label{sec:ch6_perdidas}
 %------------------------------------------------------------------------------
 
-Los modelos de p\'erdidas del Cap\'itulo~\ref{ch4} se reutilizan, evaluados con la misma corriente $\Icond$, con un cambio que los hace aptos para un paso GN: en el t\'ermino de conducci\'on se trabaja con las integrales con signo $t_i$ de~\eqref{eq:ch4_primitiva}, sin el valor absoluto de~\eqref{eq:ch4_pcond}.
+Los modelos de p\'erdidas del Cap\'itulo~\ref{ch4} se reutilizan, evaluados con la misma corriente $\Icond$, con un cambio que los hace aptos para un paso GN. Ambos t\'erminos se escriben como sumas de cuadrados, y el de conducci\'on usa las integrales con signo $t_i$ de~\eqref{eq:ch4_primitiva}, sin el valor absoluto de~\eqref{eq:ch4_pcond}.
 
 \subsection{Conducci\'on}
 
-Seg\'un~\eqref{eq:ch4_pcond}, reducir las p\'erdidas de conducci\'on equivale a agrandar los $|t_i|$, lo que el residuo cuadr\'atico de la Secci\'on~\ref{sec:ch6_qp} logra sin necesidad del valor absoluto: maximizar $t_i^2$ agranda $|t_i|$ cualquiera sea el signo de $t_i$. Con $\partial t_i/\partial\gamma_i=-\sin^2(\gamma_i-\varphi)$ y $\partial t_i/\partial\gamma_{i+d}=\sin^2(\gamma_{i+d}-\varphi)$, el vector $\vt=[t_1,\dots,t_d]^T$ se linealiza como $\vt(\bgam+\dgam)\approx\vt^0-\mBt\dgam$, con
+Seg\'un~\eqref{eq:ch4_pcond}, reducir las p\'erdidas de conducci\'on equivale a agrandar los $|t_i|$. El valor absoluto dificulta ese objetivo, porque tiene un quiebre cuando un pulso llega a ancho nulo y cambia de polaridad, lo que las restricciones no impiden (Secci\'on~\ref{sec:ch3_sep}). Un valor absoluto que se minimiza puede reemplazarse por desigualdades lineales sin salir de un problema cuadr\'atico. Aqu\'i, en cambio, se maximiza, y tratarlo de forma exacta exigir\'ia decidir la polaridad de cada pulso con variables enteras.
+
+Para evitarlo, el objetivo en l\'inea usa $t_i^2$. Esta funci\'on es derivable para cualquier ancho de pulso, y maximizarla agranda $|t_i|$ sea cual sea la polaridad, de modo que no se necesitan variables enteras ni fijar signos. Con $\partial t_i/\partial\gamma_i=-\sin^2(\gamma_i-\varphi)$ y $\partial t_i/\partial\gamma_{i+d}=\sin^2(\gamma_{i+d}-\varphi)$, el vector $\vt=[t_1,\dots,t_d]^T$ se linealiza como $\vt(\bgam+\dgam)\approx\vt^0-\mBt\dgam$, con
 \begin{equation}
   \mBt = \big[\diag(\mathbf{p}),\ -\diag(\mathbf{p}')\big],\qquad
   p_i = \sin^2(\gamma_i-\varphi),\quad p'_i = \sin^2(\gamma_{i+d}-\varphi).
@@ -148,13 +150,15 @@ El vector $\ve=[e_1,\dots,e_d]^T$ se linealiza como $\ve(\bgam+\dgam)\approx\ve^
 \end{equation}
 donde $\sigma_i=\sgn\big(\sin(\gamma_i-\varphi)\big)$ es el signo de la corriente en el instante de la conmutaci\'on, que se trata como constante dentro de cada linealizaci\'on.
 
+En este t\'ermino el valor absoluto permanece dentro de $e_i$, pero el cuadrado aten\'ua su quiebre. El gradiente de $e_i^2$ es proporcional a $e_i$, que disminuye a medida que la conmutaci\'on se acerca al cruce por cero de la corriente. El gradiente de $e_i$, en cambio, conserva su magnitud hasta el cruce y all\'i cambia de signo de forma abrupta.
+
 %------------------------------------------------------------------------------
 \section{Problema cuadr\'atico local}\label{sec:ch6_qp}
 %------------------------------------------------------------------------------
 
 \subsection{Funci\'on objetivo}
 
-Las p\'erdidas entran en la funci\'on objetivo como residuos cuadr\'aticos, lo que mantiene el problema local cuadr\'atico y elimina los valores absolutos no diferenciables. El incremento se obtiene de
+Las p\'erdidas entran en la funci\'on objetivo como residuos cuadr\'aticos, con la misma forma que el t\'ermino espectral. El problema local es as\'i cuadr\'atico y solo requiere las primeras derivadas de $\vt$ y $\ve$. El incremento se obtiene de
 \begin{equation}
   \min_{\dgam}\ \ \big\|\vxe-\mJ\dgam\big\|^2_{\mQ}
   - \lambda_\ell\, c\,\big\|\vt^0-\mBt\dgam\big\|^2
@@ -162,7 +166,9 @@ Las p\'erdidas entran en la funci\'on objetivo como residuos cuadr\'aticos, lo q
   + \lambda_u\big\|\dgam\big\|^2,
   \label{eq:ch6_qp}
 \end{equation}
-donde $c=\rds\Icond^2$, $\lambda_\ell$ pondera las p\'erdidas frente a la TDD y $\lambda_u$ es un t\'ermino proximal que limita el paso para que la linealizaci\'on~\eqref{eq:ch6_lineal} siga siendo v\'alida. El t\'ermino de conducci\'on lleva signo negativo porque las p\'erdidas disminuyen cuando $\vt$ crece en magnitud. La Tabla~\ref{tab:ch6_terminos} resume los t\'erminos del problema local y su efecto sobre el Hessiano, que se analiza a continuaci\'on.
+donde $c=\rds\Icond^2$, $\lambda_\ell$ pondera las p\'erdidas frente a la TDD y $\lambda_u$ es un t\'ermino proximal que limita el paso para que la linealizaci\'on~\eqref{eq:ch6_lineal} siga siendo v\'alida. El t\'ermino de conducci\'on lleva signo negativo porque las p\'erdidas disminuyen cuando $\vt$ crece en magnitud.
+
+Los residuos cuadr\'aticos son una elecci\'on de la formulaci\'on y no la \'unica posible. Si en cada iteraci\'on se fijaran los signos de $t_i$ y de la corriente, las p\'erdidas sin elevar al cuadrado tambi\'en dar\'ian un problema cuadr\'atico, en el que solo aportar\'ian al gradiente. El cuadrado evita tener que fijar la polaridad de cada pulso. A cambio, impone una condici\'on sobre $\lambda_u$ (Proposici\'on~\ref{prop:ch6_pd}) y altera el peso relativo de los dos mecanismos de p\'erdida, como se analiza m\'as adelante en esta secci\'on. La Tabla~\ref{tab:ch6_terminos} resume los t\'erminos del problema local y su efecto sobre el Hessiano, que se analiza a continuaci\'on.
 
 \begin{table}[tb]
   \centering
@@ -231,7 +237,7 @@ El paso resulta, entonces, de un sistema de optimalidad con matriz $\left[\begin
 
 \subsection{Peso relativo de los mecanismos de p\'erdida}
 
-Los residuos cuadr\'aticos de~\eqref{eq:ch6_qp} no preservan el peso relativo de los dos mecanismos de p\'erdida. El gradiente de un residuo cuadr\'atico es proporcional al propio residuo: el t\'ermino de conducci\'on entra en el paso con un factor $c\,t^0_i$ en lugar del factor $c/\pi$ de~\eqref{eq:ch4_pcond}, y el de conmutaci\'on con $e^0_i$, del orden de $\Eon$, en lugar del factor $2f_1\Icond$ de~\eqref{eq:ch4_psw}. Aunque la conmutaci\'on representa una fracci\'on significativa de las p\'erdidas, el t\'ermino de conmutaci\'on queda ponderado varios \'ordenes de magnitud por debajo de su participaci\'on real. En consecuencia, la etapa en l\'inea minimiza principalmente la conducci\'on, mientras que las p\'erdidas de conmutaci\'on, con un n\'umero de eventos fijado por $d$, se mantienen pr\'oximas a las del patr\'on de la tabla.
+Los residuos cuadr\'aticos de~\eqref{eq:ch6_qp} no preservan el peso relativo de los dos mecanismos de p\'erdida. El gradiente de un residuo cuadr\'atico es proporcional al propio residuo. El t\'ermino de conducci\'on entra en el paso con un factor $c\,t^0_i$ en lugar del factor $c/\pi$ de~\eqref{eq:ch4_pcond}, y el de conmutaci\'on con $e^0_i$, del orden de $\Eon$, en lugar del factor $2f_1\Icond$ de~\eqref{eq:ch4_psw}. Aunque la conmutaci\'on representa una fracci\'on significativa de las p\'erdidas, el t\'ermino de conmutaci\'on queda ponderado entre seis y siete \'ordenes de magnitud por debajo de su participaci\'on real, porque $e_i$ se expresa en joules por ampere y su cuadrado es muy peque\~no. En consecuencia, la etapa en l\'inea minimiza principalmente la conducci\'on, mientras que las p\'erdidas de conmutaci\'on, con un n\'umero de eventos fijado por $d$, se mantienen pr\'oximas a las del patr\'on de la tabla.
 
 Esta asimetr\'ia es aceptable por dos razones. Primero, la tabla ya minimiza~\eqref{eq:ch4_pcond} y~\eqref{eq:ch4_psw} en sus nodos, de modo que las p\'erdidas cambian poco en torno a ellos y el papel del optimizador en l\'inea es m\'as recuperar el cumplimiento que reducir p\'erdidas. Segundo, el par\'ametro $\lambda_\ell$ es el que fija el compromiso efectivo entre distorsi\'on y p\'erdidas. El valor $\lambda_\ell=0.01$ mantiene la TDD en torno a un tercio del l\'imite, lo que deja margen para la distorsi\'on de fondo de la red (Cap\'itulo~\ref{ch7}).
 
@@ -270,7 +276,7 @@ Como el lazo se cierra con el espectro exacto y no con el linealizado, el error 
 \subsection{\'Angulos: cotas y proyecciones euclidianas}
 
 Cada \'angulo se acota a una caja de $\pm\SI{0.6}{\radian}$ en torno a su semilla de la LUT, y una regi\'on de confianza acota la norma de $\dgam$ para mantener la precisi\'on de~\eqref{eq:ch6_lineal}. % TODO: indicar el radio de la region de confianza (DG_MAX, fijado por el resto de Taylor con LIN_FRAC = 0.7).
-Despu\'es de cada paso, el ordenamiento de los \'angulos, el cruce por $\pi$ y las restricciones de nivel~\eqref{eq:ch3_niveles} se imponen mediante proyecciones euclidianas alternadas, cada una sobre una restricci\'on, con la separaci\'on m\'inima $\epsep$ de la Secci\'on~\ref{sec:ch3_sep} entre instantes de conmutaci\'on consecutivos, que evita los pulsos de ancho nulo. De este modo los pulsos nunca colapsan ni se solapan. Las mismas proyecciones se alternan con las correcciones de Newton de la fundamental en cada muestra.
+Despu\'es de cada paso, el ordenamiento de los \'angulos, el cruce por $\pi$ y las restricciones de nivel~\eqref{eq:ch3_niveles} se imponen mediante proyecciones euclidianas alternadas, cada una sobre una restricci\'on, con la separaci\'on m\'inima $\epsep$ de la Secci\'on~\ref{sec:ch3_sep} entre transiciones consecutivas del mismo sentido. De este modo los pulsos no se solapan ni aparecen transiciones directas entre $+1$ y $-1$. El ancho de un pulso, en cambio, no est\'a restringido, y un pulso puede anularse o cambiar de polaridad durante la optimizaci\'on. Las mismas proyecciones se alternan con las correcciones de Newton de la fundamental en cada muestra.
 
 Como complemento, la implementaci\'on agrega estas restricciones a la funci\'on objetivo como una barrera logar\'itmica de peso muy peque\~no, $\mu_B$, cuyo gradiente se suma a $\vr$ y cuyo Hessiano se suma a $\mW$, y acorta el paso para que consuma a lo sumo una fracci\'on $\tau_B$ de la holgura de cada restricci\'on. As\'i, dos pulsos que se acercan se frenan antes de chocar y las proyecciones act\'uan solo como salvaguarda. Como el Hessiano de una barrera logar\'itmica sobre restricciones lineales es semidefinido positivo, esta adici\'on preserva la Proposici\'on~\ref{prop:ch6_pd}.
 
