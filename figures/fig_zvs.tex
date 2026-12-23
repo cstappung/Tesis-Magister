@@ -1,55 +1,59 @@
-% Secuencia P -> O con i>0 y ZVS de S3.
-% S2 y S3 en drenador comun, como en el modulo CHB011M12GM4T: fuente de S3 en O, fuente de S2 en la salida.
-\documentclass[border=2pt]{standalone}
+% Secuencia P -> O con i>0 y ZVS de S3, con los mismos simbolos y trazos de fig_ttype_estados.
+% S2 y S3 en drenador comun: fuente de S3 en O, fuente de S2 en la salida.
+\documentclass[border=3bp]{standalone}
 \usepackage[T1]{fontenc}
 \usepackage{times}
-\usepackage{amsmath}
-\usepackage{circuitikz}
-\usetikzlibrary{arrows.meta,calc,backgrounds}
-\definecolor{camino}{HTML}{C62828}
-\definecolor{halo}{HTML}{FBE3E3}
+\usepackage[scaled=0.95]{helvet}
+\usepackage{tikz}
+\definecolor{negro}{RGB}{26,26,26}
+\definecolor{rojo}{RGB}{237,28,36}
 \begin{document}
-\begin{circuitikz}[font=\normalsize, line width=0.6pt, line cap=round, line join=round]
-\ctikzset{transistors/scale=0.95, bipoles/capacitor/height=0.5, bipoles/capacitor/width=0.16, bipoles/diode/height=0.34, bipoles/diode/width=0.28}
-\tikzset{act/.style={color=camino, line width=1.15pt}, ina/.style={color=black!75, line width=0.6pt},
-  sact/.style={text=camino}, sina/.style={text=black!80}}
-% MOSFET horizontal con su diodo aparte: #1 nombre #2 x izq. #3 fuente a la izq.(1)/der.(0) #4 estilo canal #5 estilo diodo
-\newcommand{\mosh}[5]{%
-  \ifnum#3=1
-    \draw[#4] (#2,0) node[nigfete, rotate=-90, xscale=-1, anchor=S, #4] (#1) {}; \coordinate (#1r) at (#1.D);
-    \draw[#5] (#2,0) -- ++(0,0.62) coordinate (tA) to[full diode, bipoles/length=0.9cm] (tA -| #1r) -- (#1r);
-  \else
-    \draw[#4] (#2,0) node[nigfete, rotate=90, anchor=D, #4] (#1) {}; \coordinate (#1r) at (#1.S);
-    \draw[#5] (#1r) -- ++(0,0.62) coordinate (tA) to[full diode, bipoles/length=0.9cm] (tA -| #1.D) -- (#1.D);
-  \fi
-  \fill[#5] (#1.S) circle (1.5pt) (#1.D) circle (1.5pt);}
-% #1 x #2 rama P #3 rama O #4 canal S3 #5 diodo S3 #6 canal S2 #7 estilos de S1 #8 S3 #9 S2
-\newcommand{\panel}[9]{%
-\begin{scope}[xshift=#1]
-  \draw[ina] (0,2.75) to[C] (0,0) to[C] (0,-2.75) -- (4.35,-2.75);
-  \draw[#2] (0,2.75) -- (4.35,2.75) -- (4.35,2.05) node[nigfete, bodydiode, anchor=D, #2] (S1) {} (S1.S) -- (4.35,0);
-  \draw[ina] (4.35,0) -- (4.35,-0.72) node[nigfete, bodydiode, anchor=D, ina] (S4) {} (S4.S) -- (4.35,-2.75);
-  \draw[#3] (0,0) -- (0.62,0);
-  \mosh{S3}{0.62}{1}{#4}{#5}
-  \draw[#3] (S3r) -- (2.38,0);
-  \mosh{S2}{2.38}{0}{#6}{ina}
-  \draw[#3] (S2r) -- (4.35,0);
-  \draw[act, -{Latex[length=3mm,width=2.4mm]}] (4.35,0) -- (5.6,0);
-  \node[camino, above] at (5.2,0.06) {$i$};
-  \fill[black!75] (0,0) circle (1.6pt) (0,2.75) circle (1.6pt) (0,-2.75) circle (1.6pt); \fill[camino] (4.35,0) circle (1.9pt);
-  \node[left=1pt] at (0,2.75) {P}; \node[left=1pt] at (0,0) {O}; \node[left=1pt] at (0,-2.75) {N};
-  \node[#7] at (3.36,1.78) {$S_1$}; \node[sina] at (3.12,-1.72) {$S_4$};
-  \node[#8] at ($(S3.S)!0.5!(S3.D)+(0,1.32)$) {$S_3$}; \node[#9] at ($(S2.S)!0.5!(S2.D)+(0,1.32)$) {$S_2$};
-\end{scope}}
-\panel{0cm}{act}{ina}{ina}{ina}{ina}{sact}{sina}{sina}
-\panel{7.6cm}{ina}{act}{ina}{act}{act}{sina}{sina}{sact}
-\coordinate (dio) at ($(S3.S)!0.5!(S3.D)+(0,0.62)$);
-\begin{scope}[on background layer] \fill[halo] (dio) circle (0.44); \end{scope}
-\draw[camino, line width=0.9pt] (dio) circle (0.44);
-\node[camino, anchor=east, inner sep=1pt] at ($(dio)+(-0.46,0.26)$) {$D_3$};
-\panel{15.2cm}{ina}{act}{act}{ina}{act}{sina}{sact}{sact}
-\foreach \x in {5.95, 13.55} \draw[-{Triangle[length=3.4mm,width=4.6mm]}, line width=2.6mm, camino!75, line cap=butt] (\x,1.75) -- ++(0.95,0);
-\foreach \x/\t/\d in {2.45/{(a) Estado P}/{conduce $S_1$}, 10.05/{(b) Tiempo muerto}/{$S_1$ apagado, la corriente pasa por $D_3$ y $S_2$}, 17.65/{(c) Estado O}/{$S_3$ se enciende con ZVS}}
-  {\node[font=\large\bfseries] at (\x,-3.45) {\t}; \node[font=\normalsize, text=black!80] at (\x,-3.98) {\d};}
-\end{circuitikz}
+\begin{tikzpicture}[x=1bp,y=1bp,
+  n/.style={draw=negro,line width=1.5bp}, r/.style={draw=rojo,line width=1.95bp},
+  et/.style={font=\sffamily\bfseries\fontsize{12.5}{13}\selectfont,inner sep=0pt},
+  ti/.style={font=\bfseries\fontsize{17}{18}\selectfont,text=negro,anchor=base}]
+% MOSFET en ejes locales: drenador en (0,0), fuente en (36,0), compuerta hacia y>0. #1 trazo, #2 color del canal
+\newcommand{\canal}[2]{%
+  \draw[#1,line width=1.5bp] (9,18) -- (9,9) -- (0,9) -- (0,0) (27,18) -- (27,9) -- (36,9) -- (36,0) (18,14) -- (18,9) -- (27,9);
+  \fill[#2] (14.25,11.4) -- (21.75,11.4) -- (18,18) -- cycle;
+  \draw[#1,line width=1.5bp] (6,18) -- (12.75,18) (14.6,18) -- (21.4,18) (23.25,18) -- (30,18) (6,24) -- (30,24) (18,24) -- (18,31.5);
+  \fill[#2] (0,0) circle (2bp) (36,0) circle (2bp);}
+% diodo en la linea principal, anodo en la fuente
+\newcommand{\diodo}[2]{%
+  \draw[#1] (0,0) -- (36,0); \draw[#1,line width=1.6bp] (10.5,-6.75) -- (10.5,6.75);
+  \fill[#2] (10.9,0) -- (18.9,-6.1) -- (18.9,6.1) -- cycle;}
+\newcommand{\flecha}[3]{\fill[rojo] (#1,#2) ++(#3:5.25) -- ++(#3+154.9:11.6) -- ++(#3-90:9.8) -- cycle;}
+% posiciones: rieles en y=+-96, salida en x=210, S1 y S4 y condensadores centrados en y=+-48, S3 y S2 centrados en x=105
+\tikzset{pS1/.style={shift={(210,66)},cm={0,-1,-1,0,(0,0)}}, pS4/.style={shift={(210,-30)},cm={0,-1,-1,0,(0,0)}},
+  pS3/.style={shift={(89,0)},cm={-1,0,0,-1,(0,0)}}, pS2/.style={shift={(121,0)},cm={1,0,0,-1,(0,0)}}}
+\newcommand{\base}{%
+  \draw[n] (0,54) -- (0,96) -- (210,96) -- (210,-96) -- (0,-96) -- (0,-54) (0,42) -- (0,-42) (0,0) -- (210,0);
+  \foreach \y in {54,42,-42,-54} \draw[n,line width=1.8bp] (-12.75,\y) -- (12.75,\y);
+  \foreach \p in {pS1,pS2,pS3,pS4} {\begin{scope}[\p] \diodo{n}{negro}\canal{n}{negro} \end{scope}}
+  \fill[negro] (0,0) circle (2.25bp);}
+\newcommand{\salida}{\draw[r] (210,0) -- (256,0); \flecha{234}{0}{0} \fill[rojo] (210,0) circle (2.25bp);}
+\newcommand{\etq}[4]{\node[et,text=#1,anchor=east] at (174,48) {S1}; \node[et,text=#4,anchor=east] at (174,-48) {S4};
+  \node[et,text=#3] at (71,17) {S3}; \node[et,text=#2] at (139,17) {S2};}
+% (a) estado P
+\begin{scope}
+  \base \draw[r] (0,96) -- (210,96) -- (210,66) (210,30) -- (210,0); \flecha{105}{96}{0}
+  \begin{scope}[pS1] \canal{r}{rojo} \end{scope}
+  \salida \etq{rojo}{rojo}{negro}{negro} \node[ti] at (105,117) {Estado P};
+\end{scope}
+% (b) tiempo muerto: diodo de S3 y canal de S2
+\begin{scope}[xshift=292.5bp]
+  \base \draw[r] (0,0) -- (89,0) -- (121,0) (157,0) -- (210,0); \flecha{105}{0}{0}
+  \begin{scope}[pS3] \diodo{r}{rojo} \fill[rojo] (0,0) circle (2bp) (36,0) circle (2bp); \end{scope}
+  \begin{scope}[pS2] \canal{r}{rojo} \end{scope}
+  \fill[rojo] (0,0) circle (2.25bp);
+  \salida \etq{negro}{rojo}{negro}{negro} \node[ti] at (105,117) {Tiempo muerto};
+\end{scope}
+% (c) estado O
+\begin{scope}[xshift=585bp]
+  \base \draw[r] (0,0) -- (53,0) (89,0) -- (121,0) (157,0) -- (210,0); \flecha{105}{0}{0}
+  \begin{scope}[pS3] \canal{r}{rojo} \end{scope} \begin{scope}[pS2] \canal{r}{rojo} \end{scope}
+  \fill[rojo] (0,0) circle (2.25bp);
+  \salida \etq{negro}{rojo}{rojo}{negro} \node[ti] at (105,117) {Estado O};
+\end{scope}
+\end{tikzpicture}
 \end{document}
