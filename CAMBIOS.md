@@ -302,3 +302,10 @@ Basada en la review de Zhang, Chen y Xu (IEEE TPEL, 2025) anotada por el autor.
 - **4.2.4 (nueva):** separa el modelo fuera de línea (regla de Simpson, recuperada de la primera versión del paper) del modelo en línea (primitiva exacta). Los Caps. 5 y 6 citan la expresión que corresponde.
 - **Valores del caso de estudio:** los 4.4 W pasan al Cap. 7.
 - **4.4:** se ajustó el texto para que no hable de regularidad y sea coherente con la nueva 4.2.4.
+
+## Ronda 13: pérdidas al cuadrado en el Cap. 6 (pregunta del profesor)
+- **Conducción:** se explica por qué se usa t_i². El valor absoluto se maximiza, y tratarlo de forma exacta exigiría variables enteras. El cuadrado es derivable y no las necesita.
+- **Conmutación:** se aclara que el valor absoluto permanece dentro de e_i y que el cuadrado solo atenúa su quiebre.
+- **Función objetivo:** se declara que el cuadrado es una elección, con su alternativa (signos fijos) y sus costos (condición sobre λ_u y cambio de peso relativo).
+- **Peso relativo:** "varios órdenes de magnitud" pasa a "entre seis y siete", con su causa.
+- **Separación mínima:** actúa entre transiciones del mismo sentido y no evita los pulsos de ancho nulo (Caps. 3 y 6), como en el código en tiempo real.

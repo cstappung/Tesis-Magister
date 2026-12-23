@@ -38,11 +38,11 @@ Total: 27 pendientes.
 
 - [capitulos/cap6_tiemporeal.tex:20](capitulos/cap6_tiemporeal.tex#L20) describir el modelo de estado del observador (oscilador por arm\'onico), sus matrices de covarianza y su sintonizaci\'on.
 - [capitulos/cap6_tiemporeal.tex:113](capitulos/cap6_tiemporeal.tex#L113) precisar la normalizacion de g_c,n (a diferencia de q_n, este peso no lleva el factor V_dc/2).
-- [capitulos/cap6_tiemporeal.tex:240](capitulos/cap6_tiemporeal.tex#L240) incluir el conteo de operaciones o el tiempo medido por etapa del Algoritmo 1.
-- [capitulos/cap6_tiemporeal.tex:267](capitulos/cap6_tiemporeal.tex#L267) agregar una referencia de optimizacion para las condiciones KKT y para los metodos de penalizacion adaptativa.
-- [capitulos/cap6_tiemporeal.tex:272](capitulos/cap6_tiemporeal.tex#L272) indicar el radio de la region de confianza (DG_MAX, fijado por el resto de Taylor con LIN_FRAC = 0.7).
-- [capitulos/cap6_tiemporeal.tex:281](capitulos/cap6_tiemporeal.tex#L281) indicar los umbrales y contadores usados en cada criterio.
-- [capitulos/cap6_tiemporeal.tex:282](capitulos/cap6_tiemporeal.tex#L282) cuantificar la frecuencia de reinicializaciones en operacion y la magnitud del transitorio.
+- [capitulos/cap6_tiemporeal.tex:246](capitulos/cap6_tiemporeal.tex#L246) incluir el conteo de operaciones o el tiempo medido por etapa del Algoritmo 1.
+- [capitulos/cap6_tiemporeal.tex:273](capitulos/cap6_tiemporeal.tex#L273) agregar una referencia de optimizacion para las condiciones KKT y para los metodos de penalizacion adaptativa.
+- [capitulos/cap6_tiemporeal.tex:278](capitulos/cap6_tiemporeal.tex#L278) indicar el radio de la region de confianza (DG_MAX, fijado por el resto de Taylor con LIN_FRAC = 0.7).
+- [capitulos/cap6_tiemporeal.tex:287](capitulos/cap6_tiemporeal.tex#L287) indicar los umbrales y contadores usados en cada criterio.
+- [capitulos/cap6_tiemporeal.tex:288](capitulos/cap6_tiemporeal.tex#L288) cuantificar la frecuencia de reinicializaciones en operacion y la magnitud del transitorio.
 
 ## capitulos/cap7_resultados.tex
 
