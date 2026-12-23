@@ -10,7 +10,7 @@ Escribe en DIR_SALIDA: datos.js (bloques, frases y tiempos), audio/<voz>/bNN.mp3
 e img/*.png (figuras). La app (index.html, lector.js, lector.css, vendor/) se copia
 aparte. Motores: Kokoro-82M (kokoro-onnx, mas natural) y Piper (VITS).
 """
-import argparse, glob, html, json, os, re, subprocess, tempfile, wave
+import argparse, glob, html, json, os, re, shutil, subprocess, tempfile, wave
 
 # --------------------------------------------------------------------------- LaTeX basico
 ACC = {"'": '\u0301', '`': '\u0300', '^': '\u0302', '"': '\u0308', '~': '\u0303'}
@@ -146,8 +146,10 @@ def si_en_mate(s, hablar):
             r = lambda v, u: r'\mathrm{ %s %s }' % (numero_hablado(v), unidad(u, True))
         else:
             r = lambda v, u: r'%s\,\mathrm{%s}' % (v, unidad(u, False).replace('µ', r'\mu ').replace('Ω', r'\Omega'))
-        return '$' + reemplazar_cmd(m.group(1), 'SI', 2, r) + '$'
-    return re.sub(r'\$([^$]*\\SI\{[^$]*)\$', f, s)
+        t = reemplazar_cmd(m.group(1), 'SI', 2, r)
+        t = reemplazar_cmd(t, 'ang', 1, (lambda v: r'%s \mathrm{ grados }' % numero_hablado(v)) if hablar else (lambda v: r'%s^{\circ}' % v))
+        return '$' + t + '$'
+    return re.sub(r'\$([^$]*\\(?:SI|ang)\{[^$]*)\$', f, s)
 
 
 def numero_hablado(v):
@@ -219,6 +221,7 @@ def a_html(s, lab, bib):
     s = reemplazar_cmd(s, 'todo', 1, lambda a: '<span class="todo">[PENDIENTE: %s]</span>' % a)
     s = reemplazar_cmd(s, 'SIrange', 3, lambda a, b, u: '%s–%s&nbsp;%s' % (a, b, unidad(u, False)))
     s = reemplazar_cmd(s, 'SI', 2, lambda v, u: '%s&nbsp;%s' % (v, unidad(u, False)))
+    s = reemplazar_cmd(s, 'ang', 1, lambda v: '%s°' % v.replace('-', '−'))
     s = reemplazar_cmd(s, 'citeA', 1, lambda k: '; '.join('%s (%s)' % nombre_cita(x.strip(), bib) for x in k.split(',')))
     s = reemplazar_cmd(s, 'cite', 1, lambda k: '<span class="cita">(' + '; '.join(
         '%s, %s' % nombre_cita(x.strip(), bib) for x in k.split(',')) + ')</span>')
@@ -246,6 +249,7 @@ def a_voz(s, lab, bib):
     s = re.sub(r'entre\s+\\SIrange', r'\\SIrange', s)
     s = reemplazar_cmd(s, 'SIrange', 3, lambda a, b, u: 'entre %s y %s %s' % (numero_hablado(a), numero_hablado(b), unidad(u, True)))
     s = reemplazar_cmd(s, 'SI', 2, lambda v, u: '%s %s' % (numero_hablado(v), unidad(u, True)))
+    s = reemplazar_cmd(s, 'ang', 1, lambda v: '%s grados' % numero_hablado(v).replace('-', 'menos '))
     s = reemplazar_cmd(s, 'citeA', 1, lambda k: ' y '.join(nombre_hablado(x.strip(), bib) for x in k.split(',')))
     s = re.sub(r'\s*\\cite\{[^}]*\}', '', s)
     s = reemplazar_cmd(s, 'eqref', 1, lambda k: 'la ecuación %s' % lab.get(k, ''))
@@ -402,7 +406,7 @@ PREAMBULO_TABLA = r'''\documentclass[border=5pt]{standalone}
 
 def imagen_tabla(tabular, main_tex, destino, bib=None):
     """Compila la tabla sola (sin titulo) y la deja como PNG."""
-    import tempfile, shutil
+    import tempfile
     macros = ''
     if main_tex and os.path.exists(main_tex):
         macros = '\n'.join(l for l in open(main_tex, encoding='utf8').read().split('\n')
@@ -503,6 +507,18 @@ def audio_bloque(voz, textos, destino):
 
 
 # --------------------------------------------------------------------------- principal
+def audios_previos(d, voz):
+    """{textos hablados: (mp3, tiempos, duracion)} de una salida anterior."""
+    s = open(os.path.join(d, 'datos.js'), encoding='utf8').read()
+    x = json.loads(s[s.index('{'):s.rstrip().rindex(';')])
+    v = next((v for v in x['voces'] if v['id'] == voz), None)
+    if not v:
+        return {}
+    return {tuple(([b['encabezado_voz']] if b.get('encabezado_voz') else ['']) + [p['voz'] for p in b['partes']]):
+            (os.path.join(d, 'audio', voz, b['id'] + '.mp3'), v['tiempos'][b['id']], v['duracion'][b['id']])
+            for b in x['bloques']}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--tex', required=True); ap.add_argument('--cap', type=int, required=True)
@@ -512,6 +528,7 @@ def main():
                                                     help='carpeta con voces Piper (cada una en su subcarpeta)')
     ap.add_argument('--voz', action='append', default=[], help="'piper:RUTA.onnx' o 'kokoro:CARPETA:ef_dora' (repetible)")
     ap.add_argument('--out', required=True); ap.add_argument('--sin-audio', action='store_true')
+    ap.add_argument('--reusar', help='salida anterior de este capitulo: copia el audio de los parrafos cuyo texto hablado no cambio')
     ap.add_argument('--prefijo', default='', help="prefijo de los ids de bloque, p. ej. 'C3' (para combinar capitulos)")
     a = ap.parse_args()
     lab, bib = leer_aux(a.aux), leer_bib(a.bib)
@@ -546,7 +563,7 @@ def main():
                 subprocess.run(['pdftoppm', '-png', '-r', '130', '-singlefile', src,
                                 os.path.join(a.out, 'img', base)], check=True)
             else:
-                import shutil; shutil.copy(src, os.path.join(a.out, 'img', base + '.png'))
+                shutil.copy(src, os.path.join(a.out, 'img', base + '.png'))
             b['img'] = 'img/%s.png' % base
             b['partes'][0]['voz'] = 'Figura %s. ' % b['num'].replace('.', ' punto ') + b['partes'][0]['voz']
         if b['tipo'] == 'tabla':
@@ -574,8 +591,13 @@ def main():
             nombre = voz.id
             os.makedirs(os.path.join(a.out, 'audio', nombre), exist_ok=True)
             tiempos, durs = {}, {}
+            previos = audios_previos(a.reusar, nombre) if a.reusar else {}
             for b in datos['bloques']:
                 textos = ([b['encabezado_voz']] if b['encabezado_voz'] else ['']) + [p['voz'] for p in b['partes']]
+                if tuple(textos) in previos:
+                    mp3, tiempos[b['id']], durs[b['id']] = previos[tuple(textos)]
+                    shutil.copy(mp3, os.path.join(a.out, 'audio', nombre, b['id'] + '.mp3'))
+                    continue
                 t0, dur = audio_bloque(voz, textos, os.path.join(a.out, 'audio', nombre, b['id'] + '.mp3'))
                 tiempos[b['id']] = t0[1:]; durs[b['id']] = dur
                 print(nombre, b['id'], dur, 's', flush=True)

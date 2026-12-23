@@ -86,3 +86,10 @@ Un artifact admite como máximo 512 archivos por versión, y cada llamada de pub
 entre `files` y `remove`. Con cuatro o más capítulos conviene publicar dos voces (Dora y Daniela),
 quitando la tercera de `voces` en `datos.js`. Los capítulos que no cambian no se vuelven a subir:
 basta un publish en modo patch con `datos.js`, las imágenes nuevas y el audio de los capítulos nuevos.
+
+## Actualizar un capítulo sin rehacer todo el audio
+
+`generar.py ... --reusar DIR_ANTERIOR` copia el audio de los párrafos cuyo texto hablado no cambió, aunque
+cambie su número, y sintetiza solo los nuevos. `DIR_ANTERIOR` debe ser distinto de `--out`.
+
+El autor usa solo la voz Dora (`kokoro:DIR_KOKORO:ef_dora`).
