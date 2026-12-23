@@ -48,18 +48,19 @@ def escalon(ax, tr, x1=PI, **kw):
 ANCHO = 5.93            # ancho del texto de la tesis en pulgadas, para que las letras salgan a tamano real
 AZo, ROo = '#1f4e9e', '#b8322a'    # bordes y lineas
 AZr, ROr = '#dbe6f6', '#f9dedb'    # rellenos
+G, G2 = 0.8, 0.5        # solo dos grosores: G para ejes y datos, G2 para marcas menores, cotas y grilla
 
 
 def revista():
     """Ejes al modo de MATLAB: caja cerrada, marcas menores hacia adentro, grilla fina punteada, leyenda recta."""
     plt.rcParams.update({
         'font.size': 9.5, 'axes.labelsize': 10, 'xtick.labelsize': 9.5, 'ytick.labelsize': 9.5, 'axes.titlesize': 10,
-        'axes.linewidth': 0.7, 'grid.color': '0.72', 'grid.linewidth': 0.45, 'grid.linestyle': (0, (1, 2)),
+        'axes.linewidth': G, 'lines.linewidth': G, 'grid.color': '0.72', 'grid.linewidth': G2, 'grid.linestyle': (0, (1, 2)),
         'xtick.major.size': 4.5, 'ytick.major.size': 4.5, 'xtick.minor.size': 2.3, 'ytick.minor.size': 2.3,
-        'xtick.major.width': 0.7, 'ytick.major.width': 0.7, 'xtick.minor.width': 0.5, 'ytick.minor.width': 0.5,
+        'xtick.major.width': G, 'ytick.major.width': G, 'xtick.minor.width': G2, 'ytick.minor.width': G2, 'lines.solid_joinstyle': 'miter',
         'legend.fontsize': 9, 'legend.edgecolor': 'k', 'legend.framealpha': 1, 'legend.borderpad': 0.35,
         'legend.handlelength': 1.7, 'legend.columnspacing': 1.3, 'legend.handletextpad': 0.5,
-        'patch.linewidth': 0.6, 'savefig.bbox': None})
+        'patch.linewidth': G, 'savefig.bbox': None})
 
 
 def ejes(alto, izq=0.62, der=0.13, aba=0.46, arr=0.34):
@@ -72,4 +73,4 @@ def ejes(alto, izq=0.62, der=0.13, aba=0.46, arr=0.34):
 def leyenda(ax, *a, ncol=4, **kw):
     """Leyenda sobre el eje, alineada a su borde derecho."""
     l = ax.legend(*a, ncol=ncol, loc='lower right', bbox_to_anchor=(1.0, 1.035), borderaxespad=0, **kw)
-    l.get_frame().set_linewidth(0.6); return l
+    l.get_frame().set_linewidth(G); return l
