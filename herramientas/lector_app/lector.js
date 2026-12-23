@@ -94,7 +94,7 @@
     var mig = [b.sec, b.subsec].filter(Boolean).map(function (t, i, a) { return i === a.length - 1 ? '<b>' + esc(t) + '</b>' : esc(t); }).join(' › ');
     h.push('<div class="hoja"><div class="migas">' + (mig || '<b>Capítulo ' + cn + '. ' + esc(ic.titulo) + '</b>') + '</div>');
     h.push('<article class="pagina"><div class="pnum"><span>Párrafo ' + (k0 + 1) + ' de ' + BC.length + (MULTI ? ' · capítulo ' + cn : '') +
-      (b.tipo === 'figura' ? ' · figura ' + esc(b.num) : b.tipo === 'tabla' ? ' · tabla ' + esc(b.num) : '') + '</span><span>' + duracion(b) + '</span></div>');
+      (b.tipo === 'figura' ? ' · figura ' + esc(b.num) : b.tipo === 'tabla' ? ' · ' + esc((b.rotulo || 'tabla').toLowerCase()) + ' ' + esc(b.num) : '') + '</span><span>' + duracion(b) + '</span></div>');
     var cuerpo = '<div class="texto" id="texto">' + htmlPartes(b) + '</div>';
     if (b.tipo === 'destacado') cuerpo = '<div class="destacado"><div class="tt">' + esc(b.titulo) + '</div>' + cuerpo + '</div>';
     if (b.tipo === 'figura') cuerpo = '<div class="figura"><img src="' + esc(b.img) + '" alt="Figura ' + esc(b.num) + '">' + cuerpo + '</div>';
