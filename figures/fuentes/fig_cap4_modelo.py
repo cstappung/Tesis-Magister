@@ -36,7 +36,7 @@ guardar(fig, 'fig_descomposicion')
 
 # ------------------------------------------------ dos familias de conmutacion
 fig, (a0, a1, a2) = plt.subplots(3, 1, figsize=(6.3, 5.2), sharex=True,
-                                 gridspec_kw=dict(height_ratios=[0.9, 1.05, 1.05], hspace=0.12))
+                                 gridspec_kw=dict(height_ratios=[0.9, 1.25, 0.95], hspace=0.12))
 escalon(a0, tr, color='k', lw=1.4, zorder=2)
 u = 0
 for x, du in tr:
@@ -45,19 +45,21 @@ for x, du in tr:
                 arrowprops=dict(arrowstyle='-|>', color=col, lw=2.0, mutation_scale=9, shrinkA=0, shrinkB=0))
     u += du
 a0.set_ylim(-1.45, 1.45); a0.set_yticks([-1, 0, 1]); a0.set_ylabel(r'Nivel $u$'); letra(a0, '(a)')
-E0, E1 = 0.45, 1.0                                    # escala simbolica, sin unidades
-env = E0 + E1 * np.abs(np.sin(th - phi))
+E0, E1 = 158 / 41.3 / 20, 1.0                         # E_on,0 en unidades de E_on * 20 A
 for ax, g, col, cc, l, nom, sub in ((a1, g_up, AZ, AZc, '(b)', 'Ascensos', 'on'), (a2, g_dn, RO, ROc, '(c)', 'Descensos', 'off')):
-    ax.axhspan(0, E0, color=cc, alpha=0.55, lw=0)
-    ax.plot(th, env, color='0.45', lw=1.1, ls='--')
+    e0, e1 = (E0, E1) if sub == 'on' else (0, E1 * 23.4 / 41.3)      # misma escala, pendientes de la Tabla 4.2
+    if e0: ax.axhspan(0, e0, color=cc, alpha=0.55, lw=0)
+    ax.plot(th, e0 + e1 * np.abs(np.sin(th - phi)), color='0.45', lw=1.1, ls='--')
     for x in g:
-        ax.plot([x, x], [0, E0 + E1 * abs(np.sin(x - phi))], color=col, lw=2.0, zorder=3)
-        ax.plot(x, E0 + E1 * abs(np.sin(x - phi)), 'o', color=col, ms=5, zorder=4)
+        ax.plot([x, x], [0, e0 + e1 * abs(np.sin(x - phi))], color=col, lw=2.0, zorder=3)
+        ax.plot(x, e0 + e1 * abs(np.sin(x - phi)), 'o', color=col, ms=5, zorder=4)
         a0.plot([x, x], [-1.45, 1.45], color=col, lw=0.5, ls=':', alpha=0.7, zorder=1)
-    ax.set_ylim(0, 1.95)
-    ax.set_yticks([0, E0, E0 + E1], ['$0$', r'$E_{\mathrm{%s},0}$' % sub,
-                                     r'$E_{\mathrm{%s},0}+E_{\mathrm{%s}}I_{\mathrm{cond}}$' % (sub, sub)])
-    letra(ax, l + '  %s, cada uno cuesta ' % nom + r'$E_{\mathrm{%s},0}+E_{\mathrm{%s}}\,|i|$' % (sub, sub))
+    ax.set_ylim(0, 1.95 if e0 else 1.05)
+    if e0:
+        ax.set_yticks([0, e0, e0 + e1], ['$0$', r'$E_{\mathrm{on},0}$', r'$E_{\mathrm{on},0}+E_{\mathrm{on}}I_{\mathrm{cond}}$'])
+    else:
+        ax.set_yticks([0, e1], ['$0$', r'$E_{\mathrm{off}}I_{\mathrm{cond}}$'])
+    letra(ax, l + '  %s, cada uno cuesta ' % nom + (r'$E_{\mathrm{on},0}+E_{\mathrm{on}}\,|i|$' if e0 else r'$E_{\mathrm{off}}\,|i|$'))
     ax.set_ylabel('Energía')
 a2.set_xlim(0, PI); a2.set_xticks(*TX); a2.set_xlabel(r'Ángulo $\theta$ [rad]')
 fig.align_ylabels([a0, a1, a2])

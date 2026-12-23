@@ -326,6 +326,5 @@ Basada en la review de Zhang, Chen y Xu (IEEE TPEL, 2025) anotada por el autor.
 - **Cap. 5, texto:** introducción sin pregunta ni secciones, estilo del autor, etapas en párrafos y esquema en lugar de la Tabla 5.1. Rango de M unificado en 0.83–0.91. Referencias de Julia, JuMP e Ipopt.
 - **Cap. 5, figuras:** rehechas en castellano con los ángulos reales, extraídos de la figura vectorial del paper. Nueva figura con el espectro del patrón de la tabla.
 - **TDD fuera de línea:** los ángulos de la tabla dan 4.00 %, no 5 %. Se corrigió en los Caps. 5, 6 y 7. El autor confirmó que impuso 4 % para dejar margen. También se ajustaron los Caps. 1 y 8 y se rehízo la figura del margen armónico del Cap. 7.
-- **Tabla 4.2:** los valores no se reproducen con la hoja de datos (detalle en el TODO).
 - **Lector:** los ángulos en grados (`\ang`) se muestran y se leen bien. La opción `--reusar` copia el audio de los párrafos que no cambiaron.
-- **Tabla 4.2, diagnóstico:** el autor confirmó los valores en Julia y MATLAB. La Figura 7.1 usa otra versión, en la que el factor por R_G solo afecta a las pendientes. Queda anotado en el TODO de la tabla.
+- **Tabla 4.2:** queda con las energías que indicó el autor, E_on = 0.158 + 0.0413·|i| mJ y E_off = 0.0234·|i| mJ (22 Ω, 375 V), que son las de la Figura 7.1. Se ajustaron el texto, la Figura 4.4 y P_sw,0 (0.30 W por rama).
