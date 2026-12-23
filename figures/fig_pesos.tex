@@ -1,0 +1,28 @@
+% Lazo de los pesos adaptativos.
+\documentclass[border=0.4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{amsmath,bm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{azul}{HTML}{1F4E9E}
+\definecolor{azulc}{HTML}{DBE6F6}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,font=\fontsize{9}{11}\selectfont,line width=0.8pt,
+  flecha/.style={-{Latex[length=2.2mm,width=1.7mm]}}, txt/.style={align=center,inner sep=0pt},
+  tit/.style={txt,anchor=base,font=\bfseries\fontsize{9.5}{11}\selectfont}, mat/.style={txt,font=\fontsize{10}{12}\selectfont}]
+\newcommand{\caja}[4]{\begin{scope}[xshift=#1mm]
+  \fill[azulc] (0,18.5) rectangle (33,25);
+  \node[tit] at (16.5,20.6) {#2};
+  \node[mat] at (16.5,12.7) {#3};
+  \node[txt] at (16.5,4.6) {#4};
+  \draw (0,0) rectangle (33,25) (0,18.5) -- (33,18.5);
+\end{scope}}
+\caja{0}{Espectro exacto}{$\mathbf{x}_n(\bm{\gamma})$}{del patr\'on aplicado}
+\caja{39}{Comparaci\'on}{$r_n=\dfrac{\|\mathbf{x}_n-\mathbf{x}^\star_n\|}{\rho\,\varepsilon_n}$}{$0.9\le r_n\le 4$}
+\caja{78}{Actualizaci\'on}{$\kappa_n\leftarrow\kappa_n\,r_n$}{$\kappa_{\text{m\'\i n}}\le\kappa_n\le\kappa_{\text{m\'ax}}$}
+\caja{117}{Paso GN}{$\mathbf{W}\Delta\bm{\gamma}=\mathbf{r}$}{con $\kappa_n$ en $\mathbf{Q}$}
+\foreach \x in {33,72,111} \draw[flecha] (\x,11) -- ++(6,0);
+\draw[flecha] (133.5,0) -- (133.5,-7) -- node[above=1mm,txt] {$\bm{\gamma}\leftarrow\bm{\gamma}+\Delta\bm{\gamma}$, iteraci\'on siguiente} (16.5,-7) -- (16.5,0);
+\end{tikzpicture}
+\end{document}

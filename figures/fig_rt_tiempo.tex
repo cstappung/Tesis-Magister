@@ -1,0 +1,39 @@
+% Iteraciones del optimizador en el tiempo. Reparto segun las fases 0 a 4 del codigo en tiempo real.
+\documentclass[border=0.4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{amsmath,bm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{azul}{HTML}{1F4E9E}
+\definecolor{azulc}{HTML}{DBE6F6}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,font=\fontsize{9}{11}\selectfont,line width=0.8pt,
+  flecha/.style={-{Latex[length=2.2mm,width=1.7mm]}}, txt/.style={align=center,inner sep=0pt},
+  tit/.style={txt,anchor=base,font=\bfseries\fontsize{9.5}{11}\selectfont}, mat/.style={txt,font=\fontsize{10}{12}\selectfont}]
+% (a) iteraciones
+\node[txt,anchor=base west] at (0,57.5) {(a)};
+\foreach \x/\k/\m/\l in {7/k/{k}/{k+1}, 52/{k+1}/{k+1}/{k+2}, 97/{k+2}/{k+2}/{k+3}} {
+  \fill[azulc] (\x,49.5) rectangle ++(38,6.5);
+  \node[tit] at (\x+19,51.6) {Iteraci\'on $\bm{\k}$};
+  \node[mat] at (\x+19,44.9) {linealizar en $\bm{\gamma}_{\m}$};
+  \node[mat] at (\x+19,39.6) {$\bm{\gamma}_{\l}=\bm{\gamma}_{\m}+\Delta\bm{\gamma}$};
+  \draw (\x,36) rectangle ++(38,20) (\x,49.5) -- ++(38,0);}
+\foreach \x in {45,90,135} \draw[flecha] (\x,45) -- ++(7,0);
+\node at (146,45) {$\cdots$};
+% zoom
+\draw[black!45,line width=0.5pt] (52,36) -- (7,29.5) (90,36) -- (149.6,29.5);
+% (b) reparto de una iteracion
+\node[txt,anchor=base west] at (0,25.6) {(b)};
+\fill[azulc] (7,23) rectangle (149.6,29.5);
+\foreach \j in {1,...,5} \node[tit] at ({7+28.52*(\j-0.5)},25.2) {Per\'iodo \j};
+\node[txt] at (21.26,15.8) {espectro exacto,\\pesos y $\mathbf{r}$};
+\node[txt] at (64.04,15.8) {construir $\mathbf{W}$};
+\node[txt] at (106.82,15.8) {terminar $\mathbf{W}$\\e iniciar su\\factorizaci\'on};
+\node[txt] at (135.34,15.8) {resolver y\\limitar $\Delta\bm{\gamma}$};
+\node[txt] at (78.3,5.1) {en cada per\'iodo de control, corregir la fundamental y aplicar el patr\'on vigente};
+\draw (7,2) rectangle (149.6,29.5) (7,23) -- (149.6,23) (7,8.4) -- (149.6,8.4);
+\foreach \x in {35.52,92.56,121.08} \draw (\x,8.4) -- (\x,29.5);
+\draw (64.04,23) -- (64.04,29.5);
+\end{tikzpicture}
+\end{document}
