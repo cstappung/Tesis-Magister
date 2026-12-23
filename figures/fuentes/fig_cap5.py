@@ -64,17 +64,17 @@ lim = lambda n: 4 if n < 11 else 2 if n < 17 else 1.5 if n < 23 else 0.6 if n < 
 tdd = np.sqrt((sp ** 2).sum()); print('TDD %.3f %%' % tdd, dict(zip(ns.tolist(), np.round(sp, 2).tolist())))
 act = np.array([s > 0.985 * lim(n) for s, n in zip(sp, ns)]); print('en el limite:', ns[act])
 fig, ax = ejes(2.55)
-bl = [2, 11, 17, 23, 35, 50]; hl = [4, 2, 1.5, 0.6, 0.3]
+bl = [2, 10.5, 16.5, 22.5, 34.5, 50]; hl = [4, 2, 1.5, 0.6, 0.3]
 xs, ys = [], []
 for a, b, h in zip(bl[:-1], bl[1:], hl): xs += [a, b]; ys += [h, h]
 ax.fill_between(xs, 0, ys, color='0.945', lw=0, zorder=0); ax.plot(xs, ys, color='k', lw=G, zorder=5)
-for m, c, r in ((~act, AZo, '#5b86cf'), (act, ROo, '#dd6a60')): ax.bar(ns[m], sp[m], width=0.95, fc=r, ec=c, lw=G, zorder=3)
+for m, c in ((~act, AZo), (act, ROo)): ax.bar(ns[m], sp[m], width=0.32, fc=c, ec='none', zorder=3)
 ax.set_xlim(2, 50); ax.set_ylim(0, 4.5); ax.set_xticks(ns); ax.set_yticks(range(5)); ax.yaxis.set_minor_locator(MultipleLocator(0.25))
 ax.tick_params(axis='x', top=False, labelsize=9); ax.grid(axis='x', visible=False)
 ax.set_xlabel('Orden armónico $n$'); ax.set_ylabel(r'$I_n$ [\% de $I_{\mathrm{nom}}$]'.replace('\\%', '%'))
 ax.text(49, 3.5, r'$I_{\mathrm{TDD}}=4.0\,$%', ha='right', va='center')
-leyenda(ax, [Line2D([], [], color='k', lw=G), Patch(fc='#5b86cf', ec=AZo), Patch(fc='#dd6a60', ec=ROo)],
-        ['límite de IEEE 519', 'bajo el límite', 'en el límite'])
+leyenda(ax, [Line2D([], [], color='k', lw=G), Patch(fc=AZo, ec='none'), Patch(fc=ROo, ec='none')],
+        ['límite de IEEE 519', 'bajo el límite', 'en el límite'], handlelength=1.4)
 guardar(fig, 'fig_lut_espectro')
 
 # ------------------------------------------------ mapas para todos los phi

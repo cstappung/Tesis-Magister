@@ -334,3 +334,17 @@ Basada en la review de Zhang, Chen y Xu (IEEE TPEL, 2025) anotada por el autor.
 - **Figura 5.1:** rediseñada. Cada etapa muestra su objetivo, su punto de partida y su resultado, y la tabla se dibuja con sus nodos (9 valores de M por 25 de φ). Los tiempos por arranque y por patrón pasan al texto.
 - **Grosor de las líneas (Cap. 5):** solo dos grosores en todas las gráficas, uno para ejes y datos y otro para marcas menores, cotas y grilla. El límite de IEEE 519 va sobre las barras. Puntos más pequeños en la Figura 5.5.
 - **Lector:** las figuras y tablas se convierten con `pdftocairo` a 260 ppp. El método anterior ajustaba las líneas a píxeles enteros y les cambiaba el grosor.
+
+## Ronda 16: comentarios al Cap. 5 y revisión del Cap. 6
+- **Cap. 5:**
+  - La continuidad de la tabla queda resumida al final de 5.1.2. La tabla resultante y la frase sobre los 440 arranques se integran en 5.2.1.
+  - Nuevos títulos: "Cálculo de la tabla de patrones" y "Solución en tres etapas".
+  - Citas verificadas: Julia (SIAM Review, 2017) e Ipopt (Mathematical Programming, 2006) son reales. Se quitó JuMP, porque no consta que se haya usado.
+  - Espectro con barras delgadas, y escalones del límite entre órdenes.
+- **Cap. 6, texto:** reescrito en el estilo del autor. Introducción sin secciones ni resultados del Cap. 7, títulos más concretos y frases más cortas.
+- **Cap. 6, datos tomados del código en tiempo real:**
+  - Radio de la región de confianza: 0.0075 rad dentro de norma y 0.05 rad fuera.
+  - Criterios de reinicialización: histéresis de 10 %, 16 períodos de control y 100 iteraciones sin mejorar un 5 %.
+  - La semilla alterna con las dos celdas siguientes en φ, no con las adyacentes.
+  - El peso del rizado lleva el factor V_dc/2, que faltaba.
+- **Cap. 6, figuras:** 6.1 (iteraciones y reparto en cinco períodos) y 6.3 (pesos) rehechas. Nueva 6.2 con el efecto del cuadrado en las pérdidas.

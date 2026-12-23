@@ -28,17 +28,12 @@ donde $\Pcond$ y $\Psw$ son~\eqref{eq:ch4_pcond}, evaluada con~\eqref{eq:ch4_sim
 
 \subsection{Significado de cada restricci\'on}
 
-Las igualdades~\eqref{eq:ch5_fund} fijan la amplitud y la fase de la fundamental. Las desigualdades~\eqref{eq:ch5_nmax}--\eqref{eq:ch5_nmin} mantienen el patr\'on dentro de los tres niveles del convertidor, y~\eqref{eq:ch5_ord1}--\eqref{eq:ch5_ord2} ordenan los \'angulos por semiciclo virtual. Son las restricciones lineales del Cap\'itulo~\ref{ch3}, que evitan el uso de variables enteras.
+Las igualdades~\eqref{eq:ch5_fund} fijan la amplitud y la fase de la fundamental. Las desigualdades~\eqref{eq:ch5_nmax}--\eqref{eq:ch5_nmin} mantienen el patr\'on dentro de los tres niveles del convertidor, y~\eqref{eq:ch5_ord1}--\eqref{eq:ch5_ord2} ordenan los \'angulos por semiciclo virtual.
 
 IEEE~519 se impone en sus dos formas, el l\'imite global sobre la TDD~\eqref{eq:ch5_tdd} y los l\'imites individuales~\eqref{eq:ch5_ind}, ambos para $I_{\mathrm{sc}}/I_L<20$. Ninguna basta por s\'i sola. Un patr\'on puede tener una TDD baja y concentrar su contenido en un arm\'onico de orden alto, cuyo l\'imite es muy estricto. A la inversa, un patr\'on con todos sus arm\'onicos en el l\'imite individual tendr\'ia una TDD de 6.8\%, mayor que el 5\% que permite la norma. En el dise\~no de la tabla se impuso $\ITDD^{\max}=4\%$, para dejar margen respecto de ese valor.
 
 La \'ultima restricci\'on,~\eqref{eq:ch5_cont}, limita a $\Delta\gamma_{\max}$ el cambio de cada \'angulo entre \'indices de modulaci\'on consecutivos de la tabla, separados por $\Delta M=0.01$. % TODO: indicar el valor de Delta gamma_max (no se reporta en el paper).
-
-\subsection{Continuidad de la tabla}\label{sec:ch5_continuidad}
-
-Un peque\~no cambio de $M$ puede hacer que el \textit{solver} pase a un m\'inimo local distinto, con \'angulos muy diferentes. Si la tabla contuviera ese salto, el convertidor lo aplicar\'ia al pasar de un nodo a otro y producir\'ia un transitorio de corriente que el controlador $dq$ no alcanza a compensar. Por eso la continuidad se exige dentro de la propia optimizaci\'on, en lugar de corregir la tabla despu\'es.
-
-A lo largo de $\varphi$ no se exige continuidad. Este \'angulo depende de las referencias de potencia y cambia con menos frecuencia que $M$, que sigue la acci\'on continua del controlador de corriente. Los cambios de $\varphi$ se manejan en tiempo real con la reinicializaci\'on que se describe en el Cap\'itulo~\ref{ch6}.
+Sin ella, un peque\~no cambio de $M$ puede llevar al \textit{solver} a un m\'inimo local distinto, y ese salto de los \'angulos producir\'ia un transitorio de corriente que el controlador $dq$ no alcanza a compensar. A lo largo de $\varphi$ no se exige continuidad, porque este \'angulo depende de las referencias de potencia y cambia con menos frecuencia que $M$.
 
 \subsection{Car\'acter del problema}
 
@@ -47,12 +42,12 @@ Un OPP cl\'asico minimiza la distorsi\'on. Aqu\'i la distorsi\'on es una restric
 El problema es no convexo, porque los coeficientes de Fourier son sumas de senos y cosenos de los \'angulos, y tiene por ello numerosos m\'inimos locales. La soluci\'on que se encuentra depende del punto de partida, y el procedimiento que sigue est\'a pensado para enfrentar esa dificultad.
 
 %------------------------------------------------------------------------------
-\section{Procedimiento de soluci\'on}\label{sec:ch5_solucion}
+\section{C\'alculo de la tabla de patrones}\label{sec:ch5_solucion}
 %------------------------------------------------------------------------------
 
-\subsection{Herramientas y etapas}
+\subsection{Soluci\'on en tres etapas}
 
-El problema~\eqref{eq:ch5_nlp} se implement\'o en Julia \cite{Bezanson2017Julia} con el lenguaje de modelado JuMP \cite{Dunning2017JuMP} y se resolvi\'o con Ipopt \cite{Wachter2006Ipopt}, un \textit{solver} local de punto interior. Como la formulaci\'on es continua, no se necesita un \textit{solver} mixto entero ni uno de optimizaci\'on global. El procedimiento tiene tres etapas, que se resumen en la Figura~\ref{fig:ch5_etapas} y usan el mismo \textit{solver}.
+El problema~\eqref{eq:ch5_nlp} se implement\'o en Julia \cite{Bezanson2017Julia} y se resolvi\'o con Ipopt \cite{Wachter2006Ipopt}, un \textit{solver} local de punto interior. Como la formulaci\'on es continua, no se necesita un \textit{solver} mixto entero ni uno de optimizaci\'on global. El procedimiento tiene tres etapas, que se resumen en la Figura~\ref{fig:ch5_etapas} y usan el mismo \textit{solver}.
 
 \begin{figure}[tb]
   \centering
@@ -61,13 +56,9 @@ El problema~\eqref{eq:ch5_nlp} se implement\'o en Julia \cite{Bezanson2017Julia}
   \label{fig:ch5_etapas}
 \end{figure}
 
-La primera etapa busca patrones factibles. Se generaron 1000 conjuntos aleatorios de \'angulos y cada uno se optimiz\'o para obtener la m\'inima TDD, con lo que 440 llegaron a un patr\'on que cumple todos los l\'imites. Cada arranque toma \SI{3.4}{\second}. La segunda etapa toma esos patrones y los vuelve a optimizar, ahora con las p\'erdidas totales~\eqref{eq:ch4_ptot} como objetivo, lo que toma \SI{3.8}{\second} por patr\'on. La tercera recorre la tabla a partir del mejor patr\'on. Cada \'indice de modulaci\'on parte de la soluci\'on del anterior, con la restricci\'on de continuidad~\eqref{eq:ch5_cont} activa.
+La primera etapa busca patrones factibles. Se generaron 1000 conjuntos aleatorios de \'angulos y cada uno se optimiz\'o para obtener la m\'inima TDD, con lo que 440 llegaron a un patr\'on que cumple todos los l\'imites. Que sean menos de la mitad indica que la regi\'on factible es estrecha cuando se imponen todos los l\'imites de la norma, y justifica partir de muchos puntos. Cada arranque toma \SI{3.4}{\second}. La segunda etapa toma esos patrones y los vuelve a optimizar, ahora con las p\'erdidas totales~\eqref{eq:ch4_ptot} como objetivo, lo que toma \SI{3.8}{\second} por patr\'on. La tercera recorre la tabla a partir del mejor patr\'on. Cada \'indice de modulaci\'on parte de la soluci\'on del anterior, con la restricci\'on de continuidad~\eqref{eq:ch5_cont} activa.
 
-Que menos de la mitad de los arranques llegue a un patr\'on factible indica que la regi\'on factible es estrecha cuando se imponen todos los l\'imites de la norma, y justifica partir de muchos puntos.
-
-\subsection{Tabla resultante}
-
-La tabla cubre nueve \'indices de modulaci\'on, de 0.83 a 0.91, y 25 valores de $\varphi$, de \ang{-180} a \ang{180}. Este rango de $M$ rodea el punto de operaci\'on de la aplicaci\'on y puede ampliarse con el mismo procedimiento. Con 20 procesos en paralelo, calcular la tabla completa toma alrededor de 45 minutos.
+La tabla resultante cubre nueve \'indices de modulaci\'on, de 0.83 a 0.91, y 25 valores de $\varphi$, de \ang{-180} a \ang{180}. Este rango de $M$ rodea el punto de operaci\'on de la aplicaci\'on y puede ampliarse con el mismo procedimiento. Con 20 procesos en paralelo, calcular la tabla completa toma alrededor de 45 minutos.
 
 \subsection{Elecci\'on del n\'umero de pulsos}
 
@@ -92,7 +83,7 @@ La Figura~\ref{fig:ch5_patron87} muestra el patr\'on de la tabla para $M=0.87$ y
 
 En torno al m\'aximo de la corriente el patr\'on permanece en un mismo nivel durante \ang{63} sin conmutar. En ese intervalo conduce un \'unico dispositivo, lo que reduce la conducci\'on, y se evitan las conmutaciones m\'as costosas. Las conmutaciones se concentran, en cambio, donde la corriente es menor.
 
-La Figura~\ref{fig:ch5_mapas} muestra que esto se repite para todos los valores de $\varphi$. Las zonas con m\'as conmutaciones siguen a los cruces por cero de la corriente, y las zonas sin conmutaciones, a sus m\'aximos. Los patrones de $\varphi$ y $\varphi+\ang{180}$ son iguales, porque las p\'erdidas del modelo no cambian al invertir la corriente. El \textit{solver} no recibi\'o ninguna indicaci\'on sobre d\'onde ubicar las conmutaciones. Su distribuci\'on es consecuencia del modelo de p\'erdidas y de las restricciones arm\'onicas.
+La Figura~\ref{fig:ch5_mapas} muestra que esto se repite para todos los valores de $\varphi$. Las zonas con m\'as conmutaciones siguen a los cruces por cero de la corriente, y las zonas sin conmutaciones, a sus m\'aximos. El \textit{solver} no recibi\'o ninguna indicaci\'on sobre d\'onde ubicar las conmutaciones. Su distribuci\'on es consecuencia del modelo de p\'erdidas y de las restricciones arm\'onicas.
 
 \begin{figure}[tb]
   \centering
