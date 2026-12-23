@@ -339,7 +339,7 @@ Basada en la review de Zhang, Chen y Xu (IEEE TPEL, 2025) anotada por el autor.
 - **Cap. 5:**
   - La continuidad de la tabla queda resumida al final de 5.1.2. La tabla resultante y la frase sobre los 440 arranques se integran en 5.2.1.
   - Nuevos títulos: "Cálculo de la tabla de patrones" y "Solución en tres etapas".
-  - Citas verificadas: Julia (SIAM Review, 2017) e Ipopt (Mathematical Programming, 2006) son reales. Se quitó JuMP, porque no consta que se haya usado.
+  - Citas verificadas: Julia (SIAM Review, 2017) e Ipopt (Mathematical Programming, 2006) son reales, igual que JuMP (SIAM Review, 2017), que el autor confirmó haber usado.
   - Espectro con barras delgadas, y escalones del límite entre órdenes.
 - **Cap. 6, texto:** reescrito en el estilo del autor. Introducción sin secciones ni resultados del Cap. 7, títulos más concretos y frases más cortas.
 - **Cap. 6, datos tomados del código en tiempo real:**
