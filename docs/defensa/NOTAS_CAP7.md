@@ -2,12 +2,18 @@
 
 Material que se sacó de la tesis para simplificarla, y preguntas probables. No se compila con el documento.
 
-## Si la TDD baja de 4 % a cerca de 1.5 % sin costo, ¿para qué sirve el margen de TDD?
+## Si la TDD baja de 4 % a cerca de 1.5 % casi sin costo, ¿para qué sirve el margen de TDD?
 
 - Lo que ocupa el RT-OPP no es la TDD, sino los **límites individuales**. Entre los órdenes 23 y 49 sus armónicos llegan al 90 % del límite, y los de PWM quedan muy por debajo.
 - Una portadora concentra su contenido en bandas laterales. Para cumplir debe llevarlas sobre el orden 50, y eso fija su frecuencia.
 - El patrón optimizado reparte el contenido entre los armónicos según lo que permite cada límite. Por eso cumple con 1900 Hz equivalentes en lugar de 2850 Hz.
 - Se sacó la figura "El margen armónico como recurso" porque mostraba al OPP de 4 % y al RT-OPP de 1.5 % con las mismas pérdidas, y llevaba directo a esta pregunta.
+
+## ¿Por qué las pérdidas son mayores con I_q positivo?
+
+- El condensador de 46 µF consume ω·C·V = 314 · 46 µF · 327 V ≈ 4.7 A de corriente reactiva.
+- El convertidor conduce la suma de esa corriente y la de red. En (10, 10) conduce unos 17.8 A, y en (10, −10) unos 11.3 A.
+- Ordenados por esa corriente, los ocho puntos dan pérdidas del modelo siempre crecientes en el RT-OPP: de 2.4 W con 5.3 A a 12.7 W con 20.5 A.
 
 ## ¿Se pueden medir ahorros de 0.5 W con potencias de varios kilowatts?
 
@@ -38,6 +44,7 @@ Es la pregunta más delicada del capítulo y **falta una respuesta con datos**.
 
 ## ¿De dónde salen las figuras?
 
-- Los mapas de pérdidas se redibujaron con los polígonos de los SVG del paper, sin recalcular nada.
-- La TDD y los espectros se midieron sobre las imágenes del paper. Las TDD que resultan de esos espectros coinciden con las publicadas: 1.54, 1.21 y 0.88 % en simulación, y 29.5 y 3.9 % en el ensayo.
-- En las mediciones, el paper dibuja con línea punteada la copia simétrica en I_d < 0. Aquí se dejan solo los ocho puntos medidos.
+- Los mapas de la Fig. 7.4 se redibujaron con los polígonos del SVG del paper, sin recalcular nada.
+- Las Figs. 7.5 y 7.6 usan los paneles originales del paper, solo con los rótulos en castellano.
+- La TDD y los espectros se midieron en píxeles sobre las imágenes del paper. Las TDD que resultan de esos espectros coinciden con las publicadas: 1.54, 1.21 y 0.88 % en simulación, y 29.5 y 3.9 % en el ensayo.
+- Los puntos con I_d < 0 son un reflejo de los medidos, no mediciones.
