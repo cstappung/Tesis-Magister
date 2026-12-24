@@ -1,0 +1,43 @@
+# Notas para la defensa: Capítulo 7
+
+Material que se sacó de la tesis para simplificarla, y preguntas probables. No se compila con el documento.
+
+## Si la TDD baja de 4 % a cerca de 1.5 % sin costo, ¿para qué sirve el margen de TDD?
+
+- Lo que ocupa el RT-OPP no es la TDD, sino los **límites individuales**. Entre los órdenes 23 y 49 sus armónicos llegan al 90 % del límite, y los de PWM quedan muy por debajo.
+- Una portadora concentra su contenido en bandas laterales. Para cumplir debe llevarlas sobre el orden 50, y eso fija su frecuencia.
+- El patrón optimizado reparte el contenido entre los armónicos según lo que permite cada límite. Por eso cumple con 1900 Hz equivalentes en lugar de 2850 Hz.
+- Se sacó la figura "El margen armónico como recurso" porque mostraba al OPP de 4 % y al RT-OPP de 1.5 % con las mismas pérdidas, y llevaba directo a esta pregunta.
+
+## ¿Se pueden medir ahorros de 0.5 W con potencias de varios kilowatts?
+
+Es la pregunta más delicada del capítulo y **falta una respuesta con datos**.
+
+- La pérdida es la resta de dos potencias grandes. En el punto nominal, 15.6 W sobre 9.8 kW son un 0.16 %. Un error de lectura de 0.02 % en una sola de las potencias ya equivale a unos 2 W.
+- A favor: las modulaciones se comparan con el mismo equipo y en el mismo punto, por lo que un error sistemático afecta a todas por igual y se cancela en gran parte en la diferencia.
+- Por preparar: la exactitud del PW6001 en los rangos usados, la cantidad de repeticiones y su dispersión, y el orden en que se midieron las modulaciones.
+- Los ahorros más pequeños respecto de PWM son 0.4 W en (7.1, −7.1), 0.5 W en (0, −10) y 0.8 W en (10, −10).
+
+## ¿El rizado explica realmente la diferencia con el modelo?
+
+- Estimación simple para la conducción en el punto nominal: 3·R·I_rizado², con R = 11 mΩ si conduce un dispositivo y 22 mΩ si conducen dos.
+  - RT-OPP, 5.66 A: entre 1.1 y 2.1 W.
+  - PWM, 3.00 A: entre 0.3 y 0.6 W.
+- La diferencia entre ambos es de 0.8 a 1.5 W, frente a los 1.9 W que separan en promedio sus desviaciones. El resto correspondería a la mayor corriente en los instantes de conmutación.
+- La razón entre ambos rizados está entre 1.6 y 2.3 en todo el rango.
+
+## En el segundo ensayo, ¿el quinto armónico queda dentro de norma?
+
+- La corriente baja de 3.90 a 1.43 A. Respecto de I_nom = 20 A es un 7.2 %, y el límite es 4 % (0.8 A).
+- Hay que revisar el dato: si 1.43 A es valor máximo o eficaz, si el ensayo se registró en régimen y con qué pesos.
+- En el ensayo principal (Fig. 7.8) sí se cumple. El quinto queda cerca de 2.0 % y el séptimo cerca de 2.7 %.
+
+## ¿Cuánto aporta el término que no depende de la corriente?
+
+- P_sw,0 suma 0.9 W en las tres fases. Es parte de los cerca de 3 W de conmutación del RT-OPP, y explica en parte que casi no cambien con la corriente.
+
+## ¿De dónde salen las figuras?
+
+- Los mapas de pérdidas se redibujaron con los polígonos de los SVG del paper, sin recalcular nada.
+- La TDD y los espectros se midieron sobre las imágenes del paper. Las TDD que resultan de esos espectros coinciden con las publicadas: 1.54, 1.21 y 0.88 % en simulación, y 29.5 y 3.9 % en el ensayo.
+- En las mediciones, el paper dibuja con línea punteada la copia simétrica en I_d < 0. Aquí se dejan solo los ocho puntos medidos.

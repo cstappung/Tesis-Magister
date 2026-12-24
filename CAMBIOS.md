@@ -359,3 +359,11 @@ Basada en la review de Zhang, Chen y Xu (IEEE TPEL, 2025) anotada por el autor.
 - **Anexo A:** queda solo con los coeficientes de Fourier. Se ajustaron los Caps. 7 y 8 y las abreviaturas.
 - **Notas para la defensa:** todo lo retirado se conserva en `docs/defensa/NOTAS_CAP6.md`.
 - **Cap. 8:** se quita la mención a la ponderación de la conmutación en línea, en la tabla de aportes, en las limitaciones y en el trabajo futuro. La respuesta queda en las notas para la defensa.
+
+## Ronda 18: revisión del Cap. 7
+- **Texto:** reescrito en el estilo del autor y más corto. Quedan ocho secciones, sin referencias en la introducción y sin repetir en tablas lo que dice el texto.
+- **Cumplimiento armónico:** la explicación se basa ahora en los límites individuales, que el RT-OPP ocupa hasta cerca del 90 %, y no en el margen de TDD.
+- **Figuras:** todas rehechas en castellano, con H6-GDPWM y al ancho del texto. Los mapas de pérdidas salen de los SVG del paper, y la TDD y los espectros se midieron sobre sus imágenes. Las ondas del ensayo de compensación son las originales, con ejes nuevos.
+- **Se retiran:** las tablas de estrategias y de compensación, y las figuras de desviación promedio, ahorro por punto y margen armónico. La comparación punto a punto entre modelo y medición pasa del Anexo B al Cap. 7.
+- **Cap. 2:** la Figura 2.3 usa el mismo espectro redibujado.
+- **Notas para la defensa:** `docs/defensa/NOTAS_CAP7.md`.

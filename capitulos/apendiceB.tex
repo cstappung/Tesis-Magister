@@ -2,11 +2,11 @@
 % ANEXO B - RESULTADOS POR PUNTO DE OPERACION
 % ============================================================================
 
-Este anexo re\'une los resultados de p\'erdidas en cada uno de los ocho puntos de operaci\'on ensayados, que el Cap\'itulo~\ref{ch7} resume mediante valores medios. Los valores se leyeron de los r\'otulos de las figuras de modelo y medici\'on (Figuras~\ref{fig:ch7_med_gdpwm} y~\ref{fig:ch7_med_pwm}), y sus promedios reproducen los de la Tabla~\ref{tab:ch7_resumen}.
+La Tabla~\ref{tab:ch7_puntos} detalla las p\'erdidas del modelo y las medidas en los ocho puntos de operaci\'on ensayados.
 
 \begin{table}[tb]
   \centering
-  \caption[P\'erdidas totales en los ocho puntos ensayados]{P\'erdidas totales modeladas (Mod.) y medidas (Med.) en los ocho puntos ensayados, y reducci\'on lograda por el RT-OPP. Valores le\'idos de los r\'otulos de las figuras de modelo y medici\'on; el punto $(7.1,\,\pm7.1)$ corresponde a \SI{10}{\ampere} a $\pm$\ang{45}.}
+  \caption[P\'erdidas totales en los ocho puntos ensayados]{P\'erdidas totales del modelo (Mod.) y medidas (Med.) en los ocho puntos ensayados, y reducci\'on lograda por el RT-OPP.}
   \label{tab:ch7_puntos}
   \scriptsize
   \setlength{\tabcolsep}{3.5pt}
@@ -14,7 +14,7 @@ Este anexo re\'une los resultados de p\'erdidas en cada uno de los ocho puntos d
     \toprule
     & & \multicolumn{6}{c}{$\Ptot$ [W]} & \multicolumn{4}{c}{Reducci\'on del RT-OPP [\%]} \\
     \cmidrule(lr){3-8}\cmidrule(lr){9-12}
-    & & \multicolumn{2}{c}{RT-OPP} & \multicolumn{2}{c}{PWM} & \multicolumn{2}{c}{H6-GDPWM} & \multicolumn{2}{c}{vs.\ PWM} & \multicolumn{2}{c}{vs.\ H6-GDPWM} \\
+    & & \multicolumn{2}{c}{RT-OPP} & \multicolumn{2}{c}{PWM} & \multicolumn{2}{c}{H6-GDPWM} & \multicolumn{2}{c}{respecto de PWM} & \multicolumn{2}{c}{respecto de H6-GDPWM} \\
     \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}
     $I_d$ [A] & $I_q$ [A] & Mod. & Med. & Mod. & Med. & Mod. & Med. & Mod. & Med. & Mod. & Med. \\
     \midrule
@@ -31,12 +31,3 @@ Este anexo re\'une los resultados de p\'erdidas en cada uno de los ocho puntos d
     \bottomrule
   \end{tabular}
 \end{table}
-
-La Figura~\ref{fig:ch7_modelo_medicion} compara, punto a punto, las p\'erdidas modeladas y medidas de la Tabla~\ref{tab:ch7_puntos}. Los puntos de cada estrategia se agrupan en torno a una recta paralela a $y=x$, desplazada en su desviaci\'on media, lo que respalda la descripci\'on de la desviaci\'on como aproximadamente constante por estrategia; la dispersi\'on en torno a esa recta es mayor para el RT-OPP y H6-GDPWM que para PWM.
-
-\begin{figure}[tb]
-  \centering
-  \includegraphics[width=0.62\textwidth]{figures/fig_modelo_medicion.pdf}
-  \caption[P\'erdidas modeladas frente a medidas por punto de operaci\'on]{P\'erdidas totales modeladas frente a medidas en los ocho puntos ensayados (Tabla~\ref{tab:ch7_puntos}). La l\'inea punteada es $y=x$; las l\'ineas segmentadas est\'an desplazadas en la desviaci\'on media de cada estrategia, indicada en la leyenda.}
-  \label{fig:ch7_modelo_medicion}
-\end{figure}
