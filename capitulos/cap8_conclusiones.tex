@@ -43,7 +43,7 @@ Una segunda lecci\'on se refiere a la formulaci\'on. La eliminaci\'on completa d
     \midrule
     Formulaci\'on continua del OPP multipolar & Tabla completa con un \textit{solver} local en $\approx$\SI{45}{\minute}; 440 de 1000 arranques factibles (Secci\'on~\ref{sec:ch5_solucion}) & Sin garant\'ia de optimalidad global; tabla discontinua en $\varphi$ \\
     Modelo anal\'itico de p\'erdidas del T-Type SiC & Identifica al RT-OPP como la estrategia de menores p\'erdidas en los ocho puntos (Tabla~\ref{tab:ch7_puntos}) & Ignora el rizado; energ\'ias de hoja de datos; desviaciones de 1.5 a \SI{7.0}{\watt} \\
-    Optimizador en tiempo real & Soluci\'on \'unica del problema local (Secci\'on~\ref{sec:ch6_condicion}); TDD a un tercio del l\'imite con menos de 0.4\% de cambio en p\'erdidas; TDD de 29.5 a 3.9\% en $\approx$1 per\'iodo (Secci\'on~\ref{sec:ch7_rt}) & Conmutaci\'on subponderada en l\'inea; tiempo de ejecuci\'on no reportado \\
+    Optimizador en tiempo real & Soluci\'on \'unica del problema local (Secci\'on~\ref{sec:ch6_condicion}); TDD a un tercio del l\'imite con menos de 0.4\% de cambio en p\'erdidas; TDD de 29.5 a 3.9\% en $\approx$1 per\'iodo (Secci\'on~\ref{sec:ch7_rt}) & Tiempo de ejecuci\'on por etapa no reportado \\
     Validaci\'on experimental & Reducciones medidas medias de 42\% y 11\%; 6.3\% menos p\'erdidas al compensar (Secciones~\ref{sec:ch7_medicion} y~\ref{sec:ch7_compensacion}) & Prototipo de laboratorio de \SI{10}{\kilo\watt}; ocho puntos de operaci\'on \\
     \bottomrule
   \end{tabular}
@@ -79,7 +79,6 @@ Las principales limitaciones del trabajo son las siguientes.
   \item El modelo de p\'erdidas supone corriente sinusoidal y, por lo tanto, ignora el rizado, que es la causa principal de las diferencias entre las reducciones modeladas y medidas respecto de PWM.
   \item Las energ\'ias de conmutaci\'on provienen de la hoja de datos y no de ensayos sobre el prototipo; son poco representativas a corrientes bajas.
   \item El problema fuera de l\'inea no restringe el rizado del lado del convertidor; el optimizador en l\'inea solo evita que crezca.
-  \item En la etapa en tiempo real, el t\'ermino de conmutaci\'on queda ponderado muy por debajo de su participaci\'on real en las p\'erdidas, de modo que esa etapa minimiza principalmente la conducci\'on.
   \item La tabla no es continua respecto de $\varphi$; los cambios de celda se resuelven por reinicializaci\'on, que introduce un transitorio.
   \item No se reportan el tiempo de ejecuci\'on del optimizador en el OP4510 ni el comportamiento ante cambios del punto de operaci\'on (escalones de potencia, cambios de celda de $\varphi$).
   \item El observador estima los arm\'onicos de red solo hasta el orden 13; la distorsi\'on de fondo de orden superior no se compensa.
@@ -96,7 +95,6 @@ Las limitaciones anteriores sugieren directamente las siguientes l\'ineas de con
   \item \textbf{Caracterizaci\'on de las energ\'ias de conmutaci\'on.} Medir las energ\'ias de encendido y apagado del m\'odulo mediante ensayos de doble pulso, en particular a corrientes bajas, para confirmar la explicaci\'on de la mayor desviaci\'on observada en H6-GDPWM y mejorar la precisi\'on absoluta del modelo.
   \item \textbf{Rizado en el modelo de p\'erdidas.} Incluir el rizado de corriente en el modelo de p\'erdidas, de modo que el optimizador lo considere al ubicar las conmutaciones.
   \item \textbf{Rizado en el problema fuera de l\'inea.} Restringir el rizado del lado del convertidor en el problema~\eqref{eq:ch5_nlp}, no solo en la etapa en l\'inea, para cerrar la brecha con PWM observada en las mediciones.
-  \item \textbf{Ponderaci\'on de la conmutaci\'on en l\'inea.} Reformular los t\'erminos de p\'erdidas del problema local para que preserven el peso relativo de conducci\'on y conmutaci\'on, sin perder la estructura de m\'inimos cuadrados.
   \item \textbf{Caracterizaci\'on din\'amica.} Medir la respuesta del esquema ante escalones de potencia y cambios de celda de $\varphi$, incluida la magnitud del transitorio que introduce una reinicializaci\'on.
   \item \textbf{Asignaci\'on de energ\'ias seg\'un el signo de la corriente.} Asignar las energ\'ias de encendido y apagado seg\'un el dispositivo que efectivamente conmuta en cada semiciclo (Secci\'on~\ref{sec:ch4_supuestos}), y considerar su dependencia de la temperatura de juntura.
   \item \textbf{Continuidad de la tabla en $\varphi$.} Extender la restricci\'on de continuidad a lo largo de $\varphi$, o suavizar el cambio de celda, para reducir la necesidad de reinicializaciones y sus transitorios.
