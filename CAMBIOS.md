@@ -350,3 +350,11 @@ Basada en la review de Zhang, Chen y Xu (IEEE TPEL, 2025) anotada por el autor.
 - **Cap. 6, figuras:** 6.1 (iteraciones y reparto en cinco períodos) y 6.3 (pesos) rehechas. Nueva 6.2 con el efecto del cuadrado en las pérdidas.
 - **Algoritmo 1:** palabras clave en castellano (repetir, si, entonces, fin).
 - **Lector:** muestra proposiciones, demostraciones y algoritmos, resuelve las referencias dentro de las tablas y lee con palabras los símbolos y operadores de las fórmulas.
+
+## Ronda 17: comentarios al Cap. 6
+- **Texto más corto:** salen la demostración del Hessiano (queda solo la condición λ_u > 2λ_ℓc), la sección del peso relativo de las pérdidas, la tabla de términos, la figura del cuadrado, la región de confianza, la barrera y la analogía con Lagrange.
+- **Explicaciones más simples:** igualdad de la fundamental (sin anexo), uso del cuadrado y referencia armónica a través del filtro LCL.
+- **Notación:** se quitan w_TDD (siempre 1) y el signo σ_i. Las matrices de conmutación se escriben con las derivadas de e_i.
+- **Tablas:** la 6.1 agrega las pérdidas de conmutación. La de parámetros queda con los seis pesos y márgenes que no aparecen antes.
+- **Anexo A:** queda solo con los coeficientes de Fourier. Se ajustaron los Caps. 7 y 8 y las abreviaturas.
+- **Notas para la defensa:** todo lo retirado se conserva en `docs/defensa/NOTAS_CAP6.md`.
