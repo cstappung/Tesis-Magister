@@ -4,9 +4,9 @@
 
 Este cap\'itulo desarrolla el optimizador que ajusta los \'angulos de conmutaci\'on durante la operaci\'on, para que el patr\'on siga cumpliendo IEEE~519 cuando la tensi\'on de red contiene arm\'onicos. El patr\'on resultante se denomina RT-OPP.
 
-Guardar patrones para cada distorsi\'on posible de la red no es viable. Con los 38 \'angulos de cada patr\'on en precisi\'on simple, una tabla de 25 \'angulos de desplazamiento y 200 \'indices de modulaci\'on ocupa \SI{760}{\kilo\byte}. Agregar como dimensiones las amplitudes de los arm\'onicos 5, 7, 11 y 13, con una resoluci\'on de 0.01, multiplica su tama\~no por $10^8$, hasta unos \SI{76}{\tera\byte}. El optimizador en l\'inea solo necesita la tabla fuera de l\'inea, de \SI{34}{\kilo\byte}, y corrige el patr\'on seg\'un los arm\'onicos que se estiman en cada momento.
+Guardar patrones para cada distorsi\'on posible de la red no es viable. Con los 38 \'angulos de cada patr\'on en precisi\'on simple, una tabla con 25 valores de $\varphi$ y 200 de $M$ ocupa \SI{760}{\kilo\byte}. Agregar como dimensiones las amplitudes de los arm\'onicos 5, 7, 11 y 13, con una resoluci\'on de 0.01, multiplica su tama\~no por $10^8$, hasta unos \SI{76}{\tera\byte}. El optimizador en l\'inea solo necesita la tabla fuera de l\'inea, de \SI{34}{\kilo\byte}, y corrige el patr\'on seg\'un los arm\'onicos que se estiman en cada momento.
 
-Primero se describe el esquema de control y la forma en que el c\'alculo se reparte en el tiempo. Luego se construye la funci\'on objetivo, que re\'une la distorsi\'on y las p\'erdidas, y se demuestra que el problema cuadr\'atico resultante tiene siempre una \'unica soluci\'on. Por \'ultimo se explica c\'omo se tratan las restricciones y cu\'ando se reinicializa el patr\'on, y se presenta el algoritmo completo.
+Primero se describe el esquema de control y la forma en que el c\'alculo se reparte en el tiempo. Luego se construye la funci\'on objetivo, que re\'une la distorsi\'on y las p\'erdidas, y se plantea el problema cuadr\'atico que se resuelve en cada iteraci\'on. Por \'ultimo se explica c\'omo se tratan las restricciones y cu\'ando se reinicializa el patr\'on, y se presenta el algoritmo completo.
 
 %------------------------------------------------------------------------------
 \section{Esquema de control}\label{sec:ch6_arquitectura}
@@ -53,8 +53,9 @@ La Tabla~\ref{tab:ch6_etapas} resume c\'omo se dividen las funciones entre ambas
     \midrule
     Objetivo & P\'erdidas totales & Referencia espectral, TDD y p\'erdidas \\
     L\'imites de IEEE~519 & Restricciones del problema & Pesos adaptativos en la funci\'on objetivo \\
-    Restricciones de \'angulos & Tratadas por el \textit{solver} & Barrera, regi\'on de confianza y proyecciones \\
-    Modelo de conducci\'on & Con $|t_i|$ & Con $t_i^2$ \\
+    Restricciones de \'angulos & Tratadas por el \textit{solver} & Proyecciones despu\'es de cada paso \\
+    P\'erdidas de conducci\'on & Con $|t_i|$ & Con $t_i^2$ \\
+    P\'erdidas de conmutaci\'on & Con la energ\'ia $e_i$ de cada pulso & Con $e_i^2$ \\
     Red supuesta & Sin distorsi\'on & Arm\'onicos estimados por el observador \\
     Herramienta & Julia, JuMP e Ipopt & Bloque MATLAB Function en OP4510 \\
     Costo & $\approx$\SI{45}{\minute} para toda la tabla & Una iteraci\'on cada \SI{1}{\milli\second} \\
@@ -82,7 +83,7 @@ donde la Jacobiana $\mJ\in\mathbb{R}^{2N_h\times 2d}$ se obtiene al derivar~\eqr
   \frac{\partial b_n}{\partial\gamma_i} = -\frac{2}{\pi}\sin(n\gamma_i).
   \label{eq:ch6_jac}
 \end{equation}
-El factor $1/n$ se cancela al derivar, y la sensibilidad de cada par $(a_n,b_n)$ respecto de cualquier \'angulo tiene norma $2/\pi$ para todos los arm\'onicos. La diferencia entre ellos aparece con la matriz de ponderaci\'on del t\'ermino de distorsi\'on.
+El factor $1/n$ se cancela al derivar, de modo que todos los arm\'onicos son igual de sensibles a los \'angulos.
 
 %------------------------------------------------------------------------------
 \section{T\'ermino de distorsi\'on}\label{sec:ch6_tdd}
@@ -90,7 +91,7 @@ El factor $1/n$ se cancela al derivar, y la sensibilidad de cada par $(a_n,b_n)$
 
 \subsection{Espectro de referencia}
 
-Sea $\vxr$ el espectro de referencia. Para la fundamental es $\vxr_1=[0,\ M]^T$, y para $n\ge5$ contiene los arm\'onicos de red estimados por el observador, $\vxr_h$. La corriente arm\'onica de red es proporcional a la diferencia $\vx_n-\vxr_n$. Si el convertidor sintetiza exactamente $\vxr_n$, su tensi\'on cancela la de la red y no circula corriente en ese orden. La TDD~\eqref{eq:ch3_tdd} se generaliza entonces a
+Sea $\vxr$ el espectro de referencia. Para la fundamental es $\vxr_1=[0,\ M]^T$, y para $n\ge5$ contiene la referencia arm\'onica $\vxr_h$ que entrega el observador. Esta referencia no es la tensi\'on arm\'onica de la red, sino la que debe sintetizar el convertidor para compensarla a trav\'es del filtro LCL, cuya ganancia y fase ya est\'an incluidas. Si el convertidor sintetiza $\vxr_n$, no circula corriente de red en ese orden, y en caso contrario la corriente es proporcional a la diferencia $\vx_n-\vxr_n$. La TDD~\eqref{eq:ch3_tdd} se generaliza entonces a
 \begin{equation}
   \ITDD(\bgam) = \frac{100\%}{\Inom}\sqrt{\sum_{n\in\Nset,\,n\ge5}\Big(\frac{\Vdc}{2}g_n\Big)^2\big\|\vx_n(\bgam)-\vxr_n\big\|^2},
   \label{eq:ch6_tdd}
@@ -101,13 +102,15 @@ que se reduce a~\eqref{eq:ch3_tdd} para una red sin distorsi\'on.
 
 Al elevar~\eqref{eq:ch6_tdd} al cuadrado se obtiene la forma cuadr\'atica $\ITDD^2\propto\vxe^T\mQ\,\vxe$, con $\vxe=\vxr-\vx$ y la matriz diagonal
 \begin{equation}
-  \mQ = \diag\big(q_1\mI_2,\ q_5\mI_2,\ \dots,\ q_{49}\mI_2\big),\qquad
-  q_n = \big(w_{\mathrm{TDD}}+\kappa_T+\kappa_n\big)\Big(\frac{\Vdc\, g_n}{2\Inom}\Big)^2,\quad n\ge5,
+  \begin{aligned}
+    \mQ &= \diag\big(q_1\mI_2,\ q_5\mI_2,\ \dots,\ q_{49}\mI_2\big),\\
+    q_1 &= 1,\qquad q_n = \big(1+\kappa_T+\kappa_n\big)\Big(\frac{\Vdc\, g_n}{2\Inom}\Big)^2,\quad n\ge5,
+  \end{aligned}
   \label{eq:ch6_Q}
 \end{equation}
-donde $\kappa_T$ y $\kappa_n$ son los pesos adaptativos que imponen el l\'imite de la TDD y el de cada arm\'onico. Con $\kappa_T=\kappa_n=0$ y $w_{\mathrm{TDD}}=1$, los t\'erminos con $n\ge5$ reproducen la TDD al cuadrado, salvo una constante. El peso $q_1=1$ orienta el paso hacia la fundamental deseada, que adem\'as se impone como igualdad.
+donde $\kappa_T$ y $\kappa_n$ son los pesos adaptativos que imponen el l\'imite de la TDD y el de cada arm\'onico. Con $\kappa_T=\kappa_n=0$, los t\'erminos con $n\ge5$ reproducen la TDD al cuadrado, salvo una constante.
 
-La resonancia del filtro LCL est\'a en el arm\'onico 21, por lo que los arm\'onicos 19 y 23, a ambos lados de ella, tienen ganancias altas (Figura~\ref{fig:ch3_gn}). Sus l\'imites, de 1.5\% y 0.6\%, son adem\'as m\'as estrictos que los de orden bajo. Son por ello los arm\'onicos que menos tensi\'on toleran antes de salir de la norma.
+La resonancia del filtro LCL est\'a en el arm\'onico 21, por lo que los arm\'onicos 19 y 23 son los que tienen mayor ganancia despu\'es de la fundamental (Figura~\ref{fig:ch3_gn}). Una misma tensi\'on arm\'onica produce en ellos m\'as corriente que en los dem\'as, y por eso son los m\'as dif\'iciles de mantener dentro de su l\'imite.
 
 \subsection{Rizado de corriente del convertidor}
 
@@ -123,21 +126,12 @@ Las p\'erdidas se calculan con los modelos del Cap\'itulo~\ref{ch4}, evaluados c
 
 \subsection{Conducci\'on}
 
-Seg\'un~\eqref{eq:ch4_pcond}, reducir las p\'erdidas de conducci\'on equivale a aumentar los $|t_i|$. El valor absoluto dificulta ese objetivo, porque tiene un quiebre cuando el pulso llega a ancho nulo y cambia de polaridad (Figura~\ref{fig:ch6_cuadrados}(a)). Un valor absoluto que se minimiza puede reemplazarse por desigualdades lineales. Aqu\'i, en cambio, se maximiza, y tratarlo de forma exacta exigir\'ia decidir la polaridad de cada pulso con variables enteras.
-
-Por eso el objetivo en l\'inea usa $t_i^2$, donde $t_i$ es la integral con signo~\eqref{eq:ch4_primitiva}. Esta funci\'on es derivable para cualquier ancho de pulso, y maximizarla aumenta $|t_i|$ sea cual sea la polaridad. No se necesitan entonces variables enteras ni fijar signos. Con $\partial t_i/\partial\gamma_i=-\sin^2(\gamma_i-\varphi)$ y $\partial t_i/\partial\gamma_{i+d}=\sin^2(\gamma_{i+d}-\varphi)$, el vector $\vt=[t_1,\dots,t_d]^T$ se linealiza como $\vt(\bgam+\dgam)\approx\vt^0-\mBt\dgam$, con
+Seg\'un~\eqref{eq:ch4_pcond}, reducir las p\'erdidas de conducci\'on equivale a aumentar los $|t_i|$. El objetivo en l\'inea usa en su lugar $t_i^2$, donde $t_i$ es la integral con signo~\eqref{eq:ch4_primitiva}. El cuadrado es derivable para cualquier ancho de pulso y evita tener que fijar la polaridad de cada uno, porque crece con $|t_i|$ sea cual sea su signo. Con $\partial t_i/\partial\gamma_i=-\sin^2(\gamma_i-\varphi)$ y $\partial t_i/\partial\gamma_{i+d}=\sin^2(\gamma_{i+d}-\varphi)$, el vector $\vt=[t_1,\dots,t_d]^T$ se linealiza como $\vt(\bgam+\dgam)\approx\vt^0-\mBt\dgam$, con
 \begin{equation}
   \mBt = \big[\diag(\mathbf{p}),\ -\diag(\mathbf{p}')\big],\qquad
   p_i = \sin^2(\gamma_i-\varphi),\quad p'_i = \sin^2(\gamma_{i+d}-\varphi).
   \label{eq:ch6_Bt}
 \end{equation}
-
-\begin{figure}[tb]
-  \centering
-  \includegraphics[width=\textwidth]{figures/fig_cuadrados.pdf}
-  \caption[Efecto del cuadrado en los t\'erminos de p\'erdidas]{T\'erminos de p\'erdidas con valor absoluto y al cuadrado, normalizados. (a) Conducci\'on, para un pulso centrado en el m\'aximo de la corriente. (b) Conmutaci\'on, en torno al cruce por cero de la corriente.}
-  \label{fig:ch6_cuadrados}
-\end{figure}
 
 \subsection{Conmutaci\'on}
 
@@ -153,14 +147,10 @@ donde se us\'o $|\sin(\psi-\pi)|=|\sin\psi|$. Las p\'erdidas de conmutaci\'on qu
 El vector $\ve=[e_1,\dots,e_d]^T$ se linealiza como $\ve(\bgam+\dgam)\approx\ve^0-\mBe\dgam$, con
 \begin{equation}
   \mBe = \big[\diag(\mathbf{s}),\ \diag(\mathbf{s}')\big],\qquad
-  s_i = -\Eon\cos(\gamma_i-\varphi)\,\sigma_i,\quad
-  s'_i = -\Eoff\cos(\gamma_{i+d}-\varphi)\,\sigma_{i+d},
+  s_i = -\frac{\partial e_i}{\partial\gamma_i},\quad
+  s'_i = -\frac{\partial e_i}{\partial\gamma_{i+d}}.
   \label{eq:ch6_Be}
 \end{equation}
-donde $\sigma_i=\sgn\big(\sin(\gamma_i-\varphi)\big)$ es el signo de la corriente en el instante de la conmutaci\'on, que se considera constante dentro de cada linealizaci\'on.
-
-En este t\'ermino el valor absoluto permanece dentro de $e_i$, pero el cuadrado suaviza su quiebre (Figura~\ref{fig:ch6_cuadrados}(b)). El gradiente de $e_i$ conserva su magnitud hasta el cruce por cero de la corriente y all\'i cambia de signo de forma abrupta. El de $e_i^2$, en cambio, disminuye a medida que la conmutaci\'on se acerca al cruce.
-
 %------------------------------------------------------------------------------
 \section{Problema cuadr\'atico local}\label{sec:ch6_qp}
 %------------------------------------------------------------------------------
@@ -175,28 +165,7 @@ Las p\'erdidas entran en la funci\'on objetivo como residuos cuadr\'aticos, con 
   + \lambda_u\big\|\dgam\big\|^2,
   \label{eq:ch6_qp}
 \end{equation}
-donde $c=\rds\Icond^2$, $\lambda_\ell$ pondera las p\'erdidas frente a la distorsi\'on y $\lambda_u$ limita el tama\~no del paso para que la linealizaci\'on siga siendo v\'alida. El t\'ermino de conducci\'on lleva signo negativo porque las p\'erdidas disminuyen cuando $|t_i|$ crece. La Tabla~\ref{tab:ch6_terminos} resume los t\'erminos y su efecto sobre el Hessiano.
-
-\begin{table}[tb]
-  \centering
-  \caption{T\'erminos de la funci\'on objetivo del problema local.}
-  \label{tab:ch6_terminos}
-  \small
-  \begin{tabular}{>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.09\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}}
-    \toprule
-    T\'ermino & Peso & Prop\'osito & Efecto en el Hessiano \\
-    \midrule
-    Distorsi\'on y l\'imites & $\mQ$ & Seguir la referencia espectral y cumplir IEEE~519 & Semidefinido positivo \\
-    Rizado & $\lambda_r$ & Evitar que crezca el rizado del convertidor & Semidefinido positivo \\
-    Conducci\'on & $\lambda_\ell c$ & Reducir~\eqref{eq:ch4_pcond} & Negativo, acotado por $-2\lambda_\ell c\,\mI$ \\
-    Conmutaci\'on & $\lambda_\ell$ & Reducir~\eqref{eq:ch4_psw} & Semidefinido positivo \\
-    Proximal & $\lambda_u$ & Mantener v\'alida la linealizaci\'on & $\lambda_u\mI$ \\
-    Barrera & $\mu_B$ & Mantener los \'angulos dentro de sus restricciones & Semidefinido positivo \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-Los residuos cuadr\'aticos son una elecci\'on de la formulaci\'on. Tambi\'en ser\'ia posible fijar en cada iteraci\'on los signos de $t_i$ y de la corriente y usar las p\'erdidas sin elevar al cuadrado, que en ese caso solo aportar\'ian al gradiente. El cuadrado evita tener que fijar la polaridad de cada pulso. A cambio, impone una condici\'on sobre $\lambda_u$ y altera el peso relativo entre conducci\'on y conmutaci\'on, dos efectos que se analizan a continuaci\'on.
+donde $c=\rds\Icond^2$, $\lambda_\ell$ pondera las p\'erdidas frente a la distorsi\'on y $\lambda_u$ limita el tama\~no del paso para que la linealizaci\'on siga siendo v\'alida. El t\'ermino de conducci\'on lleva signo negativo porque las p\'erdidas disminuyen cuando $|t_i|$ crece. El valor $\lambda_\ell=0.01$ deja en la TDD un margen para la distorsi\'on de la red.
 
 \subsection{Ecuaciones normales}
 
@@ -209,52 +178,29 @@ Al igualar a cero el gradiente de~\eqref{eq:ch6_qp} se obtienen las ecuaciones n
   \label{eq:ch6_normales}
 \end{equation}
 
-\subsection{Definitud positiva del Hessiano}
+\subsection{Condici\'on sobre los pesos}\label{sec:ch6_condicion}
 
-El t\'ermino de conducci\'on, con signo negativo, podr\'ia hacer que $\mW$ fuera indefinida. En ese caso~\eqref{eq:ch6_qp} no tendr\'ia minimizador y el paso GN no estar\'ia bien definido. La siguiente proposici\'on muestra que la elecci\'on de los pesos lo impide.
+El problema~\eqref{eq:ch6_qp} tiene una \'unica soluci\'on si $\mW$ es definida positiva. El t\'ermino de conducci\'on, con signo negativo, podr\'ia impedirlo, y para evitarlo basta con que los pesos cumplan
+\begin{equation}
+  \lambda_u > 2\lambda_\ell c.
+  \label{eq:ch6_condicion}
+\end{equation}
+Con los valores utilizados, $c=\SI{4.4}{\watt}$ y $2\lambda_\ell c\approx0.09$, muy por debajo de $\lambda_u=1$. La condici\'on no depende de los \'angulos, por lo que se cumple siempre, para cualquier patr\'on y cualquier punto de operaci\'on.
 
-\begin{proposicion}\label{prop:ch6_pd}
-Si $\lambda_u > 2\lambda_\ell c$, la matriz $\mW$ de~\eqref{eq:ch6_normales} es definida positiva y el problema~\eqref{eq:ch6_qp} tiene un \'unico minimizador.
-\end{proposicion}
+\subsection{Fundamental}
 
-\begin{proof}
-Con la estructura~\eqref{eq:ch6_Bt}, y ordenando las variables por pares $(\gamma_i,\gamma_{i+d})$, la matriz $\mBt^T\mBt$ es diagonal por bloques de $2\times2$,
-\begin{equation*}
-  \begin{bmatrix} p_i^2 & -p_i p'_i \\ -p_i p'_i & p_i'^2 \end{bmatrix}
-  = \begin{bmatrix} p_i \\ -p'_i \end{bmatrix}\begin{bmatrix} p_i & -p'_i \end{bmatrix},
-\end{equation*}
-cada uno de rango uno, con valores propios $0$ y $p_i^2+p_i'^2$. Como $p_i,p'_i\in[0,1]$, se cumple $p_i^2+p_i'^2\le2$ y, por lo tanto, $\mBt^T\mBt\preceq 2\mI$. Por otra parte, $\mJ^T\mQ\mJ$ es semidefinida positiva porque $\mQ$ es diagonal con entradas no negativas, y $\lambda_\ell\mBe^T\mBe$ lo es por ser una matriz de Gram. Se sigue que
-\begin{equation*}
-  \mW \succeq (\lambda_u - 2\lambda_\ell c)\,\mI,
-\end{equation*}
-que es definida positiva si $\lambda_u>2\lambda_\ell c$. Un problema cuadr\'atico con Hessiano definido positivo es estrictamente convexo y tiene un \'unico minimizador.
-\end{proof}
-
-\medskip
-Con los valores utilizados (Tabla~\ref{tab:ch6_parametros}), $c=\SI{4.4}{\watt}$ y el margen es $\lambda_u-2\lambda_\ell c = 1-2(0.01)(4.4)\approx0.91$. La condici\'on depende solo de los pesos y de $c$, y no de los \'angulos, por lo que se cumple para cualquier patr\'on y cualquier punto de operaci\'on.
-
-\subsection{Igualdad de la fundamental}
-
-La fundamental se impone de forma exacta en el paso GN mediante la igualdad
+La fundamental debe ser igual a la tensi\'on que pide el controlador de corriente. Por eso no entra solo como un t\'ermino m\'as del objetivo, sino que se impone en cada paso con la igualdad
 \begin{equation}
   \mJ_1\dgam = \vxr_1-\vx_1,
   \label{eq:ch6_fund}
 \end{equation}
-donde $\mJ_1$ re\'une las dos filas de $\mJ$ correspondientes a $n=1$. El paso resulta entonces de un sistema con matriz $\left[\begin{smallmatrix}\mW & \mJ_1^T\\ \mJ_1 & \mathbf{0}\end{smallmatrix}\right]$, que se resuelve agregando a~\eqref{eq:ch6_normales} un sistema de $2\times2$ (Anexo~\ref{apA}).
+donde $\mJ_1$ re\'une las dos filas de $\mJ$ correspondientes a $n=1$. El lado derecho es lo que le falta a la fundamental para llegar a su referencia, y el lado izquierdo, lo que cambia al mover los \'angulos. Son dos ecuaciones para 38 \'angulos, y los grados de libertad restantes se usan para reducir la distorsi\'on y las p\'erdidas.
 
-Este sistema tiene soluci\'on \'unica si $\mW$ es definida positiva, lo que asegura la Proposici\'on~\ref{prop:ch6_pd}, y si las dos filas de $\mJ_1$ son linealmente independientes. Estas filas son proporcionales a $(\cos\gamma_i)_i$ y $(\sin\gamma_i)_i$, que solo son dependientes si todos los \'angulos coinciden m\'odulo $\pi$. La separaci\'on m\'inima entre transiciones excluye ese caso.
-
-Adem\'as, en cada per\'iodo de control se aplican hasta cuatro correcciones de Newton de norma m\'inima sobre la fundamental exacta. Estas correcciones mueven los \'angulos lo menos posible y mantienen la tensi\'on entregada igual a la referencia, aunque la linealizaci\'on no sea perfecta.
-
-\subsection{Peso relativo de las p\'erdidas}
-
-El gradiente de un residuo cuadr\'atico es proporcional al propio residuo, y por eso~\eqref{eq:ch6_qp} no conserva el peso relativo entre los dos tipos de p\'erdida. La conducci\'on entra en el paso con un factor $c\,t^0_i$ en lugar del factor $c/\pi$ de~\eqref{eq:ch4_pcond}. La conmutaci\'on entra con $e^0_i$, del orden de $\Eon$, en lugar del factor $2f_1\Icond$ de~\eqref{eq:ch4_psw}. Como $e_i$ se expresa en joules por ampere, su cuadrado es muy peque\~no, y la conmutaci\'on queda ponderada entre seis y siete \'ordenes de magnitud por debajo de su participaci\'on real. La etapa en l\'inea reduce entonces principalmente la conducci\'on, y las p\'erdidas de conmutaci\'on, con un n\'umero de eventos fijado por $d$, se mantienen cercanas a las del patr\'on de la tabla.
-
-Esta diferencia es aceptable porque la tabla ya minimiza las p\'erdidas totales en sus nodos, y en torno a un m\'inimo las p\'erdidas cambian poco. El papel del optimizador en l\'inea es recuperar el cumplimiento de la norma m\'as que reducir p\'erdidas, y $\lambda_\ell$ fija el compromiso entre ambos objetivos. El valor $\lambda_\ell=0.01$ deja en la TDD un margen para la distorsi\'on de la red.
+Como la igualdad se basa en el modelo linealizado, despu\'es de cada paso queda un peque\~no error. Este se corrige en cada per\'iodo de control con un ajuste m\'inimo de los \'angulos, calculado con la fundamental exacta, de modo que la tensi\'on entregada es siempre la que pide el controlador.
 
 \subsection{Costo computacional}
 
-La matriz $\mQ$ es diagonal, y $\mBt$ y $\mBe$ est\'an formadas por dos bloques diagonales. Los productos $\mBt^T\mBt$ y $\mBe^T\mBe$ solo ocupan entonces la diagonal principal de $\mW$ y las diagonales $\pm d$, y los t\'erminos de p\'erdidas requieren $\mathcal{O}(d)$ operaciones. El mayor costo de la funci\'on objetivo es el producto $\mJ^T\mQ\mJ$, con $\mathcal{O}(N d^2)$ operaciones, donde $N=N_h+16$ es el n\'umero total de \'ordenes incluidos. A este se suma la soluci\'on del sistema de dimensi\'on $2d$. % TODO: incluir el conteo de operaciones o el tiempo medido por etapa del Algoritmo 1.
+La matriz $\mQ$ es diagonal, y $\mBt$ y $\mBe$ est\'an formadas por dos bloques diagonales. Los productos $\mBt^T\mBt$ y $\mBe^T\mBe$ solo ocupan entonces la diagonal principal de $\mW$ y las diagonales $\pm d$, y los t\'erminos de p\'erdidas requieren $\mathcal{O}(d)$ operaciones. El mayor costo de la funci\'on objetivo es el producto $\mJ^T\mQ\mJ$, con $\mathcal{O}(N d^2)$ operaciones, donde $N=33$ es el n\'umero de arm\'onicos impares no m\'ultiplos de tres entre 1 y 97. % TODO: incluir el conteo de operaciones o el tiempo medido por etapa del Algoritmo 1.
 
 %------------------------------------------------------------------------------
 \section{Restricciones}\label{sec:ch6_restricciones}
@@ -279,17 +225,11 @@ donde $\varepsilon_n$ es el l\'imite de IEEE~519 del arm\'onico $n$ en unidades 
   \label{fig:ch6_pesos}
 \end{figure}
 
-Cada peso funciona como un integrador en escala logar\'itmica, que crece mientras su arm\'onico supera $\rho\,\varepsilon_n$ y decrece mientras hay holgura. En r\'egimen permanente hay tres casos posibles. Si el l\'imite est\'a activo, el peso se estabiliza en el valor que mantiene el arm\'onico en $\rho\,\varepsilon_n$. Si hay holgura, baja hasta $\kappa_{\min}$. Si el l\'imite no puede alcanzarse desde el patr\'on actual, el peso crece hasta $\kappa_{\max}$ y el patr\'on debe reinicializarse. En los dos primeros casos el peso cumple un papel an\'alogo al de un multiplicador de Lagrange, para una restricci\'on activa y una inactiva. % TODO: agregar una referencia de optimizacion para las condiciones KKT y para los metodos de penalizacion adaptativa.
-
-Como el lazo se cierra con el espectro exacto, el error de la linealizaci\'on puede retrasar la convergencia de los pesos, pero no cambia el punto en que se detienen. El cumplimiento depende entonces de la exactitud del modelo del filtro y de la estimaci\'on de los arm\'onicos de red, y no de la linealizaci\'on.
+Cada peso funciona como un integrador en escala logar\'itmica, que crece mientras su arm\'onico supera $\rho\,\varepsilon_n$ y decrece mientras hay holgura. En r\'egimen permanente hay tres casos posibles. Si el l\'imite est\'a activo, el peso se estabiliza en el valor que mantiene el arm\'onico en $\rho\,\varepsilon_n$. Si hay holgura, baja hasta $\kappa_{\min}$. Si el l\'imite no puede alcanzarse desde el patr\'on actual, el peso crece hasta $\kappa_{\max}$ y el patr\'on debe reinicializarse.
 
 \subsection{\'Angulos}
 
-Cada \'angulo se limita a un intervalo de $\pm\SI{0.6}{\radian}$ en torno al valor de la tabla. La norma de $\dgam$ se limita adem\'as a una regi\'on de confianza, cuyo radio depende del estado del patr\'on. Si el patr\'on cumple la norma, el radio es de \SI{0.0075}{\radian}, valor con que el error de la linealizaci\'on no supera el 70\% del l\'imite con margen de ning\'un arm\'onico. Si no la cumple, el radio aumenta a \SI{0.05}{\radian} para recuperar el cumplimiento en menos iteraciones.
-
-El orden de los \'angulos, el cruce por $\pi$ y las restricciones de nivel~\eqref{eq:ch3_niveles} se agregan a la funci\'on objetivo como una barrera logar\'itmica de peso $\mu_B$, muy peque\~no. Su gradiente se suma a $\vr$ y su Hessiano a $\mW$. El paso se acorta para que consuma a lo sumo una fracci\'on $\tau_B$ de la holgura de cada restricci\'on, de modo que dos transiciones que se acercan se frenan antes de chocar. El Hessiano de una barrera logar\'itmica sobre restricciones lineales es semidefinido positivo, por lo que la Proposici\'on~\ref{prop:ch6_pd} se mantiene.
-
-Despu\'es de cada paso, las mismas restricciones se verifican con proyecciones euclidianas alternadas, que corrigen los \'angulos si alguna se viola. Entre transiciones consecutivas del mismo sentido se exige la separaci\'on m\'inima $\epsep$. El ancho de un pulso, en cambio, no est\'a restringido, y un pulso puede anularse o cambiar de polaridad durante la optimizaci\'on.
+Despu\'es de cada paso, el orden de los \'angulos, el cruce por $\pi$ y las restricciones de nivel~\eqref{eq:ch3_niveles} se verifican con proyecciones euclidianas alternadas, que corrigen los \'angulos si alguna se viola. Entre transiciones consecutivas del mismo sentido se exige la separaci\'on m\'inima $\epsep$. El ancho de un pulso, en cambio, no est\'a restringido, y un pulso puede anularse o cambiar de polaridad durante la optimizaci\'on.
 
 %------------------------------------------------------------------------------
 \section{Reinicializaci\'on}\label{sec:ch6_reinicio}
@@ -305,7 +245,7 @@ La reinicializaci\'on cambia el patr\'on de forma abrupta e introduce un transit
 \section{Algoritmo y par\'ametros}\label{sec:ch6_algoritmo}
 %------------------------------------------------------------------------------
 
-El Algoritmo~\ref{alg:ch6_rtopp} re\'une el procedimiento completo y la Tabla~\ref{tab:ch6_parametros} lista sus par\'ametros.
+El Algoritmo~\ref{alg:ch6_rtopp} re\'une el procedimiento completo y la Tabla~\ref{tab:ch6_parametros} lista los pesos y m\'argenes utilizados.
 
 \begin{algorithm}[t]
   \caption{Optimizaci\'on del patr\'on en tiempo real}
@@ -319,9 +259,9 @@ El Algoritmo~\ref{alg:ch6_rtopp} re\'une el procedimiento completo y la Tabla~\r
       \EndIf
       \State calcular el espectro exacto $\vx(\bgam)$ y actualizar $\kappa_n$, $\kappa_T$ con~\eqref{eq:ch6_pesos}
       \State calcular $\mJ$, $\vt^0$, $\mBt$, $\ve^0$, $\mBe$ con~\eqref{eq:ch6_jac}--\eqref{eq:ch6_Be}
-      \State construir $\mW$ y $\vr$ con~\eqref{eq:ch6_normales} y los t\'erminos de barrera
+      \State construir $\mW$ y $\vr$ con~\eqref{eq:ch6_normales}
       \State resolver $\dgam$ con la fundamental~\eqref{eq:ch6_fund} como igualdad
-      \State limitar $\dgam$ a la regi\'on de confianza y a la fracci\'on $\tau_B$ de la holgura
+      \State limitar el tama\~no de $\dgam$
       \State $\bgam \gets \bgam + \dgam$ \Comment{punto de partida de la iteraci\'on siguiente}
       \State proyectar $\bgam$ sobre las restricciones de \'angulos
       \State \emph{en cada per\'iodo de control:} corregir la fundamental y aplicar $\bgam$
@@ -331,38 +271,18 @@ El Algoritmo~\ref{alg:ch6_rtopp} re\'une el procedimiento completo y la Tabla~\r
 
 \begin{table}[t]
   \centering
-  \caption{Par\'ametros del optimizador en tiempo real.}
+  \caption{Pesos y m\'argenes del optimizador en tiempo real.}
   \label{tab:ch6_parametros}
-  \small
-  \begin{tabular}{llr}
+  \begin{tabular}{lcr}
     \toprule
     Par\'ametro & S\'imbolo & Valor \\
     \midrule
-    \multicolumn{3}{l}{\textit{Ejecuci\'on}} \\
-    \quad Per\'iodo de control & $T_s$ & \SI{200}{\micro\second} \\
-    \quad Per\'iodos de control por iteraci\'on & --- & 5 \\
-    \quad Pulsos por semiciclo & $d$ & 19 \\
-    \quad Arm\'onicos controlados & $N_h$ & 17 \\
-    \addlinespace
-    \multicolumn{3}{l}{\textit{Pesos de la funci\'on objetivo}} \\
-    \quad P\'erdidas & $\lambda_\ell$ & 0.01 \\
-    \quad Proximal & $\lambda_u$ & 1 \\
-    \quad TDD & $w_{\mathrm{TDD}}$ & 1 \\
-    \quad Rizado & $\lambda_r$ & 0.1 \\
-    \addlinespace
-    \multicolumn{3}{l}{\textit{Restricciones}} \\
-    \quad Margen de los l\'imites arm\'onicos & $\rho$ & 0.9 \\
-    \quad Margen de la TDD & $\rho_T$ & 0.95 \\
-    \quad Cotas de los pesos adaptativos & $[\kappa_{\min},\kappa_{\max}]$ & $[0.05,\,10^{3}]$ \\
-    \quad Peso de la barrera & $\mu_B$ & $10^{-6}$ \\
-    \quad Fracci\'on de la holgura & $\tau_B$ & 0.9 \\
-    \quad Separaci\'on m\'inima & $\epsep$ & \ang{0.2} \\
-    \quad Intervalo en torno a la tabla & --- & $\pm\SI{0.6}{\radian}$ \\
-    \quad Radio de confianza, dentro y fuera de norma & --- & 0.0075 y \SI{0.05}{\radian} \\
-    \addlinespace
-    \multicolumn{3}{l}{\textit{Modelo de p\'erdidas}} \\
-    \quad Corriente & $\Icond$ & \SI{20}{\ampere} \\
-    \quad Resistencia de compuerta & $R_G$ & \SI{22}{\ohm} \\
+    Peso de las p\'erdidas & $\lambda_\ell$ & 0.01 \\
+    Peso proximal & $\lambda_u$ & 1 \\
+    Peso del rizado & $\lambda_r$ & 0.1 \\
+    Margen de los l\'imites arm\'onicos & $\rho$ & 0.9 \\
+    Margen de la TDD & $\rho_T$ & 0.95 \\
+    Cotas de los pesos adaptativos & $[\kappa_{\min},\kappa_{\max}]$ & $[0.05,\,10^{3}]$ \\
     \bottomrule
   \end{tabular}
 \end{table}

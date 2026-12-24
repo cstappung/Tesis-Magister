@@ -1,7 +1,7 @@
 # Pendientes (TODO) de la tesis
 
 Generado automaticamente desde los comentarios `% TODO` del codigo LaTeX.
-Total: 20 pendientes.
+Total: 18 pendientes.
 
 
 ## main.tex
@@ -9,10 +9,6 @@ Total: 20 pendientes.
 - [main.tex:146](main.tex#L146) nombre completo del autor
 - [main.tex:153](main.tex#L153) correo institucional
 - [main.tex:158](main.tex#L158) completar comision, invitado y representante de Postgrado
-
-## capitulos/apendiceA.tex
-
-- [capitulos/apendiceA.tex:51](capitulos/apendiceA.tex#L51) si se desea, agregar aqui la forma exacta de la correccion de Newton de la fundamental aplicada en cada muestra y la factorizacion empleada (Cholesky u otra) en la implementacion en el OP4510.
 
 ## capitulos/cap1_introduccion.tex
 
@@ -31,9 +27,8 @@ Total: 20 pendientes.
 ## capitulos/cap6_tiemporeal.tex
 
 - [capitulos/cap6_tiemporeal.tex:23](capitulos/cap6_tiemporeal.tex#L23) describir el modelo de estado del observador (oscilador por arm\'onico), sus matrices de covarianza y su sintonizaci\'on.
-- [capitulos/cap6_tiemporeal.tex:257](capitulos/cap6_tiemporeal.tex#L257) incluir el conteo de operaciones o el tiempo medido por etapa del Algoritmo 1.
-- [capitulos/cap6_tiemporeal.tex:282](capitulos/cap6_tiemporeal.tex#L282) agregar una referencia de optimizacion para las condiciones KKT y para los metodos de penalizacion adaptativa.
-- [capitulos/cap6_tiemporeal.tex:302](capitulos/cap6_tiemporeal.tex#L302) cuantificar la frecuencia de reinicializaciones en operacion y la magnitud del transitorio.
+- [capitulos/cap6_tiemporeal.tex:203](capitulos/cap6_tiemporeal.tex#L203) incluir el conteo de operaciones o el tiempo medido por etapa del Algoritmo 1.
+- [capitulos/cap6_tiemporeal.tex:242](capitulos/cap6_tiemporeal.tex#L242) cuantificar la frecuencia de reinicializaciones en operacion y la magnitud del transitorio.
 
 ## capitulos/cap7_resultados.tex
 
