@@ -358,3 +358,4 @@ Basada en la review de Zhang, Chen y Xu (IEEE TPEL, 2025) anotada por el autor.
 - **Tablas:** la 6.1 agrega las pérdidas de conmutación. La de parámetros queda con los seis pesos y márgenes que no aparecen antes.
 - **Anexo A:** queda solo con los coeficientes de Fourier. Se ajustaron los Caps. 7 y 8 y las abreviaturas.
 - **Notas para la defensa:** todo lo retirado se conserva en `docs/defensa/NOTAS_CAP6.md`.
+- **Cap. 8:** se quita la mención a la ponderación de la conmutación en línea, en la tabla de aportes, en las limitaciones y en el trabajo futuro. La respuesta queda en las notas para la defensa.
