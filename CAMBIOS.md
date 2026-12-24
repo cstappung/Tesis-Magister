@@ -389,3 +389,4 @@ Basada en la review de Zhang, Chen y Xu (IEEE TPEL, 2025) anotada por el autor.
 - **Datos:** RT-OPP y H6-GDPWM salen de los CSV del osciloscopio. En PWM, la tensión del convertidor es del CSV, la del punto medio se obtiene de ella y las demás se leyeron de la captura.
 - **Cap. 3:** los condensadores del enlace de continua (600 µF) se agregan a la tabla de parámetros.
 - **Cap. 8:** corrección del OPP en una red real, punto medio como trabajo futuro y casos donde el esquema conviene más.
+- **Figura 7.2:** un color por señal y una escala más amplia, de 325 a 425 V, en la tensión del punto medio.
