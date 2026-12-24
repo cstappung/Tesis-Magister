@@ -2,7 +2,7 @@
 % CAPITULO 7 - VALIDACION EN SIMULACION Y EN EL PROTOTIPO
 % ============================================================================
 
-Este cap\'itulo eval\'ua el RT-OPP en simulaci\'on y en un prototipo de \SI{10}{\kilo\watt}, y lo compara con dos modulaciones de portadora que tambi\'en cumplen IEEE~519. Primero se describen el montaje y las condiciones de la comparaci\'on. Luego se presentan la distorsi\'on de la corriente de red, las p\'erdidas seg\'un el modelo y las p\'erdidas medidas en el prototipo, y se comparan ambas. Por \'ultimo se muestra la compensaci\'on de arm\'onicos de red en el prototipo.
+Este cap\'itulo eval\'ua el RT-OPP en simulaci\'on y en un prototipo de \SI{10}{\kilo\watt}, y lo compara con dos modulaciones de portadora que tambi\'en cumplen IEEE~519. Primero se describen el montaje y las condiciones de la comparaci\'on. Luego se presentan las formas de onda medidas, la distorsi\'on de la corriente de red, las p\'erdidas seg\'un el modelo y las p\'erdidas medidas en el prototipo, y se comparan ambas. Por \'ultimo se muestra la compensaci\'on de arm\'onicos de red en el prototipo.
 
 %------------------------------------------------------------------------------
 \section{Montaje experimental}\label{sec:ch7_setup}
@@ -47,6 +47,23 @@ Para que la comparaci\'on sea justa, cada modulaci\'on usa la menor frecuencia d
 
 La comparaci\'on cubre el plano $(I_d,I_q)$ con amplitudes de corriente entre 10 y \SI{20}{\ampere}. El punto nominal es $I_d=\SI{20}{\ampere}$ e $I_q=0$, con \SI{9.8}{\kilo\watt} de salida.
 % TODO: si se dispone, agregar el espectro medido de PWM y H6-GDPWM en el prototipo para respaldar la igualdad de cumplimiento.
+
+%------------------------------------------------------------------------------
+\section{Formas de onda en el prototipo}\label{sec:ch7_ondas}
+%------------------------------------------------------------------------------
+
+La Figura~\ref{fig:ch7_ondas} muestra las formas de onda medidas con las tres modulaciones, con una corriente de red cercana a \SI{20}{\ampere} de amplitud. El RT-OPP mantiene la fase en P o en N durante unos \SI{3.5}{\milli\second} alrededor del m\'aximo de la corriente y concentra las conmutaciones cerca de los cruces por cero. Como conmuta menos veces, el rizado de la corriente del convertidor es mayor que con PWM y con H6-GDPWM. El filtro lo aten\'ua, y la corriente de red queda casi sinusoidal en los tres casos.
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_ondas.pdf}
+  \caption[Formas de onda medidas en el prototipo]{Formas de onda medidas en el prototipo. De arriba a abajo, tensi\'on de una fase del convertidor, tensi\'on de red, corriente del convertidor, corriente de red y tensi\'on del punto medio respecto del polo negativo.}
+  \label{fig:ch7_ondas}
+\end{figure}
+
+La \'ultima fila muestra la tensi\'on del punto medio del enlace de continua. En los tres casos se mantiene centrada en \SI{375}{\volt}, la mitad de la tensi\'on del enlace, y oscila a \SI{150}{\hertz}. La oscilaci\'on total es de unos \SI{33}{\volt} con el RT-OPP, \SI{29}{\volt} con H6-GDPWM y \SI{15}{\volt} con PWM. La del RT-OPP es algo m\'as del doble que la de PWM y similar a la de H6-GDPWM, que tambi\'en enclava la fase alrededor del m\'aximo de la corriente. Aun as\'i, representa menos del 5\% de la tensi\'on del enlace.
+
+Dos razones explican que la oscilaci\'on sea baja. La primera es la simetr\'ia de media onda, con la que la corriente que entra al punto medio no tiene componente continua ni arm\'onicos pares, por lo que su tensi\'on no se desplaza de un per\'iodo al siguiente. La segunda es la capacitancia del enlace, de \SI{600}{\micro\farad} por condensador, que limita la amplitud de la componente de \SI{150}{\hertz}. El modelo supone que la tensi\'on del punto medio es constante, e incluir su oscilaci\'on queda como trabajo futuro.
 
 %------------------------------------------------------------------------------
 \section{Distorsi\'on de la corriente de red}\label{sec:ch7_armonicos}
