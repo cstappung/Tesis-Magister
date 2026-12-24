@@ -2,7 +2,7 @@
 % CAPITULO 7 - VALIDACION EN SIMULACION Y EN EL PROTOTIPO
 % ============================================================================
 
-Este cap\'itulo eval\'ua el RT-OPP en simulaci\'on y en un prototipo de \SI{10}{\kilo\watt}, y lo compara con dos modulaciones de portadora que tambi\'en cumplen IEEE~519. Primero se describen el montaje y las condiciones de la comparaci\'on. Luego se presentan las formas de onda medidas, la distorsi\'on de la corriente de red, las p\'erdidas seg\'un el modelo y las p\'erdidas medidas en el prototipo, y se comparan ambas. Por \'ultimo se muestra la compensaci\'on de arm\'onicos de red en el prototipo.
+Este cap\'itulo eval\'ua el RT-OPP en simulaci\'on y en un prototipo de \SI{10}{\kilo\watt}, y lo compara con dos modulaciones de portadora que tambi\'en cumplen IEEE~519. Primero se describen el montaje y las condiciones de la comparaci\'on. Luego se presentan las formas de onda medidas, la distorsi\'on de la corriente de red y las p\'erdidas, seg\'un el modelo y seg\'un la medici\'on. Por \'ultimo se muestra la compensaci\'on de arm\'onicos de red.
 
 %------------------------------------------------------------------------------
 \section{Montaje experimental}\label{sec:ch7_setup}
@@ -10,17 +10,18 @@ Este cap\'itulo eval\'ua el RT-OPP en simulaci\'on y en un prototipo de \SI{10}{
 
 La Figura~\ref{fig:ch7_setup} muestra el montaje y la Tabla~\ref{tab:ch7_equipos} identifica sus equipos. El convertidor T-Type se alimenta con dos fuentes de continua en paralelo y se conecta a un emulador de red a trav\'es del filtro LCL de la Tabla~\ref{tab:ch3_parametros}. El control, la modulaci\'on y el optimizador se ejecutan en el OP4510.
 
-\begin{figure}[tb]
+\begin{figure}[!htbp]
   \centering
-  \includegraphics[width=0.68\textwidth]{figures/fig_setup.pdf}
+  \includegraphics[width=0.6\textwidth]{figures/fig_setup.pdf}
   \caption{Montaje experimental.}
   \label{fig:ch7_setup}
 \end{figure}
 
-\begin{table}[tb]
+\begin{table}[!htbp]
   \centering
   \caption{Equipos del montaje experimental.}
   \label{tab:ch7_equipos}
+  \small
   \begin{tabular}{ll}
     \toprule
     Equipo & Modelo \\
@@ -54,9 +55,9 @@ La comparaci\'on cubre el plano $(I_d,I_q)$ con amplitudes de corriente entre 10
 
 La Figura~\ref{fig:ch7_ondas} muestra las formas de onda medidas con las tres modulaciones, con una corriente de red cercana a \SI{20}{\ampere} de amplitud. El RT-OPP mantiene la fase en P o en N durante unos \SI{3.5}{\milli\second} alrededor del m\'aximo de la corriente y concentra las conmutaciones cerca de los cruces por cero. Como conmuta menos veces, el rizado de la corriente del convertidor es mayor que con PWM y con H6-GDPWM. El filtro lo aten\'ua, y la corriente de red queda casi sinusoidal en los tres casos.
 
-\begin{figure}[tb]
+\begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig_ondas.pdf}
+  \includegraphics[width=0.95\textwidth]{figures/fig_ondas.pdf}
   \caption[Formas de onda medidas en el prototipo]{Formas de onda medidas en el prototipo. De arriba a abajo, tensi\'on de una fase del convertidor, tensi\'on de red, corriente del convertidor, corriente de red y tensi\'on del punto medio respecto del polo negativo.}
   \label{fig:ch7_ondas}
 \end{figure}
@@ -72,18 +73,18 @@ Tres razones explican que la oscilaci\'on sea baja. Con la simetr\'ia de media o
 % TODO: agregar la validacion en PLECS (modelo de simulacion, que se valido y como se compara con el prototipo); el autor la agregara mas adelante.
 La Figura~\ref{fig:ch7_tdd_a} muestra la TDD simulada para distintas potencias de salida. Las tres modulaciones quedan muy por debajo del l\'imite de 5\%, con valores entre 1.1 y 2.0\% para el RT-OPP, cercanos a 1.2\% para PWM y entre 0.6 y 0.9\% para H6-GDPWM. El patr\'on de la tabla se dise\~n\'o con una TDD de 4\%, y el optimizador en tiempo real la reduce a la mitad o menos. Las p\'erdidas del modelo cambian con ello en menos de 0.4\%, por lo que en este cap\'itulo se usan las del RT-OPP.
 
-\begin{figure}[tb]
+\begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig_tdd.pdf}
+  \includegraphics[width=0.88\textwidth]{figures/fig_tdd.pdf}
   \caption{TDD simulada de la corriente de red en funci\'on de la potencia de salida.}
   \label{fig:ch7_tdd_a}
 \end{figure}
 
 Como la TDD queda lejos de su l\'imite, el cumplimiento lo deciden los l\'imites individuales. La Figura~\ref{fig:ch7_tdd_b} los compara con los espectros en el punto nominal. En el RT-OPP, los arm\'onicos m\'as cercanos a su l\'imite son los del 23 al 49, que llegan al 90\% de lo permitido. En PWM y en H6-GDPWM es el 19, que llega al 59\% y al 48\% de su l\'imite, respectivamente. El RT-OPP aprovecha mejor el espacio que deja la norma, y por eso cumple con menos conmutaciones.
 
-\begin{figure}[tb]
+\begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig_espectro.pdf}
+  \includegraphics[width=0.88\textwidth]{figures/fig_espectro.pdf}
   \caption{Espectro simulado de la corriente de red en el punto nominal.}
   \label{fig:ch7_tdd_b}
 \end{figure}
@@ -94,16 +95,16 @@ Como la TDD queda lejos de su l\'imite, el cumplimiento lo deciden los l\'imites
 
 La Figura~\ref{fig:ch7_perdidas_modelo} muestra las p\'erdidas de conducci\'on, de conmutaci\'on y totales en el rango de operaci\'on. En las tres modulaciones aumentan con la corriente que conduce el convertidor. Esta corriente es la suma de la corriente de red y la que consume el condensador del filtro, que es reactiva y cercana a \SI{4.7}{\ampere}. Con $I_q$ positivo ambas se suman y con $I_q$ negativo se restan. Por eso, para una misma amplitud de la corriente de red, las p\'erdidas son mayores en la parte superior de los mapas.
 
-\begin{figure}[tb]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_perdidas_mapas.pdf}
-  \caption[P\'erdidas seg\'un el modelo en el plano $(I_d,I_q)$]{P\'erdidas seg\'un el modelo en el plano $(I_d,I_q)$, en watts. La \'ultima columna indica la modulaci\'on con menores p\'erdidas en cada punto, con H6-GDPWM en gris.}
+  \caption[P\'erdidas seg\'un el modelo en el plano $(I_d,I_q)$]{P\'erdidas seg\'un el modelo en el plano $(I_d,I_q)$, en watts. La \'ultima fila indica la modulaci\'on con menores p\'erdidas, con H6-GDPWM en gris.}
   \label{fig:ch7_perdidas_modelo}
 \end{figure}
 
 El RT-OPP tiene las menores p\'erdidas totales en todo el rango, y la diferencia proviene principalmente de la conmutaci\'on. Sus p\'erdidas de conmutaci\'on se mantienen cerca de \SI{3}{\watt}, mientras que las de PWM y H6-GDPWM crecen con la corriente y superan los \SI{10}{\watt}. El RT-OPP conmuta menos veces y lo hace cerca de los cruces por cero de la corriente, donde cada conmutaci\'on cuesta menos.
 
-En conducci\'on las tres modulaciones son m\'as parecidas. H6-GDPWM se ve muy favorecida por la topolog\'ia T-Type, porque enclava cada fase en P o en N alrededor del m\'aximo de la corriente, y as\'i conduce un solo dispositivo en el momento de mayor corriente. Aun as\'i, el RT-OPP tiene las menores p\'erdidas de conducci\'on en la mayor parte del rango, salvo en las bandas angostas de la Figura~\ref{fig:ch7_perdidas_modelo}(d).
+En conducci\'on las tres modulaciones son m\'as parecidas. H6-GDPWM se ve muy favorecida por la topolog\'ia T-Type, porque enclava cada fase en P o en N alrededor del m\'aximo de la corriente, y as\'i conduce un solo dispositivo en el momento de mayor corriente. Aun as\'i, el RT-OPP tiene las menores p\'erdidas de conducci\'on en la mayor parte del rango, salvo en las bandas angostas de la Figura~\ref{fig:ch7_perdidas_modelo}(j).
 
 %------------------------------------------------------------------------------
 \section{P\'erdidas medidas}\label{sec:ch7_medicion}
@@ -111,7 +112,7 @@ En conducci\'on las tres modulaciones son m\'as parecidas. H6-GDPWM se ve muy fa
 
 Se midieron nueve puntos de operaci\'on. En uno de ellos, con $I_d=0$ e $I_q=\SI{10}{\ampere}$, la potencia activa era demasiado baja para determinar las p\'erdidas con el instrumento, por lo que se presentan los ocho restantes. Las Figuras~\ref{fig:ch7_med_gdpwm} y~\ref{fig:ch7_med_pwm} muestran las p\'erdidas del modelo y las medidas, y la Tabla~\ref{tab:ch7_resumen} re\'une los promedios. Los puntos con $I_d$ negativo, en l\'inea segmentada, son el reflejo de los medidos, ya que las p\'erdidas son similares para ambos signos de $I_d$. El detalle por punto est\'a en el Anexo~\ref{apB}.
 
-\begin{table}[tb]
+\begin{table}[!htbp]
   \centering
   \caption[P\'erdidas totales promedio en los ocho puntos]{P\'erdidas totales promedio en los ocho puntos, y reducci\'on lograda por el RT-OPP.}
   \label{tab:ch7_resumen}
@@ -128,14 +129,14 @@ Se midieron nueve puntos de operaci\'on. En uno de ellos, con $I_d=0$ e $I_q=\SI
   \end{tabular}
 \end{table}
 
-\begin{figure}[tb]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_medicion_gdpwm.pdf}
   \caption[P\'erdidas totales de H6-GDPWM y del RT-OPP]{P\'erdidas totales de H6-GDPWM y del RT-OPP en watts, seg\'un el modelo (a)--(d) y medidas (e)--(h). El promedio de los ocho puntos se indica con $\mu$.}
   \label{fig:ch7_med_gdpwm}
 \end{figure}
 
-\begin{figure}[tb]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_medicion_pwm.pdf}
   \caption[P\'erdidas totales de PWM y del RT-OPP]{P\'erdidas totales de PWM y del RT-OPP en watts, seg\'un el modelo (a)--(d) y medidas (e)--(h). El promedio de los ocho puntos se indica con $\mu$.}
@@ -150,9 +151,9 @@ El RT-OPP presenta las menores p\'erdidas medidas en los ocho puntos. Frente a H
 
 La Figura~\ref{fig:ch7_modelo_medicion} compara las p\'erdidas medidas con las del modelo en los ocho puntos. En las tres modulaciones la medici\'on sigue la tendencia del modelo, con un \textit{offset} que se mantiene parecido en todo el rango. Este \textit{offset} corresponde a efectos que el modelo no incluye, principalmente el rizado de corriente y las energ\'ias de conmutaci\'on reales del m\'odulo.
 
-\begin{figure}[tb]
+\begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig_modelo_medicion.pdf}
+  \includegraphics[width=0.92\textwidth]{figures/fig_modelo_medicion.pdf}
   \caption[P\'erdidas medidas y del modelo en los ocho puntos]{P\'erdidas medidas y del modelo en los ocho puntos. Las l\'ineas segmentadas est\'an desplazadas en el \textit{offset} promedio de cada modulaci\'on.}
   \label{fig:ch7_modelo_medicion}
 \end{figure}
@@ -169,9 +170,9 @@ A baja carga, un cambio peque\~no en watts modifica mucho el porcentaje. En $I_d
 
 La compensaci\'on se prob\'o en el prototipo a \SI{5}{\kilo\watt}, con una tensi\'on de red distorsionada por el emulador. Esta contiene un quinto y un s\'eptimo arm\'onico de 8\%, y un und\'ecimo y un decimotercero de 4\%. La Figura~\ref{fig:ch7_comp} muestra las formas de onda y el espectro de la corriente. Durante los primeros \SI{0.3}{\second} el patr\'on no considera los arm\'onicos de la red, que producen corrientes a trav\'es del filtro y elevan la TDD a 29.5\%.
 
-\begin{figure}[tb]
+\begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig_compensacion.pdf}
+  \includegraphics[width=0.86\textwidth]{figures/fig_compensacion.pdf}
   \caption[Compensaci\'on de arm\'onicos de red medida en el prototipo]{Compensaci\'on de arm\'onicos de red medida en el prototipo a \SI{5}{\kilo\watt}. (a) y (b) Tensi\'on de red, corriente de red y tensi\'on del convertidor. (c) Espectro de la corriente de red.}
   \label{fig:ch7_comp}
 \end{figure}

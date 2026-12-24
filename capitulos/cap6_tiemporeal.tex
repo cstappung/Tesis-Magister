@@ -33,7 +33,7 @@ Los \'angulos se optimizan con un programa cuadr\'atico secuencial (SQP). En cad
 
 El c\'alculo de una iteraci\'on se reparte en cinco tramos de costo similar, uno por per\'iodo de control $T_s$ (Figura~\ref{fig:ch6_tiempo}(b)). Una iteraci\'on se completa entonces cada $5T_s=\SI{1}{\milli\second}$, y un per\'iodo fundamental de \SI{20}{\milli\second} contiene 20 iteraciones. Mientras se calcula el paso siguiente se sigue aplicando el \'ultimo patr\'on v\'alido. El optimizador se implement\'o como un bloque MATLAB Function en una plataforma OPAL-RT OP4510 con $T_s=\SI{200}{\micro\second}$, y su ejecuci\'on ocupa alrededor del 30\% de cada per\'iodo de control.
 
-\begin{figure}[tb]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_rt_tiempo.pdf}
   \caption[Iteraciones del optimizador en el tiempo]{(a) Cada iteraci\'on parte de los \'angulos que entreg\'o la anterior. (b) Reparto de una iteraci\'on en cinco per\'iodos de control.}
@@ -42,7 +42,7 @@ El c\'alculo de una iteraci\'on se reparte en cinco tramos de costo similar, uno
 
 La Tabla~\ref{tab:ch6_etapas} resume c\'omo se dividen las funciones entre ambas etapas. La etapa fuera de l\'inea entrega un patr\'on de bajas p\'erdidas para una red sin distorsi\'on, y la etapa en l\'inea lo mantiene dentro de la norma durante la operaci\'on.
 
-\begin{table}[tb]
+\begin{table}[!htbp]
   \centering
   \caption[Divisi\'on de funciones entre las etapas fuera de l\'inea y en l\'inea]{Divisi\'on de funciones entre la etapa fuera de l\'inea y la etapa en l\'inea.}
   \label{tab:ch6_etapas}
@@ -218,7 +218,7 @@ El l\'imite de cada arm\'onico y el de la TDD entran en la funci\'on objetivo a 
 \end{equation}
 donde $\varepsilon_n$ es el l\'imite de IEEE~519 del arm\'onico $n$ en unidades espectrales, $\ITDD^{\max}=5\%$, y $\rho$ y $\rho_T$ son m\'argenes de seguridad (Figura~\ref{fig:ch6_pesos}). El factor de cada actualizaci\'on se limita al intervalo $[0.9,\,4]$. As\'i, un peso puede crecer r\'apido cuando se supera un l\'imite, pero disminuye lentamente, lo que evita oscilaciones en torno a \'el. Los pesos se mantienen adem\'as dentro de $[\kappa_{\min},\kappa_{\max}]$.
 
-\begin{figure}[tb]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_pesos.pdf}
   \caption[Lazo de los pesos adaptativos]{Lazo de los pesos adaptativos para el arm\'onico $n$. El de la TDD tiene la misma estructura.}
@@ -247,7 +247,7 @@ La reinicializaci\'on cambia el patr\'on de forma abrupta e introduce un transit
 
 El Algoritmo~\ref{alg:ch6_rtopp} re\'une el procedimiento completo y la Tabla~\ref{tab:ch6_parametros} lista los pesos y m\'argenes utilizados.
 
-\begin{algorithm}[t]
+\begin{algorithm}[!htbp]
   \caption{Optimizaci\'on del patr\'on en tiempo real}
   \label{alg:ch6_rtopp}
   \begin{algorithmic}[1]
@@ -269,7 +269,7 @@ El Algoritmo~\ref{alg:ch6_rtopp} re\'une el procedimiento completo y la Tabla~\r
   \end{algorithmic}
 \end{algorithm}
 
-\begin{table}[t]
+\begin{table}[!htbp]
   \centering
   \caption{Pesos y m\'argenes del optimizador en tiempo real.}
   \label{tab:ch6_parametros}

@@ -19,9 +19,10 @@ Sustituyendo la suma de escalones e intercambiando suma e integral,
 \begin{align*}
   a_n &= \frac{2}{\pi}\sum_{i=1}^{2d}\Delta u_i\int_{\alpha_i}^{\pi}\cos(n\theta)\,d\theta
        = \frac{2}{n\pi}\sum_{i=1}^{2d}\Delta u_i\big(\sin(n\pi)-\sin(n\alpha_i)\big)
-       = -\frac{2}{n\pi}\sum_{i=1}^{2d}\Delta u_i\sin(n\alpha_i),\\
+       \\
+      &= -\frac{2}{n\pi}\sum_{i=1}^{2d}\Delta u_i\sin(n\alpha_i),\\
   b_n &= \frac{2}{\pi}\sum_{i=1}^{2d}\Delta u_i\int_{\alpha_i}^{\pi}\sin(n\theta)\,d\theta
-       = \frac{2}{n\pi}\sum_{i=1}^{2d}\Delta u_i\big(\cos(n\alpha_i)-\cos(n\pi)\big)
-       = \frac{2}{n\pi}\sum_{i=1}^{2d}\Delta u_i\cos(n\alpha_i),
+       = \frac{2}{n\pi}\sum_{i=1}^{2d}\Delta u_i\big(\cos(n\alpha_i)-\cos(n\pi)\big) \\
+      &= \frac{2}{n\pi}\sum_{i=1}^{2d}\Delta u_i\cos(n\alpha_i),
 \end{align*}
-donde se us\'o $\sin(n\pi)=0$ y, en la segunda l\'inea, $\cos(n\pi)\sum_i\Delta u_i=0$. Estas son las expresiones~\eqref{eq:ch3_fourier_alpha}. El paso a~\eqref{eq:ch3_fourier} se explica en la Secci\'on~\ref{sec:ch3_virtual}: para $n$ impar, $\Delta u_i\sin(n\alpha_i)=\sin(n\gamma_i)$ y $\Delta u_i\cos(n\alpha_i)=\cos(n\gamma_i)$, con $\gamma_i$ definido por~\eqref{eq:ch3_virtual}.
+donde se us\'o $\sin(n\pi)=0$ y, en $b_n$, $\cos(n\pi)\sum_i\Delta u_i=0$. Estas son las expresiones~\eqref{eq:ch3_fourier_alpha}. El paso a~\eqref{eq:ch3_fourier} se explica en la Secci\'on~\ref{sec:ch3_virtual}: para $n$ impar, $\Delta u_i\sin(n\alpha_i)=\sin(n\gamma_i)$ y $\Delta u_i\cos(n\alpha_i)=\cos(n\gamma_i)$, con $\gamma_i$ definido por~\eqref{eq:ch3_virtual}.

@@ -65,7 +65,7 @@ La hip\'otesis se considerar\'a cumplida si, en las mismas condiciones de operac
 \section{Objetivos}\label{sec:ch1_objetivos}
 %------------------------------------------------------------------------------
 
-Para verificar la hip\'otesis se plantea un objetivo general, que expresa el prop\'osito de la tesis, y cinco objetivos espec\'ificos, que corresponden a las etapas necesarias para alcanzarlo.
+Para verificar la hip\'otesis se plantea un objetivo general y cinco objetivos espec\'ificos, que corresponden a las etapas necesarias para alcanzarlo.
 
 \subsection{Objetivo general}
 
@@ -107,9 +107,9 @@ Los resultados de esta tesis dan origen a las siguientes publicaciones:
 
 La Figura~\ref{fig:ch1_esquema} muestra el esquema completo antes de entrar en detalle. Una tabla de patrones calculados fuera de l\'inea para minimizar las p\'erdidas dentro de los l\'imites de IEEE~519 (Cap\'itulos~\ref{ch3} a~\ref{ch5}) inicializa una optimizaci\'on que los ajusta en l\'inea durante la operaci\'on, incluida la compensaci\'on de los arm\'onicos de red estimados por un observador. El patr\'on resultante se denomina RT-OPP, y cada bloque se detalla en la Secci\'on~\ref{sec:ch6_arquitectura}.
 
-\begin{figure}[t]
+\begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig_esquema_control.png}
+  \includegraphics[width=0.92\textwidth]{figures/fig_esquema_control.png}
   \caption[Esquema de control con el RT-OPP]{Esquema de control del inversor T-Type conectado a la red con el RT-OPP.}
   \label{fig:ch1_esquema}
 \end{figure}
@@ -120,10 +120,10 @@ La Figura~\ref{fig:ch1_esquema} muestra el esquema completo antes de entrar en d
 
 Se trata de una investigaci\'on aplicada y experimental, en la que el esquema se construye a partir de modelos anal\'iticos, se eval\'ua en simulaci\'on y se valida en un prototipo de laboratorio. El trabajo se desarroll\'o en cuatro etapas sucesivas, que muestra la Figura~\ref{fig:ch1_etapas}, y cada una entrega a la siguiente un insumo concreto.
 
-\begin{figure}[tb]
+\begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig_metodologia.pdf}
-  \caption[Etapas del trabajo]{Etapas del trabajo. Bajo cada etapa se indican sus elementos principales y el cap\'itulo en que se desarrolla. La tabla de patrones es el resultado de la optimizaci\'on fuera de l\'inea y el punto de partida de la optimizaci\'on en l\'inea.}
+  \includegraphics[width=0.92\textwidth]{figures/fig_metodologia.pdf}
+  \caption[Etapas del trabajo]{Etapas del trabajo. Bajo cada etapa se indican sus elementos principales y el cap\'itulo en que se desarrolla.}
   \label{fig:ch1_etapas}
 \end{figure}
 
@@ -134,10 +134,10 @@ Se trata de una investigaci\'on aplicada y experimental, en la que el esquema se
   \item \textbf{Montaje experimental y validaci\'on.} Se dise\~n\'o un montaje con el prototipo T-Type SiC, un emulador de red y la plataforma de tiempo real (Secci\'on~\ref{sec:ch7_setup}). El esquema se compar\'o, en simulaci\'on y en el prototipo, con dos modulaciones de portadora ajustadas a la menor frecuencia que cumple IEEE~519, de modo que todas las estrategias se comparan con igual cumplimiento arm\'onico. Las p\'erdidas se midieron como la diferencia entre la potencia que el convertidor toma del enlace de continua y la que entrega en el lado de alterna.
 \end{enumerate}
 
-El alcance del trabajo queda definido por las caracter\'isticas del sistema estudiado. Como el convertidor es trif\'asico de tres hilos, los arm\'onicos m\'ultiplos de tres no circulan por las corrientes de l\'inea, y la optimizaci\'on considera los 17 arm\'onicos impares no m\'ultiplos de tres hasta el orden 50, incluida la fundamental. Para que el patr\'on cumpla la norma en cualquier punto de conexi\'on, los l\'imites de IEEE~519 se toman para la raz\'on de cortocircuito m\'as restrictiva, $I_{\mathrm{sc}}/I_L<20$. El n\'umero de pulsos por semiciclo se fij\'o en $d=19$, dos m\'as de los necesarios para controlar esos arm\'onicos, de modo que la optimizaci\'on en l\'inea disponga de margen para compensar la distorsi\'on de la red. El modelo de p\'erdidas supone corriente sinusoidal y toma las energ\'ias de conmutaci\'on de la hoja de datos del m\'odulo, supuestos que se contrastan con las mediciones en el Cap\'itulo~\ref{ch7}. Por \'ultimo, la validaci\'on se realiza en laboratorio, con un emulador de red que permite imponer arm\'onicos de fondo controlados.
+El alcance del trabajo queda definido por las caracter\'isticas del sistema estudiado. Como el convertidor es trif\'asico de tres hilos, los arm\'onicos m\'ultiplos de tres no circulan por las corrientes de l\'inea, y la optimizaci\'on considera los 17 arm\'onicos impares no m\'ultiplos de tres hasta el orden 50, incluida la fundamental. Para que el patr\'on cumpla la norma en cualquier punto de conexi\'on, los l\'imites de IEEE~519 se toman para la raz\'on de cortocircuito m\'as restrictiva, $I_{\mathrm{sc}}/I_L<20$. El n\'umero de pulsos por semiciclo se fij\'o en $d=19$, dos m\'as de los necesarios para controlar esos arm\'onicos, de modo que la optimizaci\'on en l\'inea disponga de margen para compensar la distorsi\'on de la red. El modelo de p\'erdidas supone corriente sinusoidal y toma las energ\'ias de conmutaci\'on de la hoja de datos del m\'odulo, supuestos que se contrastan con las mediciones en el Cap\'itulo~\ref{ch7}. Por \'ultimo, la validaci\'on se realiza en laboratorio, con un emulador de red que permite imponer arm\'onicos de fondo.
 
 %------------------------------------------------------------------------------
 \section{Estructura de la tesis}\label{sec:ch1_organizacion}
 %------------------------------------------------------------------------------
 
-La Figura~\ref{fig:ch1_etapas} resume tambi\'en la organizaci\'on del documento. El Cap\'itulo~\ref{ch2} presenta los fundamentos necesarios (convertidor T-Type, filtro LCL, norma IEEE~519 y familias de modulaci\'on) y revisa la literatura sobre OPP y su uso en l\'inea, para ubicar con precisi\'on la brecha que aborda la tesis. Los Cap\'itulos~\ref{ch3} y~\ref{ch4} construyen los dos modelos sobre los que descansa todo lo dem\'as: el Cap\'itulo~\ref{ch3} formula el patr\'on multipolar como variable de optimizaci\'on continua y el Cap\'itulo~\ref{ch4} deriva las p\'erdidas del convertidor en funci\'on de esa misma variable. El Cap\'itulo~\ref{ch5} re\'une ambos modelos en el problema fuera de l\'inea, describe c\'omo se resolvi\'o y c\'omo se construy\'o la tabla de patrones, y analiza los patrones obtenidos. El Cap\'itulo~\ref{ch6} describe la arquitectura en l\'inea (control de corriente, observador arm\'onico y tabla) y desarrolla el optimizador en tiempo real. El Cap\'itulo~\ref{ch7} presenta la validaci\'on en simulaci\'on y en el prototipo de \SI{10}{\kilo\watt}, incluida la compensaci\'on de arm\'onicos de red, y compara el modelo con las mediciones. El Cap\'itulo~\ref{ch8} contrasta los resultados con la hip\'otesis y los objetivos, y propone l\'ineas de trabajo futuro. El Anexo~\ref{apA} obtiene los coeficientes de Fourier del patr\'on, y el Anexo~\ref{apB} detalla los resultados de p\'erdidas en cada punto de operaci\'on ensayado.
+La Figura~\ref{fig:ch1_etapas} resume tambi\'en la organizaci\'on del documento. El Cap\'itulo~\ref{ch2} presenta los fundamentos necesarios y revisa la literatura sobre OPP y su uso en l\'inea, para ubicar con precisi\'on la brecha que aborda la tesis. El Cap\'itulo~\ref{ch3} formula el patr\'on multipolar como variable de optimizaci\'on continua y el Cap\'itulo~\ref{ch4} deriva las p\'erdidas del convertidor en funci\'on de esa misma variable. El Cap\'itulo~\ref{ch5} re\'une ambos modelos en el problema fuera de l\'inea, describe c\'omo se resolvi\'o y c\'omo se construy\'o la tabla de patrones, y analiza los patrones obtenidos. El Cap\'itulo~\ref{ch6} describe la arquitectura en l\'inea y desarrolla el optimizador en tiempo real. El Cap\'itulo~\ref{ch7} presenta la validaci\'on en simulaci\'on y en el prototipo de \SI{10}{\kilo\watt}, incluida la compensaci\'on de arm\'onicos de red, y compara el modelo con las mediciones. El Cap\'itulo~\ref{ch8} contrasta los resultados con la hip\'otesis y los objetivos, y propone l\'ineas de trabajo futuro. El Anexo~\ref{apA} obtiene los coeficientes de Fourier del patr\'on, y el Anexo~\ref{apB} detalla los resultados de p\'erdidas en cada punto de operaci\'on ensayado.

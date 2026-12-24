@@ -391,3 +391,10 @@ Basada en la review de Zhang, Chen y Xu (IEEE TPEL, 2025) anotada por el autor.
 - **Cap. 8:** corrección del OPP en una red real, punto medio como trabajo futuro y casos donde el esquema conviene más.
 - **Figura 7.2:** un color por señal y una escala más amplia, de 325 a 425 V, en la tensión del punto medio.
 - **Punto medio:** se agrega la operación trifásica como razón de la baja oscilación (Caps. 7 y 8).
+
+## Ronda 22: revisión visual
+- **Figuras 7.5 a 7.7:** mapas de pérdidas más grandes. La 7.5 ocupa una página, con una modulación por fila, y las 7.6 y 7.7 usan todo el ancho.
+- **Espacios vacíos:** las figuras y tablas quedan cerca del texto que las cita, los párrafos ya no se estiran y se eliminaron las páginas con solo un recuadro o pocas líneas. La tesis baja de 113 a 110 páginas.
+- **Cap. 4:** título más corto, "Pérdidas del T-Type en función de los ángulos", para que quepa en una línea.
+- **Textos:** recortes menores en los Caps. 1, 2, 3, 4 y 7, sin cambios de contenido.
+- **Anexo A:** las ecuaciones ya no se salen del margen. **Anexo B:** la tabla queda junto al texto.

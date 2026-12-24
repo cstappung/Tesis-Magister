@@ -11,7 +11,7 @@ Este cap\'itulo presenta los fundamentos del sistema estudiado y sit\'ua el trab
 Cada rama del inversor T-Type de tres niveles se compone de cuatro interruptores (Figura~\ref{fig:ch2_ttype}). Los interruptores exteriores $S_1$ y $S_4$ conectan la salida de la rama con los polos positivo (P) y negativo (N) del enlace de continua, como en un medio puente convencional. Los interruptores interiores $S_2$ y $S_3$, conectados en serie con polaridades opuestas (en antiserie), forman un interruptor bidireccional entre la salida y el punto medio (O) del enlace, definido por dos condensadores en serie \cite{Schweizer2013TType}.
 La tensi\'on de salida de la rama respecto del punto medio puede tomar, por lo tanto, tres valores: $+\Vdc/2$, $0$ y $-\Vdc/2$, que en lo sucesivo se representan por el nivel normalizado $u\in\{-1,0,+1\}$.
 
-\begin{figure}[t]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_ttype_estados.pdf}
   \caption[Rama del inversor T-Type y sus tres estados de conducci\'on]{Rama del inversor T-Type de tres niveles y sus estados de conducci\'on P, O y N para corriente positiva, es decir, saliente de la rama. En rojo se destacan los interruptores encendidos y el camino que sigue la corriente en cada estado.}
@@ -20,7 +20,7 @@ La tensi\'on de salida de la rama respecto del punto medio puede tomar, por lo t
 
 La Tabla~\ref{tab:ch2_estados} resume qu\'e dispositivos conducen en cada estado. En los estados P y N la corriente atraviesa un \'unico dispositivo, $S_1$ o $S_4$ respectivamente; en el estado O atraviesa la conexi\'on en serie de $S_2$ y $S_3$. Esta asimetr\'ia en el n\'umero de dispositivos en el camino de conducci\'on es la base del modelo de p\'erdidas de conducci\'on del Cap\'itulo~\ref{ch4}. Si los cuatro dispositivos tienen la misma resistencia de conducci\'on, en los niveles extremos la corriente encuentra la mitad de la resistencia que en el nivel cero.
 
-\begin{table}[t]
+\begin{table}[!htbp]
   \centering
   \caption{Estados de conducci\'on de una rama del inversor T-Type.}
   \label{tab:ch2_estados}
@@ -37,7 +37,7 @@ La Tabla~\ref{tab:ch2_estados} resume qu\'e dispositivos conducen en cada estado
 
 El convertidor NPC tambi\'en produce tres niveles, pero en sus estados P y N la corriente atraviesa dos dispositivos en serie, mientras que en el T-Type atraviesa uno solo (Figura~\ref{fig:ch2_npc_ttype}). Con menos semiconductores en el camino de conducci\'on, el T-Type tiene menores p\'erdidas de conducci\'on y resulta m\'as eficiente a baja frecuencia de conmutaci\'on \cite{Lee2015NPCTType,Alemi2014TType}. La contrapartida es que $S_1$ y $S_4$ deben bloquear la tensi\'on completa del enlace, $\Vdc$, y no la mitad, como los dispositivos del NPC. Como se discuti\'o en la Secci\'on~\ref{sec:ch1_motivacion}, con MOSFET de SiC esa exigencia se cumple con un \'unico dispositivo de \SI{1.2}{\kilo\volt}. Si adem\'as la modulaci\'on se restringe a transiciones entre niveles adyacentes ($\pm1 \leftrightarrow 0$), cada conmutaci\'on ocurre bajo $\Vdc/2$ y sus p\'erdidas son equivalentes a las de un NPC, aunque $S_1$ y $S_4$ siguen dimensionados para bloquear $\Vdc$. Esa restricci\'on se impone expl\'icitamente en la formulaci\'on del Cap\'itulo~\ref{ch3}.
 
-\begin{figure}[tb]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=0.85\textwidth]{figures/fig_npc_ttype.pdf}
   \caption[Rama de un convertidor NPC y de un T-Type]{Rama de un convertidor NPC (a) y de un T-Type (b). En rojo se destaca el camino de la corriente positiva en el estado P.}
@@ -67,7 +67,7 @@ La norma IEEE~519 \cite{IEEE519} fija l\'imites a la distorsi\'on de la corrient
 
 La Tabla~\ref{tab:ch2_ieee519} re\'une los l\'imites de la norma para los arm\'onicos impares. Cuanto mayor es la raz\'on de cortocircuito, m\'as robusto es el punto de conexi\'on y m\'as holgados son los l\'imites. En esta tesis se adopta la fila m\'as restrictiva, $I_{\mathrm{sc}}/I_L<20$, que corresponde a una conexi\'on d\'ebil y cubre, por lo tanto, cualquier punto de conexi\'on m\'as robusto. Los arm\'onicos pares est\'an limitados al 25\% del valor del rango impar correspondiente, pero la simetr\'ia de media onda que se adopta en el Cap\'itulo~\ref{ch3} los anula por construcci\'on. % TODO: verificar los valores de la Tabla y la regla de 25 % para pares con el texto de IEEE Std 519-2022 (Tabla 2, V <= 69 kV); los valores impares coinciden con la escalera de la Fig. 6(b) del paper.
 
-\begin{table}[t]
+\begin{table}[!htbp]
   \centering
   \caption[L\'imites de distorsi\'on de corriente de IEEE~519]{L\'imites de distorsi\'on de corriente de IEEE~519 para sistemas de \SI{120}{\volt} a \SI{69}{\kilo\volt}, en por ciento de $I_L$ (arm\'onicos impares). En negrita, la fila adoptada en esta tesis.}
   \label{tab:ch2_ieee519}
@@ -88,7 +88,7 @@ La Tabla~\ref{tab:ch2_ieee519} re\'une los l\'imites de la norma para los arm\'o
 
 La Tabla~\ref{tab:ch2_ieee519} muestra que los l\'imites individuales de alto orden, de 0.6\% y 0.3\%, son mucho m\'as estrictos que lo que el l\'imite global de 5\% exigir\'ia por s\'i solo a un arm\'onico aislado. Esta diferencia es determinante al comparar modulaciones. Una modulaci\'on de portadora concentra su contenido arm\'onico en bandas laterales de alto orden, de modo que su cumplimiento lo deciden los l\'imites individuales y no la TDD. Esas bandas laterales deben quedar por encima del orden 50, donde la norma ya no impone l\'imites, y la frecuencia de portadora necesaria para lograrlo deja la TDD muy por debajo de lo permitido. La Figura~\ref{fig:ch2_portadora} muestra esta situaci\'on con el espectro simulado de la corriente de red en el punto nominal, frente a la escalera de l\'imites individuales. La banda lateral de PWM, en torno al orden 57, queda justo por encima del orden 50, y la de H6-GDPWM, en torno al orden 81, fuera del rango graficado. Bajo el orden 50, el contenido de ambas queda muy por debajo de los l\'imites. Un patr\'on optimizado, en cambio, puede llevar la TDD hasta el l\'imite y convertir el margen restante en una reducci\'on de p\'erdidas. Por esta raz\'on, en esta tesis las modulaciones se comparan \emph{a igual cumplimiento} de IEEE~519 y no a igual frecuencia de conmutaci\'on. Esta asimetr\'ia se cuantifica en el Cap\'itulo~\ref{ch7}.
 
-\begin{figure}[tb]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_espectro.pdf}
   \caption[Espectro de la corriente de red frente a los l\'imites de IEEE~519]{Espectro simulado de la corriente de red en el punto nominal, con PWM a \SI{2850}{\hertz}, H6-GDPWM a \SI{4050}{\hertz} y el RT-OPP propuesto, frente a los l\'imites individuales de IEEE~519.}
@@ -118,7 +118,7 @@ Cuando la frecuencia de portadora se acerca a la fundamental, las dos familias a
 
 La idea se remonta a \citeA{Turnbull1964}, quien propuso ubicar las conmutaciones de un inversor para eliminar arm\'onicos seleccionados, y fue generalizada por \citeA{Patel1973} para un n\'umero arbitrario de arm\'onicos. Poco despu\'es, \citeA{Buja1977} plantearon minimizar la distorsi\'on de la corriente en lugar de anular arm\'onicos individuales, lo que dio origen a los patrones de pulsos \'optimos (\textit{optimal pulse patterns}, OPP). Desde entonces, los objetivos se han diversificado hacia el cumplimiento de c\'odigos de red, la reducci\'on de la tensi\'on de modo com\'un, la estabilidad del punto neutro y, m\'as recientemente, las p\'erdidas y la temperatura de los semiconductores. La Figura~\ref{fig:ch2_historia} resume esa evoluci\'on, y la Secci\'on~\ref{sec:ch2_opp} presenta su formulaci\'on.
 
-\begin{figure}[tb]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_historia_opp.pdf}
   \caption[Evoluci\'on de la modulaci\'on programada]{Evoluci\'on de los objetivos y de la aplicaci\'on en l\'inea de la modulaci\'on programada. Bajo cada hito se indica el trabajo que lo introdujo.}
@@ -166,8 +166,8 @@ para $n$ impar. Es la forma m\'as usada, porque ofrece el problema m\'as peque\~
 
 \paragraph{Simetr\'ia de media onda (HWS)} Exige solo la antisimetr\'ia entre semiciclos. Se anulan la componente continua y los arm\'onicos pares, pero los coeficientes en seno y en coseno de los arm\'onicos impares quedan libres. El patr\'on queda definido por los $2d$ \'angulos del primer semiciclo,
 \begin{equation}
-  a_n = -\frac{2}{n\pi}\sum_{i=1}^{2d}\Delta u_i\sin(n\alpha_i),\qquad
-  b_n = \frac{2}{n\pi}\sum_{i=1}^{2d}\Delta u_i\cos(n\alpha_i),\qquad
+  a_n = -\frac{2}{n\pi}\sum_{i=1}^{2d}\Delta u_i\sin(n\alpha_i),\quad
+  b_n = \frac{2}{n\pi}\sum_{i=1}^{2d}\Delta u_i\cos(n\alpha_i),\quad
   0<\alpha_1<\dots<\alpha_{2d}<\pi .
   \label{eq:ch2_hws}
 \end{equation}
@@ -245,7 +245,7 @@ En ambos casos el producto $\Delta u_i\sin(n\alpha_i)$ es igual a $\sin(n\gamma_
 \end{equation}
 La variable entera desaparece de los coeficientes y el patr\'on queda descrito por un \'unico vector continuo $\boldsymbol{\gamma}=[\gamma_1,\dots,\gamma_{2d}]^T$. El \textit{solver} decide a la vez la posici\'on y el sentido de cada transici\'on, porque desplazar un \'angulo virtual a trav\'es de $\pi$ cambia su sentido, y ya no es necesario resolver el problema para cada secuencia posible.
 
-El \'angulo virtual no garantiza, sin embargo, que el patr\'on respete los tres niveles disponibles. Dos transiciones ascendentes consecutivas llevar\'ian la salida de $0$ a $+2$, un nivel que el convertidor no puede producir. Por eso el modelo de \citeA{Koukoula2024Junction}, que usa el \'angulo virtual, conserva una restricci\'on entera de nivel, $-1\le u_i\le 1$, sobre los niveles reconstruidos a partir de los \'angulos. Esa restricci\'on obliga a transformar $\boldsymbol{\gamma}$ en sentidos $\Delta u_i$ y a recalcular los niveles en cada iteraci\'on del \textit{solver}. El Cap\'itulo~\ref{ch3} la reemplaza por desigualdades lineales en los \'angulos virtuales, con lo que la formulaci\'on queda completamente continua.
+El \'angulo virtual no garantiza, sin embargo, que el patr\'on respete los tres niveles disponibles. Dos transiciones ascendentes consecutivas llevar\'ian la salida de $0$ a $+2$, un nivel que el convertidor no puede producir. Por eso el modelo de \citeA{Koukoula2024Junction}, que usa el \'angulo virtual, conserva una restricci\'on entera de nivel, $-1\le u_i\le 1$, sobre los niveles reconstruidos a partir de los \'angulos. Esa restricci\'on obliga a transformar $\boldsymbol{\gamma}$ en sentidos $\Delta u_i$ y a recalcular los niveles en cada iteraci\'on del \textit{solver}. El Cap\'itulo~\ref{ch3} la reemplaza por desigualdades lineales en los \'angulos virtuales.
 
 %------------------------------------------------------------------------------
 \section{M\'etodos de soluci\'on}\label{sec:ch2_solucion}
@@ -253,7 +253,7 @@ El \'angulo virtual no garantiza, sin embargo, que el patr\'on respete los tres 
 
 Los problemas~\eqref{eq:ch2_she} a~\eqref{eq:ch2_general} son no lineales y, en general, no convexos, por lo que resolverlos es una parte central de la modulaci\'on programada. Los m\'etodos empleados se agrupan en tres tipos \cite{Zhang2025HPM}, que la Tabla~\ref{tab:ch2_metodos} compara.
 
-\begin{table}[!htb]
+\begin{table}[!htbp]
   \centering
   \caption[Comparaci\'on de los m\'etodos de soluci\'on]{Comparaci\'on de los m\'etodos de soluci\'on de la modulaci\'on programada.}
   \label{tab:ch2_metodos}
@@ -317,7 +317,7 @@ La tercera familia es la que sigue esta tesis. Los patrones se calculan fuera de
 
 La Tabla~\ref{tab:ch2_sintesis} resume las l\'ineas revisadas y lo que a cada una le falta respecto del problema planteado en la Secci\'on~\ref{sec:ch1_problema}. % TODO: ampliar la revision con trabajos adicionales (por ejemplo, de los ultimos dos a\~nos) si el comite lo solicita; el paper base cita 30 referencias.
 
-\begin{table}[t]
+\begin{table}[!htbp]
   \centering
   \caption{S\'intesis de la revisi\'on y aspectos no cubiertos respecto del problema de la tesis.}
   \label{tab:ch2_sintesis}

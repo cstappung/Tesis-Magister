@@ -6,9 +6,9 @@ Total: 17 pendientes.
 
 ## main.tex
 
-- [main.tex:146](main.tex#L146) nombre completo del autor
-- [main.tex:153](main.tex#L153) correo institucional
-- [main.tex:158](main.tex#L158) completar comision, invitado y representante de Postgrado
+- [main.tex:156](main.tex#L156) nombre completo del autor
+- [main.tex:163](main.tex#L163) correo institucional
+- [main.tex:168](main.tex#L168) completar comision, invitado y representante de Postgrado
 
 ## capitulos/cap1_introduccion.tex
 
@@ -32,9 +32,9 @@ Total: 17 pendientes.
 
 ## capitulos/cap7_resultados.tex
 
-- [capitulos/cap7_resultados.tex:38](capitulos/cap7_resultados.tex#L38) cuantificar la incertidumbre de la medicion diferencial de perdidas; con ahorros medidos de 0.5 W en baja carga, condiciona la afirmacion de menores perdidas en todos los puntos.
-- [capitulos/cap7_resultados.tex:49](capitulos/cap7_resultados.tex#L49) si se dispone, agregar el espectro medido de PWM y H6-GDPWM en el prototipo para respaldar la igualdad de cumplimiento.
-- [capitulos/cap7_resultados.tex:72](capitulos/cap7_resultados.tex#L72) agregar la validacion en PLECS (modelo de simulacion, que se valido y como se compara con el prototipo); el autor la agregara mas adelante.
-- [capitulos/cap7_resultados.tex:180](capitulos/cap7_resultados.tex#L180) si se dispone, agregar trazas de convergencia del optimizador (TDD, pesos kappa_n y perdidas modeladas por iteracion) y evidencia de reinicializaciones.
-- [capitulos/cap7_resultados.tex:183](capitulos/cap7_resultados.tex#L183) si se dispone, respaldar con la corriente RMS medida con y sin compensacion.
-- [capitulos/cap7_resultados.tex:193](capitulos/cap7_resultados.tex#L193) si se dispone de resultados adicionales (por ejemplo, transitorios ante escalones de referencia de potencia o cambio de celda de phi con reinicializacion), agregarlos aqui; no estan en el paper. El autor tiene fotos y CSV de mediciones.
+- [capitulos/cap7_resultados.tex:39](capitulos/cap7_resultados.tex#L39) cuantificar la incertidumbre de la medicion diferencial de perdidas; con ahorros medidos de 0.5 W en baja carga, condiciona la afirmacion de menores perdidas en todos los puntos.
+- [capitulos/cap7_resultados.tex:50](capitulos/cap7_resultados.tex#L50) si se dispone, agregar el espectro medido de PWM y H6-GDPWM en el prototipo para respaldar la igualdad de cumplimiento.
+- [capitulos/cap7_resultados.tex:73](capitulos/cap7_resultados.tex#L73) agregar la validacion en PLECS (modelo de simulacion, que se valido y como se compara con el prototipo); el autor la agregara mas adelante.
+- [capitulos/cap7_resultados.tex:181](capitulos/cap7_resultados.tex#L181) si se dispone, agregar trazas de convergencia del optimizador (TDD, pesos kappa_n y perdidas modeladas por iteracion) y evidencia de reinicializaciones.
+- [capitulos/cap7_resultados.tex:184](capitulos/cap7_resultados.tex#L184) si se dispone, respaldar con la corriente RMS medida con y sin compensacion.
+- [capitulos/cap7_resultados.tex:194](capitulos/cap7_resultados.tex#L194) si se dispone de resultados adicionales (por ejemplo, transitorios ante escalones de referencia de potencia o cambio de celda de phi con reinicializacion), agregarlos aqui; no estan en el paper. El autor tiene fotos y CSV de mediciones.

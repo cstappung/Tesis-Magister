@@ -49,7 +49,7 @@ El problema es no convexo, porque los coeficientes de Fourier son sumas de senos
 
 El problema~\eqref{eq:ch5_nlp} se implement\'o en Julia \cite{Bezanson2017Julia} con el lenguaje de modelado JuMP \cite{Dunning2017JuMP} y se resolvi\'o con Ipopt \cite{Wachter2006Ipopt}, un \textit{solver} local de punto interior. Como la formulaci\'on es continua, no se necesita un \textit{solver} mixto entero ni uno de optimizaci\'on global. El procedimiento tiene tres etapas, que se resumen en la Figura~\ref{fig:ch5_etapas} y usan el mismo \textit{solver}.
 
-\begin{figure}[tb]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_etapas_lut.pdf}
   \caption[Etapas del dise\~no fuera de l\'inea]{Etapas del dise\~no fuera de l\'inea de la tabla de patrones.}
@@ -72,7 +72,7 @@ Con $d=17$ el patr\'on tiene 34 \'angulos, los justos para fijar la fundamental 
 
 La Figura~\ref{fig:ch5_patron87} muestra el patr\'on de la tabla para $M=0.87$ y $\varphi=0$. En el semiciclo positivo aparecen pulsos de nivel $-1$ y en el negativo, pulsos de nivel $+1$, lo que confirma su car\'acter multipolar. Estos pulsos de polaridad opuesta son los grados de libertad que agrega la formulaci\'on multipolar, y el \textit{solver} los usa para cumplir los l\'imites arm\'onicos con menos p\'erdidas.
 
-\begin{figure}[tb]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_lut_patron.pdf}
   \caption[Patr\'on de la tabla para $M=0.87$ y $\varphi=0$]{Patr\'on de la tabla para $M=0.87$ y $\varphi=0$, con $d=19$, junto con la corriente.}
@@ -85,7 +85,7 @@ En torno al m\'aximo de la corriente el patr\'on permanece en un mismo nivel dur
 
 La Figura~\ref{fig:ch5_mapas} muestra que esto se repite para todos los valores de $\varphi$. Las zonas con m\'as conmutaciones siguen a los cruces por cero de la corriente, y las zonas sin conmutaciones, a sus m\'aximos. El \textit{solver} no recibi\'o ninguna indicaci\'on sobre d\'onde ubicar las conmutaciones. Su distribuci\'on es consecuencia del modelo de p\'erdidas y de las restricciones arm\'onicas.
 
-\begin{figure}[tb]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_lut_mapas.pdf}
   \caption[Patrones de la tabla para todos los \'angulos de desplazamiento]{Patrones de la tabla para $M=0.87$ y todos los valores de $\varphi$. (a) Nivel del patr\'on, en azul $+1$ y en rojo $-1$. (b) N\'umero de conmutaciones. Las l\'ineas continuas marcan los m\'aximos de la corriente y las punteadas, sus cruces por cero.}
@@ -96,7 +96,7 @@ La Figura~\ref{fig:ch5_mapas} muestra que esto se repite para todos los valores 
 
 La Figura~\ref{fig:ch5_espectro} muestra el espectro de la corriente de red del patr\'on de la Figura~\ref{fig:ch5_patron87}, calculado con el modelo ideal del filtro LCL. La TDD es de 4.0\%, igual al valor impuesto, y los nueve arm\'onicos de orden 25 o superior quedan en su l\'imite individual. Los dos tipos de l\'imite est\'an activos a la vez, lo que indica que el optimizador us\'o todo el margen arm\'onico disponible para reducir las p\'erdidas.
 
-\begin{figure}[tb]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_lut_espectro.pdf}
   \caption[Espectro del patr\'on de la tabla frente a IEEE 519]{Espectro de la corriente de red para el patr\'on de la tabla con $M=0.87$ y $\varphi=0$, frente a los l\'imites individuales de IEEE~519.}
@@ -107,7 +107,7 @@ La Figura~\ref{fig:ch5_espectro} muestra el espectro de la corriente de red del 
 
 La Figura~\ref{fig:ch5_angulosM} muestra los \'angulos del patr\'on en funci\'on de $M$. Todas las trayectorias son continuas, de modo que la tabla puede recorrerse a lo largo de $M$ sin introducir transitorios de corriente.
 
-\begin{figure}[tb]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_lut_angulos.pdf}
   \caption[\'Angulos de conmutaci\'on en funci\'on del \'indice de modulaci\'on]{\'Angulos virtuales de la tabla en funci\'on de $M$, para $\varphi=0$.}

@@ -41,7 +41,7 @@
 \captionsetup{font=small,labelfont=bf}
 \captionsetup[subfigure]{singlelinecheck=off,justification=centering}
 \usepackage{rotating}              % sidewaysfigure para figuras densas
-\usepackage[section]{placeins}     % los floats no cruzan de seccion
+\usepackage{placeins}              % \FloatBarrier
 \usepackage{siunitx}
 \sisetup{output-decimal-marker={.}, group-minimum-digits=5}
 \usepackage{booktabs,multirow,makecell}
@@ -127,6 +127,16 @@
 \renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
   {1ex \@plus .5ex}{-1em}{\normalfont\bfseries}}
 \makeatother
+
+% Espacio en las paginas: sin estirar los parrafos y con figuras cerca del texto que las cita
+\raggedbottom
+\allowdisplaybreaks[1]
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.7}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
 
 % Ajuste de espacio del titulo (titulo largo)
 \makeatletter
@@ -215,7 +225,7 @@
 \chapter[Formulaci\'on continua del patr\'on multipolar]{Formulaci\'on Continua del Patr\'on Multipolar}\label{ch3}
 \input{./capitulos/cap3_formulacion.tex}
 
-\chapter[P\'erdidas del convertidor T-Type en funci\'on de los \'angulos]{P\'erdidas del Convertidor T-Type en Funci\'on de los \'Angulos}\label{ch4}
+\chapter[P\'erdidas del T-Type en funci\'on de los \'angulos]{P\'erdidas del T-Type en Funci\'on de los \'Angulos}\label{ch4}
 \input{./capitulos/cap4_perdidas.tex}
 
 \chapter[S\'intesis fuera de l\'inea y tabla de patrones]{S\'intesis Fuera de L\'inea y Tabla de Patrones}\label{ch5}
@@ -236,6 +246,8 @@
 \cleardoublepage
 \phantomsection \label{references}
 \renewcommand{\bibname}{REFERENCIAS}
+\newlength{\sangria}\setlength{\sangria}{\parindent}
+\newlength{\entreparrafos}\setlength{\entreparrafos}{\parskip}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 \sloppy
@@ -249,6 +261,8 @@
 %   APENDICES (en esta clase cada apendice es una \section)
 %------------------------------------------------------------------------------
 \appendix
+\setlength{\parindent}{\sangria}
+\setlength{\parskip}{\entreparrafos}
 
 \newpage
 \section[Coeficientes de Fourier del patr\'on]{Coeficientes de Fourier del Patr\'on}\label{apA}
