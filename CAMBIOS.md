@@ -383,3 +383,9 @@ Basada en la review de Zhang, Chen y Xu (IEEE TPEL, 2025) anotada por el autor.
 - **Contenido:** la hipótesis se confirma con las mediciones. El ahorro se explica con los límites individuales y no con el margen de TDD.
 - **Cap. 7:** el ensayo principal de compensación indica el quinto y el séptimo armónico frente a su límite. En el segundo ensayo se retiran las corrientes en ampere.
 - **Cap. 1:** se ajusta la descripción del Cap. 7 y del Anexo A en la estructura de la tesis.
+
+## Ronda 21: formas de onda y punto medio
+- **Cap. 7:** nueva sección "Formas de onda en el prototipo", con una figura de tres columnas (RT-OPP, PWM y H6-GDPWM) y la oscilación del punto medio en cada una.
+- **Datos:** RT-OPP y H6-GDPWM salen de los CSV del osciloscopio. En PWM, la tensión del convertidor es del CSV, la del punto medio se obtiene de ella y las demás se leyeron de la captura.
+- **Cap. 3:** los condensadores del enlace de continua (600 µF) se agregan a la tabla de parámetros.
+- **Cap. 8:** corrección del OPP en una red real, punto medio como trabajo futuro y casos donde el esquema conviene más.
