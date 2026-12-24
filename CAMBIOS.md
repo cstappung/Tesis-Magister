@@ -367,3 +367,12 @@ Basada en la review de Zhang, Chen y Xu (IEEE TPEL, 2025) anotada por el autor.
 - **Se retiran:** las tablas de estrategias y de compensación, y las figuras de desviación promedio, ahorro por punto y margen armónico. La comparación punto a punto entre modelo y medición pasa del Anexo B al Cap. 7.
 - **Cap. 2:** la Figura 2.3 usa el mismo espectro redibujado.
 - **Notas para la defensa:** `docs/defensa/NOTAS_CAP7.md`.
+
+## Ronda 19: comentarios al Cap. 7
+- **Pérdidas y corriente:** la dependencia con I_q se explica con la corriente reactiva del condensador del filtro (4.7 A), que se suma o se resta a la de red.
+- **Espectros:** se indica qué armónico está más cerca de su límite en cada modulación (del 23 al 49 en el RT-OPP, el 19 en PWM y H6-GDPWM).
+- **Mediciones:** se menciona el noveno punto medido y que los puntos con I_d negativo son un reflejo. Se dan promedios y máximos.
+- **Modelo y medición:** la sección se plantea como comparación, con un offset por modulación y sus causas.
+- **Figuras:** 7.4 con líneas finas y sin textos cruzados. 7.5 y 7.6 con los paneles originales del paper y rótulos en castellano.
+- **Redacción:** "RMS" en lugar de "eficaz", descripción de H6-GDPWM y ensayo de compensación.
+- **Cap. 8:** la TDD en régimen se expresa como "a lo sumo 2 %" en lugar de "un tercio del límite".
