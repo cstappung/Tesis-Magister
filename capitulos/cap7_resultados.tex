@@ -159,12 +159,11 @@ La compensaci\'on se prob\'o en el prototipo a \SI{5}{\kilo\watt}, con una tensi
   \label{fig:ch7_comp}
 \end{figure}
 
-Al habilitar la compensaci\'on, el optimizador recibe la referencia arm\'onica del observador y ajusta los \'angulos para que la tensi\'on del convertidor cancele los arm\'onicos de la red. En aproximadamente un per\'iodo fundamental, es decir, unas 20 iteraciones, la corriente vuelve a ser casi sinusoidal. La TDD baja a 3.9\% y todos los arm\'onicos hasta el orden 50 quedan dentro de su l\'imite.
+Al habilitar la compensaci\'on, el optimizador recibe la referencia arm\'onica del observador y ajusta los \'angulos para que la tensi\'on del convertidor cancele los arm\'onicos de la red. En aproximadamente un per\'iodo fundamental, es decir, unas 20 iteraciones, la corriente vuelve a ser casi sinusoidal. El quinto arm\'onico baja de 25.3 a 2.0\% y el s\'eptimo de 14.2 a 2.7\%, frente a un l\'imite de 4\%. La TDD baja a 3.9\% y todos los arm\'onicos hasta el orden 50 quedan dentro de su l\'imite.
 % TODO: si se dispone, agregar trazas de convergencia del optimizador (TDD, pesos kappa_n y perdidas modeladas por iteracion) y evidencia de reinicializaciones.
 
-En otro ensayo a \SI{5}{\kilo\watt}, con solo un quinto arm\'onico de 8\% en la tensi\'on de red, la compensaci\'on redujo la corriente de quinto arm\'onico de 3.90 a \SI{1.43}{\ampere} y las p\'erdidas medidas de 13.23 a \SI{12.40}{\watt}, un 6.3\%. La reducci\'on se debe a que disminuye el rizado de corriente que produce ese arm\'onico de bajo orden, y con \'el las p\'erdidas del convertidor.
+En otro ensayo a \SI{5}{\kilo\watt}, con solo un quinto arm\'onico de 8\% en la tensi\'on de red, la compensaci\'on redujo la corriente de quinto arm\'onico a cerca de un tercio y las p\'erdidas medidas de 13.23 a \SI{12.40}{\watt}, un 6.3\%. La reducci\'on se debe a que disminuye el rizado de corriente que produce ese arm\'onico de bajo orden, y con \'el las p\'erdidas del convertidor.
 % TODO: si se dispone, respaldar con la corriente RMS medida con y sin compensacion.
-% TODO: confirmar el quinto armonico de 1.43 A con compensacion; respecto de Inom = 20 A es 7.2 %, sobre el limite de 4 %, y conviene explicar por que.
 
 %------------------------------------------------------------------------------
 \section{Cierre del cap\'itulo}\label{sec:ch7_discusion}

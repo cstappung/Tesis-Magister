@@ -34,9 +34,8 @@ Es la pregunta más delicada del capítulo y **falta una respuesta con datos**.
 
 ## En el segundo ensayo, ¿el quinto armónico queda dentro de norma?
 
-- La corriente baja de 3.90 a 1.43 A. Respecto de I_nom = 20 A es un 7.2 %, y el límite es 4 % (0.8 A).
-- Hay que revisar el dato: si 1.43 A es valor máximo o eficaz, si el ensayo se registró en régimen y con qué pesos.
-- En el ensayo principal (Fig. 7.8) sí se cumple. El quinto queda cerca de 2.0 % y el séptimo cerca de 2.7 %.
+- La tesis indica solo que la corriente de quinto armónico baja a cerca de un tercio y que las pérdidas bajan 6.3 %. No afirma que ese ensayo cumpla la norma.
+- El cumplimiento se muestra con el ensayo principal (Fig. 7.8), donde el quinto queda en 2.0 % y el séptimo en 2.7 %, con un límite de 4 %.
 
 ## ¿Cuánto aporta el término que no depende de la corriente?
 

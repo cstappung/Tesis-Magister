@@ -376,3 +376,10 @@ Basada en la review de Zhang, Chen y Xu (IEEE TPEL, 2025) anotada por el autor.
 - **Figuras:** 7.4 con líneas finas y sin textos cruzados. 7.5 y 7.6 con los paneles originales del paper y rótulos en castellano.
 - **Redacción:** "RMS" en lugar de "eficaz", descripción de H6-GDPWM y ensayo de compensación.
 - **Cap. 8:** la TDD en régimen se expresa como "a lo sumo 2 %" en lugar de "un tercio del límite".
+
+## Ronda 20: revisión del Cap. 8
+- **Estructura:** hipótesis y objetivos, aportes, limitaciones y trabajo futuro (antes en secciones separadas) y conclusión general. Se elimina la síntesis del trabajo, porque las conclusiones no deben resumir la tesis.
+- **Tablas:** queda solo la de cumplimiento de objetivos, más simple. Se retira la de contribuciones y las listas pasan a párrafos.
+- **Contenido:** la hipótesis se confirma con las mediciones. El ahorro se explica con los límites individuales y no con el margen de TDD.
+- **Cap. 7:** el ensayo principal de compensación indica el quinto y el séptimo armónico frente a su límite. En el segundo ensayo se retiran las corrientes en ampere.
+- **Cap. 1:** se ajusta la descripción del Cap. 7 y del Anexo A en la estructura de la tesis.
