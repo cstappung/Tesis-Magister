@@ -13,6 +13,7 @@ Material que se sacó de la tesis para simplificarla, y preguntas probables. No 
 
 - Con simetría de media onda, u(θ+π) = −u(θ) e i(θ+π) = −i(θ). La corriente hacia el punto medio, (1−|u|)·i, tiene entonces solo armónicos impares. Al sumar las tres fases quedan los múltiplos impares de tres.
 - Por eso su valor medio es cero y la tensión no se desplaza, pero oscila a 150 Hz.
+- Ser trifásico cancela la componente de 50 Hz, pero los múltiplos impares de tres de las tres fases se suman. Con las corrientes medidas y 600 µF, una sola fase del RT-OPP daría unos 37 V y las tres juntas unos 36 V. El rizado es similar con el triple de potencia, es decir, cerca de un tercio para igual potencia. No conviene decir que es menor que con una sola fase sin esta aclaración.
 - Medición a 20 A, oscilación total: RT-OPP 33 V, H6-GDPWM 29 V, PWM 15 V. Amplitud del tercer armónico: 14.2, 13.6 y 7.5 V.
 - Comprobación: con la corriente medida, la oscilación corresponde a unos 690 µF por condensador, frente a los 600 µF reales.
 - En PWM, la tensión del punto medio se obtuvo de la tensión del convertidor, que vale 750 − v_PM en P y −v_PM en N. El mismo método aplicado al OPP y a H6-GDPWM da el tercer armónico con menos de 3 % de diferencia respecto de la medición directa.
