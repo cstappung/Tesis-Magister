@@ -5,9 +5,9 @@ import gzip, json, os
 from estilo import *
 
 D = json.load(gzip.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'datos_ondas.json.gz'))); revista()
-CV = '0.25'
-filas = [('vc', r'$v_{\mathrm{conv}}$ [V]', CV, (-480, 480), [-375, 0, 375], G2), ('vg', '$v_g$ [V]', AZo, (-420, 420), [-300, 0, 300], G),
-         ('ic', r'$i_{\mathrm{conv}}$ [A]', ROo, (-36, 36), [-20, 0, 20], G2), ('ig', '$i_g$ [A]', ROo, (-28, 28), [-20, 0, 20], G), ('vm', r'$v_{\mathrm{PM}}$ [V]', 'k', (350, 400), [360, 375, 390], G)]
+VC, VG, IC, IG, PM = '#5b3f9e', '#1f6fc2', '#e07b1a', '#c8283c', '#12876f'
+filas = [('vc', r'$v_{\mathrm{conv}}$ [V]', VC, (-480, 480), [-375, 0, 375], G2), ('vg', '$v_g$ [V]', VG, (-420, 420), [-300, 0, 300], G),
+         ('ic', r'$i_{\mathrm{conv}}$ [A]', IC, (-36, 36), [-20, 0, 20], G2), ('ig', '$i_g$ [A]', IG, (-28, 28), [-20, 0, 20], G), ('vm', r'$v_{\mathrm{PM}}$ [V]', PM, (325, 425), [350, 375, 400], G)]
 alto = 5.0; izq = 0.66; sep = 0.13; w = (ANCHO - izq - 0.10 - 2 * sep) / 3; h = 0.80; dy = 0.085; fig = plt.figure(figsize=(ANCHO, alto))
 for c, (k, tit) in enumerate([('opp', 'RT-OPP, $d=19$'), ('pwm', 'PWM, 2850 Hz'), ('h6', 'H6-GDPWM, 4050 Hz')]):
     for r, (s, lab, col, yl, yt, lw) in enumerate(filas):
