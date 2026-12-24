@@ -40,9 +40,9 @@ Los dispositivos exteriores conducen durante los pulsos. Cada par $(\gamma_i,\ga
 
 Los dispositivos interiores conducen en los tramos que quedan entre un pulso y el siguiente. El problema es que los l\'imites de esos tramos cambian seg\'un la polaridad de cada pulso. En la Figura~\ref{fig:ch4_conduccion}, el tramo entre los pulsos 2 y 3, ambos de nivel $+1$, va desde el descenso $\gamma_{2+d}-\pi$ hasta el ascenso $\gamma_3$. El tramo entre los pulsos 1 y 2, de polaridad opuesta, va en cambio de un ascenso a otro, de $\gamma_1$ a $\gamma_2$, y el tramo entre los pulsos 4 y 5 va de un descenso a otro, de $\gamma_{4+d}-\pi$ a $\gamma_{5+d}-\pi$. Como la polaridad de cada pulso es un resultado de la optimizaci\'on, no es posible fijar de antemano qu\'e \'angulos delimitan la conducci\'on de $S_2$ y $S_3$.
 
-\begin{figure}[tb]
+\begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig_conduccion.pdf}
+  \includegraphics[width=0.85\textwidth]{figures/fig_conduccion.pdf}
   \caption[Dispositivos que conducen y potencia de conducci\'on]{Conducci\'on en un semiciclo de un patr\'on con $d=5$. (a) Patr\'on de pulsos. (b) Dispositivos que conducen en cada tramo. (c) Potencia de conducci\'on normalizada.}
   \label{fig:ch4_conduccion}
 \end{figure}
@@ -51,9 +51,9 @@ Los dispositivos interiores conducen en los tramos que quedan entre un pulso y e
 
 Para no depender de los l\'imites de $S_2$ y $S_3$, la p\'erdida se calcula como una resta, que se muestra en la Figura~\ref{fig:ch4_descomposicion}. Primero se supone que $S_2$ y $S_3$ conducen durante todo el per\'iodo. Despu\'es se descuenta el ahorro de cada pulso, en el que un \'unico dispositivo reemplaza a ese par y disipa la mitad. El resultado es la p\'erdida de conducci\'on del patr\'on. De este modo solo se integra sobre los pulsos, cuyos bordes s\'i se conocen.
 
-\begin{figure}[tb]
+\begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig_descomposicion.pdf}
+  \includegraphics[width=0.8\textwidth]{figures/fig_descomposicion.pdf}
   \caption[Descomposici\'on de las p\'erdidas de conducci\'on]{P\'erdida de conducci\'on como la diferencia entre (a) la de $S_2$ y $S_3$ durante todo el per\'iodo y (b) el ahorro $|t_i|$ de cada pulso.}
   \label{fig:ch4_descomposicion}
 \end{figure}
@@ -105,14 +105,14 @@ En cada transici\'on del T-Type intervienen dos dispositivos, uno que deja de co
 
 La Tabla~\ref{tab:ch4_zvs} resume qu\'e dispositivo conmuta con p\'erdidas en cada transici\'on y cu\'al lo hace con ZVS. Con $i>0$, los dos ascensos son encendidos con p\'erdidas y los dos descensos son apagados con p\'erdidas. Con $i<0$ los papeles se invierten y las p\'erdidas recaen en $S_3$ y $S_4$.
 
-\begin{figure}[tb]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_zvs.pdf}
   \caption[Secuencia de conmutaci\'on con ZVS]{Transici\'on P$\to$O con $i>0$. En rojo, los interruptores encendidos y el camino de la corriente.}
   \label{fig:ch4_zvs}
 \end{figure}
 
-\begin{table}[tb]
+\begin{table}[!htbp]
   \centering
   \caption[Conmutaci\'on con p\'erdidas y con ZVS en cada transici\'on]{Conmutaci\'on con p\'erdidas y con ZVS en cada transici\'on. En azul, los encendidos con p\'erdidas, y en rojo, los apagados con p\'erdidas.}
   \label{tab:ch4_zvs}
@@ -137,18 +137,18 @@ La Tabla~\ref{tab:ch4_zvs} resume qu\'e dispositivo conmuta con p\'erdidas en ca
 
 De la Tabla~\ref{tab:ch4_zvs} se desprende que, con $i>0$, las conmutaciones forman dos familias. Todos los ascensos $\gamma_i$ son encendidos con p\'erdidas y tienen el mismo costo para una corriente dada, y lo mismo ocurre con todos los descensos $\gamma_{i+d}$, que son apagados. Dentro de cada familia, la energ\'ia solo depende de la corriente en el instante de la conmutaci\'on, proporcional a $\sin(\gamma_i-\varphi)$ en los ascensos y a $\sin(\gamma_{i+d}-\pi-\varphi)$ en los descensos. La Figura~\ref{fig:ch4_conmutacion} muestra ambas familias por separado para el patr\'on con $d=5$.
 
-\begin{figure}[tb]
+\begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig_conmutacion.pdf}
+  \includegraphics[width=0.88\textwidth]{figures/fig_conmutacion.pdf}
   \caption[Familias de conmutaciones con p\'erdidas]{Familias de conmutaciones con p\'erdidas. (a) Patr\'on de pulsos. (b) Energ\'ia de los ascensos. (c) Energ\'ia de los descensos. La l\'inea discontinua es la energ\'ia que tendr\'ia una conmutaci\'on en cada instante.}
   \label{fig:ch4_conmutacion}
 \end{figure}
 
 Las energ\'ias se obtienen de la hoja de datos del m\'odulo \cite{Wolfspeed2026CHB011}, para la tensi\'on conmutada $\Vdc/2$ y la resistencia de compuerta de \SI{22}{\ohm} usada en el prototipo. Cada una se aproxima con una recta en la corriente conmutada, $E_{\mathrm{on},0}+\Eon|i|$ para el encendido y $\Eoff|i|$ para el apagado, donde $\Eon$ y $\Eoff$ son las pendientes. El t\'ermino $E_{\mathrm{on},0}$ es la energ\'ia de encendido que se pierde aun cuando la corriente es nula. Se incluye porque la curva de encendido de la hoja de datos no parte del origen, mientras que la de apagado s\'i tiende a cero (Figura~\ref{fig:ch4_energias}(a)). Sin \'el la recta de encendido tendr\'ia que pasar por cero y su pendiente ser\'ia mayor que la real (Figura~\ref{fig:ch4_energias}(b)), con lo que se sobrestimar\'ia el beneficio de mover una conmutaci\'on hacia corrientes menores.
 
-\begin{figure}[tb]
+\begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig_energias.pdf}
+  \includegraphics[width=0.88\textwidth]{figures/fig_energias.pdf}
   \caption[Energ\'ias de conmutaci\'on y recta del modelo]{(a) Energ\'ias de conmutaci\'on de la hoja de datos, a \SI{400}{\volt} y sin resistencia de compuerta externa \cite{Wolfspeed2026CHB011}. (b) Recta del modelo para el encendido, con y sin la energ\'ia a corriente nula.}
   \label{fig:ch4_energias}
 \end{figure}
@@ -164,7 +164,7 @@ donde $f_1$ es la frecuencia fundamental, el factor 2 cuenta los dos semiciclos 
 \end{equation}
 es la parte que no depende de $\bgam$. El valor absoluto extiende el modelo al semiciclo negativo de la corriente, donde conmuta bajo tensi\'on el dispositivo complementario. En esos eventos el modelo mantiene, como simplificaci\'on, $\Eon$ para los ascensos y $\Eoff$ para los descensos.
 
-\begin{table}[tb]
+\begin{table}[!htbp]
   \centering
   \caption{Par\'ametros del modelo de p\'erdidas.}
   \label{tab:ch4_parametros}
@@ -207,15 +207,7 @@ Con ella se cumple el objetivo del cap\'itulo. Las p\'erdidas de conducci\'on y 
 \section{Supuestos y limitaciones del modelo}\label{sec:ch4_supuestos}
 %------------------------------------------------------------------------------
 
-El modelo asume cuatro idealizaciones, que lo mantienen lo bastante simple para evaluarlo en cada iteraci\'on del optimizador.
-
-La primera es que la corriente es sinusoidal, es decir, se ignora el rizado de conmutaci\'on.
-
-La segunda es que las energ\'ias de conmutaci\'on provienen de la hoja de datos del m\'odulo y no de ensayos de doble pulso sobre el prototipo.
-
-La tercera es que la resistencia de conducci\'on y las energ\'ias son constantes, sin dependencia de la temperatura de juntura.
-
-La cuarta es que se asigna $\Eon$ a todo ascenso y $\Eoff$ a todo descenso. Seg\'un la Tabla~\ref{tab:ch4_zvs}, esto es exacto con $i>0$, mientras que con $i<0$ las energ\'ias quedan intercambiadas.
+El modelo asume cuatro idealizaciones, que lo mantienen lo bastante simple para evaluarlo en cada iteraci\'on del optimizador. La primera es que la corriente es sinusoidal, es decir, se ignora el rizado de conmutaci\'on. La segunda es que las energ\'ias de conmutaci\'on provienen de la hoja de datos del m\'odulo y no de ensayos de doble pulso sobre el prototipo. La tercera es que la resistencia de conducci\'on y las energ\'ias son constantes, sin dependencia de la temperatura de juntura. La cuarta es que se asigna $\Eon$ a todo ascenso y $\Eoff$ a todo descenso. Seg\'un la Tabla~\ref{tab:ch4_zvs}, esto es exacto con $i>0$, mientras que con $i<0$ las energ\'ias quedan intercambiadas.
 
 Aun con estas idealizaciones, el modelo cumple su prop\'osito, que es identificar la estrategia de menores p\'erdidas y entregar gradientes que gu\'ien al optimizador.
 

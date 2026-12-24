@@ -53,35 +53,37 @@ def dibuja(ax, pan):
     ax.add_patch(Circle((0, 0), 10, fc='w', ec='k', lw=GM, zorder=800)); ax.add_patch(Circle((0, 0), 20, fc='none', ec='k', lw=GM, zorder=800))
 
 
-def barra(fig, x, y, h, alto, b):
-    n = len(b['col']); ax = fig.add_axes([x / ANCHO, y / alto, 0.06 / ANCHO, h / alto]); ax.grid(False)
-    for i, c in enumerate(b['col']): ax.add_patch(Rectangle((0, i / n), 1, 1.02 / n, fc=c, ec='none'))
-    ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.set_xticks([]); ax.yaxis.tick_right(); ax.minorticks_off()
+def barra(fig, x, y, w, alto, b):
+    """Escala de color horizontal sobre los mapas."""
+    n = len(b['col']); ax = fig.add_axes([x / ANCHO, y / alto, w / ANCHO, 0.07 / alto]); ax.grid(False)
+    for i, c in enumerate(b['col']): ax.add_patch(Rectangle((i / n, 0), 1.02 / n, 1, fc=c, ec='none'))
+    ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.set_yticks([]); ax.xaxis.tick_top(); ax.minorticks_off()
     for q in ax.spines.values(): q.set_linewidth(GM)
-    ax.set_yticks([(t - b['v0']) / (b['v1'] - b['v0']) for t in b['t']], [str(t) for t in b['t']]); ax.tick_params(direction='out', labelsize=8, pad=1.5, length=2, width=GM, left=False)
+    ax.set_xticks([(t - b['v0']) / (b['v1'] - b['v0']) for t in b['t']], [str(t) for t in b['t']]); ax.tick_params(direction='out', labelsize=8, pad=1, length=2, width=GM, bottom=False)
 
 
 def f_mapas():
-    alto = 4.03; w, dx, x0 = 1.08, 1.21, 0.57; fig = plt.figure(figsize=(ANCHO, alto)); M = D['mapas']['resumen']
-    X = [x0, x0 + dx, x0 + 2 * dx, ANCHO - 0.05 - w]; Y = [alto - 0.24 - w - i * 1.155 for i in range(3)]
-    for r, fila in enumerate(['Conducción', 'Conmutación', 'Totales']):
-        for c, tit in enumerate(['RT-OPP, $d=19$', 'PWM, 2850 Hz', 'H6-GDPWM, 4050 Hz', 'Menores pérdidas']):
-            ax = panel(fig, X[c], Y[r], w, alto, c == 0, r == 2); P = M[f'{r}{c}']
-            if c < 3: dibuja(ax, P)
+    """Una modulacion por fila y una perdida por columna, para aprovechar el ancho de la pagina."""
+    w, sep, x0 = 1.60, 0.13, 0.74; alto = 0.24 + 0.32 + 4 * w + 3 * 0.09 + 0.36; fig = plt.figure(figsize=(ANCHO, alto)); M = D['mapas']['resumen']
+    X = [x0 + i * (w + sep) for i in range(3)]; Y = [alto - 0.56 - w - i * (w + 0.09) for i in range(4)]; letra = iter('abcdefghijkl')
+    for f, tit in enumerate(['RT-OPP, $d=19$', 'PWM, 2850 Hz', 'H6-GDPWM, 4050 Hz', 'Menores pérdidas']):
+        for c, col in enumerate(['Conducción [W]', 'Conmutación [W]', 'Totales [W]']):
+            ax = panel(fig, X[c], Y[f], w, alto, c == 0, f == 3); P = M[f'{c}{f}']; g = [i for i, e in enumerate(P) if e[0] == 'g'][-3:]; P = [e for i, e in enumerate(P) if i not in g]
+            if f < 3: dibuja(ax, P)
             else:
                 cl = Circle((0, 0), 20, transform=ax.transData); ax.add_patch(Circle((0, 0), 20, fc=AZr, ec='none', zorder=0))
-                for k, col, lw, da, pol in P:
-                    if k == 'f' and col == '#fdecd6':
+                for k, cc, lw, da, pol in P:
+                    if k == 'f' and cc == '#fdecd6':
                         for z in pol:
                             if max(np.hypot(*np.array(z).T)) > 9: ax.add_patch(Polygon(z, fc='0.62', ec='none', zorder=1, clip_path=cl))
                 ax.add_patch(Circle((0, 0), 10, fc='w', ec='k', lw=GM, zorder=2)); ax.add_patch(Circle((0, 0), 20, fc='none', ec='k', lw=GM, zorder=3))
-                ax.text(0, 14.6, 'RT-OPP', fontsize=7.6, ha='center', va='center', zorder=4)
-                for g in [e for e in P if e[0] == 'g'][-3:]: ax.add_patch(PathPatch(camino(g[4]), fc='#212124', ec='none', zorder=5, clip_on=False))
-                if r == 0:
-                    ax.add_patch(Rectangle((-4.6, -1.3), 2.6, 2.6, fc='0.62', ec='k', lw=GM, zorder=4)); ax.text(-0.9, -0.1, 'H6', fontsize=7.6, ha='left', va='center', zorder=4)
-            if r == 0: ax.set_title(tit, fontsize=8.8, pad=3)
-        fig.text(0.09 / ANCHO, (Y[r] + w / 2) / alto, fila, rotation=90, ha='center', va='center', fontsize=9.3)
-        barra(fig, X[2] + w + 0.06, Y[r], w, alto, D['barras'][f'resumen{r}'])
+                ax.text(0, 14.6, 'RT-OPP', fontsize=8.8, ha='center', va='center', zorder=4)
+                if c == 0:
+                    ax.add_patch(Rectangle((-4.6, -1.3), 2.6, 2.6, fc='0.62', ec='k', lw=GM, zorder=4)); ax.text(-1.0, -0.1, 'H6', fontsize=8.8, ha='left', va='center', zorder=4)
+            ax.text(-20.4, 18.2, f'({next(letra)})', fontsize=8.3, ha='left', va='center', zorder=950)
+            if f == 0:
+                fig.text((X[c] + w / 2) / ANCHO, (alto - 0.13) / alto, col, ha='center', va='center', fontsize=9.5); barra(fig, X[c], Y[0] + w + 0.06, w, alto, D['barras'][f'resumen{c}'])
+        fig.text(0.13 / ANCHO, (Y[f] + w / 2) / alto, tit, rotation=90, ha='center', va='center', fontsize=9.3)
     guardar(fig, 'fig_perdidas_mapas')
 
 
@@ -89,25 +91,24 @@ def f_medicion(k, nombre, tit, dif):
     """Paneles originales del articulo, recortados de su imagen, con los rotulos en castellano."""
     from PIL import Image
     im = Image.open(os.path.join(AQUI, f'medicion_{k}_paper.png')).convert('RGB'); e = im.width / 177.447 * 0.352778
-    X0, Y0 = [48, 174, 344, 514], [29.5, 149.5]; m = 4.5; lado = 110 + 2 * m; w = 1.0; W = w * lado / 110
-    alto = 2.80; fig = plt.figure(figsize=(ANCHO, alto)); X = [0.56, 1.69, 3.09, 4.48]; Y = [alto - 0.24 - w, alto - 0.24 - 2 * w - 0.09]
+    X0, Y0 = [48, 174, 344, 514], [29.5, 149.5]; m = 4.5; lado = 110 + 2 * m; w = 1.25; W = w * lado / 110
+    alto = 0.20 + 0.30 + 2 * w + 0.09 + 0.36; fig = plt.figure(figsize=(ANCHO, alto)); X = [0.60 + i * (w + 0.09) for i in range(4)]; Y = [alto - 0.52 - w, alto - 0.52 - 2 * w - 0.09]
     for r, fila in enumerate(['Modelo', 'Medición']):
         for c, t in enumerate([tit, 'RT-OPP, $d=19$', dif, 'Reducción [%]']):
             a, b = (X0[c] - m) * 0.75 - 0.834256, (Y0[r] - m) * 0.75 - 11.5128
             q = [int(round(z * e)) for z in (a, b, a + 0.75 * lado, b + 0.75 * lado)]
             ax = fig.add_axes([(X[c] - w * m / 110) / ANCHO, (Y[r] - w * m / 110) / alto, W / ANCHO, W / alto]); ax.axis('off')
             ax.imshow(im.crop(q), extent=(-m, 110 + m, -m, 110 + m), interpolation='none'); ax.set_xlim(-m, 110 + m); ax.set_ylim(-m, 110 + m)
-            if r == 0: ax.add_patch(Rectangle((-m - 1, 110.6), lado + 2, m + 1, fc='w', ec='none'))
+            if r == 0: ax.add_patch(Rectangle((-m - 1, 110.6), lado + 2, m + 1, fc='w', ec='none')); fig.text((X[c] + w / 2) / ANCHO, (alto - 0.11) / alto, t, fontsize=9.2, ha='center', va='center')
             pos = lambda v: 55 + v * 104.762 / 40
-            if r == 0: ax.text(55, 114, t, fontsize=8.8, ha='center', va='bottom', clip_on=False)
             if r == 1:
-                for v in (-20, 0, 20): ax.text(pos(v) + (3 if v < 0 else 0), -5, str(v).replace('-', '\u2212'), fontsize=8, ha='center', va='top')
-                ax.text(55, -16, '$I_d$ [A]', fontsize=8.5, ha='center', va='top')
+                for v in (-20, 0, 20): ax.text(pos(v) + (3 if v < 0 else 0), -4, str(v).replace('-', '\u2212'), fontsize=8.3, ha='center', va='top')
+                ax.text(55, -14, '$I_d$ [A]', fontsize=9, ha='center', va='top')
             if c == 0:
-                for v in (-20, -10, 0, 10, 20): ax.text(-5, pos(v), str(v).replace('-', '\u2212'), fontsize=8, ha='right', va='center')
-                ax.text(-23, 55, '$I_q$ [A]', fontsize=8.5, ha='right', va='center', rotation=90)
-        fig.text(0.09 / ANCHO, (Y[r] + w / 2) / alto, fila, rotation=90, ha='center', va='center', fontsize=9.3)
-    for i, c in enumerate((1, 2, 3)): barra(fig, X[c] + w + 0.05, Y[1], 2 * w + 0.09, alto, D['barras'][('pwm' if k == 'pwm' else 'gdpwm') + str(i)])
+                for v in (-20, -10, 0, 10, 20): ax.text(-4, pos(v), str(v).replace('-', '\u2212'), fontsize=8.3, ha='right', va='center')
+                ax.text(-19, 55, '$I_q$ [A]', fontsize=9, ha='right', va='center', rotation=90)
+        fig.text(0.09 / ANCHO, (Y[r] + w / 2) / alto, fila, rotation=90, ha='center', va='center', fontsize=9.5)
+    for i, (x, l) in enumerate([(X[0], X[1] - X[0] + w), (X[2], w), (X[3], w)]): barra(fig, x, Y[0] + w + 0.06, l, alto, D['barras'][('pwm' if k == 'pwm' else 'gdpwm') + str(i)])
     fig.savefig(nombre + '.pdf', dpi=700); fig.savefig(nombre + '.png', dpi=130); plt.close(fig)
 
 
