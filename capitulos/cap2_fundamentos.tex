@@ -65,15 +65,15 @@ En torno a $\fres$ la ganancia del filtro entre la tensi\'on del convertidor y l
 
 La norma IEEE~519 \cite{IEEE519} fija l\'imites a la distorsi\'on de la corriente que un usuario inyecta en el punto de conexi\'on com\'un. Los l\'imites se expresan en por ciento de la corriente de demanda m\'axima $I_L$, que en este trabajo se identifica con la corriente nominal del convertidor, $\Inom$, y dependen de la raz\'on de cortocircuito $I_{\mathrm{sc}}/I_L$ del punto de conexi\'on. La norma impone dos exigencias que deben cumplirse simult\'aneamente. La primera es un l\'imite global sobre la distorsi\'on de demanda total (TDD), definida como el valor eficaz de las componentes arm\'onicas de la corriente referido a $I_L$. La segunda es un conjunto de l\'imites individuales para cada componente arm\'onica hasta el orden 50, que se vuelven m\'as estrictos a medida que aumenta el orden.
 
-La Tabla~\ref{tab:ch2_ieee519} re\'une los l\'imites de la norma para los arm\'onicos impares. Cuanto mayor es la raz\'on de cortocircuito, m\'as robusto es el punto de conexi\'on y m\'as holgados son los l\'imites. En esta tesis se adopta la fila m\'as restrictiva, $I_{\mathrm{sc}}/I_L<20$, que corresponde a una conexi\'on d\'ebil y cubre, por lo tanto, cualquier punto de conexi\'on m\'as robusto. Los arm\'onicos pares hasta el orden 6 est\'an limitados a la mitad del valor de su rango, pero la simetr\'ia de media onda que se adopta en el Cap\'itulo~\ref{ch3} los anula por construcci\'on. % TODO: verificar los valores de la Tabla y la regla de los pares (50 % hasta el orden 6 en la edicion 2022, antes 25 %) con el texto de IEEE Std 519-2022 (Tabla 2, V <= 69 kV); los valores impares coinciden con la escalera de la Fig. 6(b) del paper.
+La Tabla~\ref{tab:ch2_ieee519} re\'une los l\'imites de la norma. Cuanto mayor es la raz\'on de cortocircuito, m\'as robusto es el punto de conexi\'on y m\'as holgados son los l\'imites. En esta tesis se adopta la fila m\'as restrictiva, $I_{\mathrm{sc}}/I_L<20$, que cubre cualquier punto de conexi\'on m\'as robusto y es la que se asigna a las instalaciones de generaci\'on no cubiertas por otra norma. Los arm\'onicos pares hasta el orden 6 est\'an limitados a la mitad del valor de su rango, pero la simetr\'ia de media onda que se adopta en el Cap\'itulo~\ref{ch3} los anula por construcci\'on.
 
 \begin{table}[!htbp]
   \centering
-  \caption[L\'imites de distorsi\'on de corriente de IEEE~519]{L\'imites de distorsi\'on de corriente de IEEE~519 para sistemas de \SI{120}{\volt} a \SI{69}{\kilo\volt}, en por ciento de $I_L$ (arm\'onicos impares). En negrita, la fila adoptada en esta tesis.}
+  \caption[L\'imites de distorsi\'on de corriente de IEEE~519]{L\'imites de distorsi\'on de corriente de IEEE~519 para sistemas de \SI{120}{\volt} a \SI{69}{\kilo\volt}, en por ciento de $I_L$. En negrita, la fila adoptada en esta tesis.}
   \label{tab:ch2_ieee519}
   \begin{tabular}{ccccccc}
     \toprule
-    $I_{\mathrm{sc}}/I_L$ & $3\le n<11$ & $11\le n<17$ & $17\le n<23$ & $23\le n<35$ & $35\le n\le 50$ & TDD \\
+    $I_{\mathrm{sc}}/I_L$ & $2\le n<11$ & $11\le n<17$ & $17\le n<23$ & $23\le n<35$ & $35\le n\le 50$ & TDD \\
     \midrule
     $<20$ & \textbf{4.0} & \textbf{2.0} & \textbf{1.5} & \textbf{0.6} & \textbf{0.3} & \textbf{5.0} \\
     $20$ a $50$ & 7.0 & 3.5 & 2.5 & 1.0 & 0.5 & 8.0 \\
@@ -315,7 +315,7 @@ La tercera familia es la que sigue esta tesis. Los patrones se calculan fuera de
 \section{S\'intesis y brecha}\label{sec:ch2_brecha}
 %------------------------------------------------------------------------------
 
-La Tabla~\ref{tab:ch2_sintesis} resume las l\'ineas revisadas y lo que a cada una le falta respecto del problema planteado en la Secci\'on~\ref{sec:ch1_problema}. % TODO: ampliar la revision con trabajos adicionales (por ejemplo, de los ultimos dos a\~nos) si el comite lo solicita; el paper base cita 30 referencias.
+La Tabla~\ref{tab:ch2_sintesis} resume las l\'ineas revisadas y lo que a cada una le falta respecto del problema planteado en la Secci\'on~\ref{sec:ch1_problema}.
 
 \begin{table}[!htbp]
   \centering

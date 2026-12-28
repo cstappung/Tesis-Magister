@@ -404,3 +404,10 @@ Basada en la review de Zhang, Chen y Xu (IEEE TPEL, 2025) anotada por el autor.
 - **Cap. 2:** límite de los armónicos pares actualizado a la edición 2022 de IEEE 519 (la mitad del valor de su rango hasta el orden 6). Falta confirmarlo con el texto de la norma.
 - **Figuras 3.4, 5.4 y 7.8:** también generadas en MATLAB. La 3.4 incluye la curva continua con la resonancia y la 5.4 muestra los órdenes sobre 50.
 - **Cap. 5:** son diez los armónicos que quedan en su límite, desde el orden 23, según la tabla original.
+
+## Ronda 24: cierre de pendientes
+- **Portada:** nombre completo, correo UC y comisión.
+- **Cap. 2:** límites confirmados con el texto de IEEE 519-2022. La primera columna parte en el orden 2, y se agrega que la norma asigna la primera fila a las instalaciones de generación.
+- **Cap. 6:** modelo del observador de Kalman, según el código del autor.
+- **Cap. 7:** se describe la medición de las pérdidas, con el analizador y la compensación por las sondas.
+- **Notas opcionales:** eliminadas por decisión del autor. La validación en PLECS va en la presentación, no en la tesis.
