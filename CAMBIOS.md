@@ -409,5 +409,5 @@ Basada en la review de Zhang, Chen y Xu (IEEE TPEL, 2025) anotada por el autor.
 - **Portada:** nombre completo, correo UC y comisión.
 - **Cap. 2:** límites confirmados con el texto de IEEE 519-2022. La primera columna parte en el orden 2, y se agrega que la norma asigna la primera fila a las instalaciones de generación.
 - **Cap. 6:** modelo del observador de Kalman, según el código del autor.
-- **Cap. 7:** se indica que las pérdidas se midieron con un analizador de alta precisión.
+- **Cap. 7:** se describe la medición de las pérdidas, con el analizador y la compensación de fase de las sondas de corriente.
 - **Notas opcionales:** eliminadas por decisión del autor. La validación en PLECS va en la presentación, no en la tesis.
