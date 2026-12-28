@@ -75,7 +75,7 @@ ax.set_xlabel('Orden armónico $n$'); ax.set_ylabel(r'$I_n$ [\% de $I_{\mathrm{n
 ax.text(49, 3.5, r'$I_{\mathrm{TDD}}=4.0\,$%', ha='right', va='center')
 leyenda(ax, [Line2D([], [], color='k', lw=G), Patch(fc=AZo, ec='none'), Patch(fc=ROo, ec='none')],
         ['límite de IEEE 519', 'bajo el límite', 'en el límite'], handlelength=1.4)
-guardar(fig, 'fig_lut_espectro')
+# La Fig. 5.4 de la tesis se genera ahora en MATLAB con la tabla original; esta version no se guarda.
 
 # ------------------------------------------------ mapas para todos los phi
 ph = list(range(-180, 181, 15)); alto = 3.05; w = 2.33; h = 2.2; x1 = 0.62; x2 = x1 + w + 0.2

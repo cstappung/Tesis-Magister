@@ -402,3 +402,5 @@ Basada en la review de Zhang, Chen y Xu (IEEE TPEL, 2025) anotada por el autor.
 ## Ronda 23: figuras hechas en MATLAB
 - **Figuras 7.5, 7.6, 7.7 y 7.9:** generadas en MATLAB con los datos originales. Reemplazan a las versiones anteriores, con los mismos valores.
 - **Cap. 2:** límite de los armónicos pares actualizado a la edición 2022 de IEEE 519 (la mitad del valor de su rango hasta el orden 6). Falta confirmarlo con el texto de la norma.
+- **Figuras 3.4, 5.4 y 7.8:** también generadas en MATLAB. La 3.4 incluye la curva continua con la resonancia y la 5.4 muestra los órdenes sobre 50.
+- **Cap. 5:** son diez los armónicos que quedan en su límite, desde el orden 23, según la tabla original.
