@@ -17,7 +17,7 @@ Total: 17 pendientes.
 
 ## capitulos/cap2_fundamentos.tex
 
-- [capitulos/cap2_fundamentos.tex:68](capitulos/cap2_fundamentos.tex#L68) verificar los valores de la Tabla y la regla de 25 % para pares con el texto de IEEE Std 519-2022 (Tabla 2, V <= 69 kV); los valores impares coinciden con la escalera de la Fig. 6(b) del paper.
+- [capitulos/cap2_fundamentos.tex:68](capitulos/cap2_fundamentos.tex#L68) verificar los valores de la Tabla y la regla de los pares (50 % hasta el orden 6 en la edicion 2022, antes 25 %) con el texto de IEEE Std 519-2022 (Tabla 2, V <= 69 kV); los valores impares coinciden con la escalera de la Fig. 6(b) del paper.
 - [capitulos/cap2_fundamentos.tex:318](capitulos/cap2_fundamentos.tex#L318) ampliar la revision con trabajos adicionales (por ejemplo, de los ultimos dos a\~nos) si el comite lo solicita; el paper base cita 30 referencias.
 
 ## capitulos/cap5_offline.tex
