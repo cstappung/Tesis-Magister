@@ -20,8 +20,16 @@ Con $M$ y $\varphi$ se obtiene de la tabla el patr\'on inicial $\bgam^0$, que el
 
 \subsection{Observador arm\'onico}
 
-El observador arm\'onico es un filtro de Kalman \cite{Kalman1960} que estima los arm\'onicos de la tensi\'on de red a partir de las tensiones medidas $v_{abc}$, hasta el orden 13 y con una frecuencia de muestreo de \SI{5}{\kilo\hertz}. % TODO: describir el modelo de estado del observador (oscilador por arm\'onico), sus matrices de covarianza y su sintonizaci\'on.
-Cada componente estimada se convierte en la tensi\'on que debe sintetizar el convertidor para cancelar la corriente arm\'onica correspondiente. Para ello se compensan la ganancia y la fase del filtro LCL en ese orden, y el resultado se divide por $\Vdc/2$.
+El observador arm\'onico es un filtro de Kalman \cite{Kalman1960} que estima la fundamental y los arm\'onicos de la tensi\'on de red hasta el orden 13, a partir de las tensiones medidas $v_{abc}$ y con una frecuencia de muestreo de \SI{5}{\kilo\hertz}. Las tensiones se llevan a ejes $\alpha\beta$, donde cada arm\'onico $h$ se modela como un vector de amplitud constante que gira a la velocidad $h\,\omega_1$. Los arm\'onicos 7 y 13 giran en el mismo sentido que la fundamental, y los arm\'onicos 5 y 11, en el sentido contrario.
+
+El estado $\hat{\mathbf{z}}$ re\'une las componentes $\alpha\beta$ de todos los arm\'onicos y se actualiza en cada muestra $k$ con el error entre la tensi\'on medida y la estimada,
+\begin{equation}
+  \hat{\mathbf{z}}_{k+1}=\mathbf{A}_o\,\hat{\mathbf{z}}_k+\mathbf{K}_o\left(\mathbf{v}_{\alpha\beta,k}-\mathbf{C}_o\,\hat{\mathbf{z}}_k\right),
+  \label{eq:ch6_kalman}
+\end{equation}
+donde $\mathbf{A}_o$ gira cada arm\'onico el \'angulo que avanza en una muestra, $\mathbf{C}_o$ suma los arm\'onicos para obtener la tensi\'on y $\mathbf{K}_o$ es la ganancia de Kalman en r\'egimen permanente, calculada de antemano. El resultado corresponde a la muestra siguiente, y se gira un paso hacia atr\'as para obtener el de la muestra actual.
+
+Cada componente estimada se convierte en la tensi\'on que debe sintetizar el convertidor para cancelar la corriente arm\'onica correspondiente. Para ello se refiere al \'angulo del patr\'on, se compensan la ganancia y la fase del filtro LCL en ese orden, y el resultado se divide por $\Vdc/2$.
 
 La referencia arm\'onica $\vxr_h$ queda as\'i en las mismas unidades que los coeficientes $a_n$ y $b_n$ de~\eqref{eq:ch3_fourier}, y para el optimizador compensar los arm\'onicos de red equivale a cambiar su espectro de referencia.
 
@@ -200,7 +208,7 @@ Como la igualdad se basa en el modelo linealizado, despu\'es de cada paso queda 
 
 \subsection{Costo computacional}
 
-La matriz $\mQ$ es diagonal, y $\mBt$ y $\mBe$ est\'an formadas por dos bloques diagonales. Los productos $\mBt^T\mBt$ y $\mBe^T\mBe$ solo ocupan entonces la diagonal principal de $\mW$ y las diagonales $\pm d$, y los t\'erminos de p\'erdidas requieren $\mathcal{O}(d)$ operaciones. El mayor costo de la funci\'on objetivo es el producto $\mJ^T\mQ\mJ$, con $\mathcal{O}(N d^2)$ operaciones, donde $N=33$ es el n\'umero de arm\'onicos impares no m\'ultiplos de tres entre 1 y 97. % TODO: incluir el conteo de operaciones o el tiempo medido por etapa del Algoritmo 1.
+La matriz $\mQ$ es diagonal, y $\mBt$ y $\mBe$ est\'an formadas por dos bloques diagonales. Los productos $\mBt^T\mBt$ y $\mBe^T\mBe$ solo ocupan entonces la diagonal principal de $\mW$ y las diagonales $\pm d$, y los t\'erminos de p\'erdidas requieren $\mathcal{O}(d)$ operaciones. El mayor costo de la funci\'on objetivo es el producto $\mJ^T\mQ\mJ$, con $\mathcal{O}(N d^2)$ operaciones, donde $N=33$ es el n\'umero de arm\'onicos impares no m\'ultiplos de tres entre 1 y 97.
 
 %------------------------------------------------------------------------------
 \section{Restricciones}\label{sec:ch6_restricciones}
@@ -239,7 +247,7 @@ El problema~\eqref{eq:ch5_nlp} es no convexo, y la iteraci\'on puede quedar en u
 
 La primera es un cambio de $\varphi$ a otra celda de la tabla, con una hist\'eresis del 10\% del ancho de la celda. La segunda es un error de la fundamental que persiste durante 16 per\'iodos de control. La tercera es un patr\'on que permanece fuera de norma durante 100 iteraciones sin mejorar al menos un 5\%. En este \'ultimo caso el patr\'on inicial alterna entre la celda propia y las dos siguientes en $\varphi$, para partir de m\'inimos locales distintos. En cada reinicializaci\'on los pesos adaptativos vuelven a $\kappa_{\min}$.
 
-La reinicializaci\'on cambia el patr\'on de forma abrupta e introduce un transitorio de corriente. Sin embargo, los cambios del punto de operaci\'on que la provocan son poco frecuentes, por lo que no afecta al lazo de control de corriente. % TODO: cuantificar la frecuencia de reinicializaciones en operacion y la magnitud del transitorio.
+La reinicializaci\'on cambia el patr\'on de forma abrupta e introduce un transitorio de corriente. Sin embargo, los cambios del punto de operaci\'on que la provocan son poco frecuentes, por lo que no afecta al lazo de control de corriente.
 
 %------------------------------------------------------------------------------
 \section{Algoritmo y par\'ametros}\label{sec:ch6_algoritmo}

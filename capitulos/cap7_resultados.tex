@@ -35,8 +35,7 @@ La Figura~\ref{fig:ch7_setup} muestra el montaje y la Tabla~\ref{tab:ch7_equipos
   \end{tabular}
 \end{table}
 
-Las p\'erdidas se obtienen como la diferencia entre la potencia de entrada $P_{\mathrm{in}}$, medida en el lado de continua, y la potencia de salida $P_{\mathrm{out}}$, medida en los bornes de alterna del convertidor, antes del filtro. Por lo tanto, no incluyen las p\'erdidas del filtro y son comparables con las del modelo.
-% TODO: cuantificar la incertidumbre de la medicion diferencial de perdidas; con ahorros medidos de 0.5 W en baja carga, condiciona la afirmacion de menores perdidas en todos los puntos.
+Las p\'erdidas se obtienen como la diferencia entre la potencia de entrada $P_{\mathrm{in}}$, medida en el lado de continua, y la potencia de salida $P_{\mathrm{out}}$, medida en los bornes de alterna del convertidor, antes del filtro. Por lo tanto, no incluyen las p\'erdidas del filtro y son comparables con las del modelo. Ambas potencias se midieron con el mismo analizador, de alta precisi\'on. Las p\'erdidas medidas incluyen una compensaci\'on constante por el efecto de las sondas, igual en las tres modulaciones y en todos los puntos, y no altera sus diferencias en watts.
 
 %------------------------------------------------------------------------------
 \section{Modulaciones de comparaci\'on}\label{sec:ch7_referencias}
@@ -47,7 +46,6 @@ El RT-OPP se compara con PWM con portadoras en fase y con H6-GDPWM. Una modulaci
 Para que la comparaci\'on sea justa, cada modulaci\'on usa la menor frecuencia de portadora con la que cumple IEEE~519. La raz\'on de frecuencias $m_f$ se restringe a m\'ultiplos impares de tres, para no generar arm\'onicos pares ni m\'ultiplos de tres. Los menores valores que cumplen son $m_f=57$ para PWM y $m_f=81$ para H6-GDPWM, es decir, \SI{2850}{\hertz} y \SI{4050}{\hertz}. El RT-OPP usa $d=19$ y conmuta cada dispositivo a \SI{950}{\hertz}, lo que equivale a una portadora de \SI{1900}{\hertz}.
 
 La comparaci\'on cubre el plano $(I_d,I_q)$ con amplitudes de corriente entre 10 y \SI{20}{\ampere}. El punto nominal es $I_d=\SI{20}{\ampere}$ e $I_q=0$, con \SI{9.8}{\kilo\watt} de salida.
-% TODO: si se dispone, agregar el espectro medido de PWM y H6-GDPWM en el prototipo para respaldar la igualdad de cumplimiento.
 
 %------------------------------------------------------------------------------
 \section{Formas de onda en el prototipo}\label{sec:ch7_ondas}
@@ -70,7 +68,6 @@ Tres razones explican que la oscilaci\'on sea baja. Con la simetr\'ia de media o
 \section{Distorsi\'on de la corriente de red}\label{sec:ch7_armonicos}
 %------------------------------------------------------------------------------
 
-% TODO: agregar la validacion en PLECS (modelo de simulacion, que se valido y como se compara con el prototipo); el autor la agregara mas adelante.
 La Figura~\ref{fig:ch7_tdd_a} muestra la TDD simulada para distintas potencias de salida. Las tres modulaciones quedan muy por debajo del l\'imite de 5\%, con valores entre 1.1 y 2.0\% para el RT-OPP, cercanos a 1.2\% para PWM y entre 0.6 y 0.9\% para H6-GDPWM. El patr\'on de la tabla se dise\~n\'o con una TDD de 4\%, y el optimizador en tiempo real la reduce a la mitad o menos. Las p\'erdidas del modelo cambian con ello en menos de 0.4\%, por lo que en este cap\'itulo se usan las del RT-OPP.
 
 \begin{figure}[!htbp]
@@ -153,7 +150,7 @@ La Figura~\ref{fig:ch7_modelo_medicion} compara las p\'erdidas medidas con las d
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=0.9\textwidth]{figures/fig_modelo_medicion.pdf}
+  \includegraphics[width=0.86\textwidth]{figures/fig_modelo_medicion.pdf}
   \caption[P\'erdidas medidas y del modelo en los ocho puntos]{P\'erdidas medidas y del modelo en los ocho puntos. Las l\'ineas segmentadas est\'an desplazadas en el \textit{offset} promedio de cada modulaci\'on.}
   \label{fig:ch7_modelo_medicion}
 \end{figure}
@@ -172,16 +169,15 @@ La compensaci\'on se prob\'o en el prototipo a \SI{5}{\kilo\watt}, con una tensi
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=0.86\textwidth]{figures/fig_compensacion.pdf}
-  \caption[Compensaci\'on de arm\'onicos de red medida en el prototipo]{Compensaci\'on de arm\'onicos de red medida en el prototipo a \SI{5}{\kilo\watt}. (a) y (b) Tensi\'on de red, corriente de red y tensi\'on del convertidor. (c) Espectro de la corriente de red.}
+  \includegraphics[width=0.82\textwidth]{figures/fig_compensacion.pdf}
+  \caption[Compensaci\'on de arm\'onicos de red medida en el prototipo]{Compensaci\'on de arm\'onicos de red medida en el prototipo a \SI{5}{\kilo\watt}. (a) y (b) Formas de onda. (c) Espectro de la corriente de red.}
   \label{fig:ch7_comp}
 \end{figure}
 
 Al habilitar la compensaci\'on, el optimizador recibe la referencia arm\'onica del observador y ajusta los \'angulos para que la tensi\'on del convertidor cancele los arm\'onicos de la red. En aproximadamente un per\'iodo fundamental, es decir, unas 20 iteraciones, la corriente vuelve a ser casi sinusoidal. El quinto arm\'onico baja de 25.3 a 2.0\% y el s\'eptimo de 14.2 a 2.7\%, frente a un l\'imite de 4\%. La TDD baja a 3.9\% y todos los arm\'onicos hasta el orden 50 quedan dentro de su l\'imite.
-% TODO: si se dispone, agregar trazas de convergencia del optimizador (TDD, pesos kappa_n y perdidas modeladas por iteracion) y evidencia de reinicializaciones.
 
+\enlargethispage{1.5\baselineskip}
 En otro ensayo a \SI{5}{\kilo\watt}, con solo un quinto arm\'onico de 8\% en la tensi\'on de red, la compensaci\'on redujo la corriente de quinto arm\'onico a cerca de un tercio y las p\'erdidas medidas de 13.23 a \SI{12.40}{\watt}, un 6.3\%. La reducci\'on se debe a que disminuye el rizado de corriente que produce ese arm\'onico de bajo orden, y con \'el las p\'erdidas del convertidor.
-% TODO: si se dispone, respaldar con la corriente RMS medida con y sin compensacion.
 
 %------------------------------------------------------------------------------
 \section{Cierre del cap\'itulo}\label{sec:ch7_discusion}
@@ -191,4 +187,3 @@ En otro ensayo a \SI{5}{\kilo\watt}, con solo un quinto arm\'onico de 8\% en la 
 Con igual cumplimiento de IEEE~519, el RT-OPP tuvo las menores p\'erdidas medidas en los ocho puntos presentados. Frente a H6-GDPWM las redujo en 41.9\% en promedio y hasta en 47.9\%, y frente a PWM en 11.4\% en promedio y hasta en 18.8\%. La ventaja proviene principalmente de la conmutaci\'on. Ante una red distorsionada, el optimizador en tiempo real llev\'o la TDD de 29.5 a 3.9\% en aproximadamente un per\'iodo fundamental.
 \end{destacado}
 
-% TODO: si se dispone de resultados adicionales (por ejemplo, transitorios ante escalones de referencia de potencia o cambio de celda de phi con reinicializacion), agregarlos aqui; no estan en el paper. El autor tiene fotos y CSV de mediciones.

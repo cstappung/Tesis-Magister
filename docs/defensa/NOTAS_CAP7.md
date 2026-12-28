@@ -30,7 +30,8 @@ Es la pregunta más delicada del capítulo y **falta una respuesta con datos**.
 
 - La pérdida es la resta de dos potencias grandes. En el punto nominal, 15.6 W sobre 9.8 kW son un 0.16 %. Un error de lectura de 0.02 % en una sola de las potencias ya equivale a unos 2 W.
 - A favor: las modulaciones se comparan con el mismo equipo y en el mismo punto, por lo que un error sistemático afecta a todas por igual y se cancela en gran parte en la diferencia.
-- Por preparar: la exactitud del PW6001 en los rangos usados, la cantidad de repeticiones y su dispersión, y el orden en que se midieron las modulaciones.
+- El fabricante indica para el PW6001 una exactitud básica de ±0.02 % en potencia, y de ±0.07 % al sumar la sonda de corriente.
+- Por preparar: la exactitud en los rangos usados, la cantidad de repeticiones y su dispersión, y el orden en que se midieron las modulaciones.
 - Los ahorros más pequeños respecto de PWM son 0.4 W en (7.1, −7.1), 0.5 W en (0, −10) y 0.8 W en (10, −10).
 
 ## ¿El rizado explica realmente la diferencia con el modelo?
@@ -56,3 +57,7 @@ Es la pregunta más delicada del capítulo y **falta una respuesta con datos**.
 - Las Figs. 7.5 y 7.6 usan los paneles originales del paper, solo con los rótulos en castellano.
 - La TDD y los espectros se midieron en píxeles sobre las imágenes del paper. Las TDD que resultan de esos espectros coinciden con las publicadas: 1.54, 1.21 y 0.88 % en simulación, y 29.5 y 3.9 % en el ensayo.
 - Los puntos con I_d < 0 son un reflejo de los medidos, no mediciones.
+
+## Validación en PLECS
+
+- No va en la tesis. Se muestra en los anexos de la presentación.
