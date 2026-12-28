@@ -398,3 +398,7 @@ Basada en la review de Zhang, Chen y Xu (IEEE TPEL, 2025) anotada por el autor.
 - **Cap. 4:** título más corto, "Pérdidas del T-Type en función de los ángulos", para que quepa en una línea.
 - **Textos:** recortes menores en los Caps. 1, 2, 3, 4 y 7, sin cambios de contenido.
 - **Anexo A:** las ecuaciones ya no se salen del margen. **Anexo B:** la tabla queda junto al texto.
+
+## Ronda 23: figuras hechas en MATLAB
+- **Figuras 7.5, 7.6, 7.7 y 7.9:** generadas en MATLAB con los datos originales. Reemplazan a las versiones anteriores, con los mismos valores.
+- **Cap. 2:** límite de los armónicos pares actualizado a la edición 2022 de IEEE 519 (la mitad del valor de su rango hasta el orden 6). Falta confirmarlo con el texto de la norma.
