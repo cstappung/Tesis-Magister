@@ -576,7 +576,7 @@ def main():
     ap.add_argument('--prefijo', default='', help="prefijo de los ids de bloque, p. ej. 'C3' (para combinar capitulos)")
     a = ap.parse_args()
     lab, bib = leer_aux(a.aux), leer_bib(a.bib)
-    bloques = bloques_capitulo(open(a.tex, encoding='utf8').read(), a.cap, lab)
+    bloques = bloques_capitulo(re.sub(r'\\enlargethispage\{[^{}]*\}[ \t]*\n?', '', open(a.tex, encoding='utf8').read()), a.cap, lab)
     os.makedirs(os.path.join(a.out, 'img'), exist_ok=True)
     import datetime
     macros = {}
