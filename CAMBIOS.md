@@ -411,3 +411,7 @@ Basada en la review de Zhang, Chen y Xu (IEEE TPEL, 2025) anotada por el autor.
 - **Cap. 6:** modelo del observador de Kalman, según el código del autor.
 - **Cap. 7:** se describe la medición de las pérdidas, con el analizador y la compensación de fase de las sondas de corriente.
 - **Notas opcionales:** eliminadas por decisión del autor. La validación en PLECS va en la presentación, no en la tesis.
+
+## Ronda 25: diseño de las placas
+- **Cap. 7:** sección nueva sobre las placas del prototipo, con tres figuras hechas a partir de las vistas de Altium.
+- **Cap. 5:** valor del límite de continuidad de los ángulos, 0.002 rad por cada paso de 0.001 en M.

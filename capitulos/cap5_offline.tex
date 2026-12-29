@@ -32,7 +32,7 @@ Las igualdades~\eqref{eq:ch5_fund} fijan la amplitud y la fase de la fundamental
 
 IEEE~519 se impone en sus dos formas, el l\'imite global sobre la TDD~\eqref{eq:ch5_tdd} y los l\'imites individuales~\eqref{eq:ch5_ind}, ambos para $I_{\mathrm{sc}}/I_L<20$. Ninguna basta por s\'i sola. Un patr\'on puede tener una TDD baja y concentrar su contenido en un arm\'onico de orden alto, cuyo l\'imite es muy estricto. A la inversa, un patr\'on con todos sus arm\'onicos en el l\'imite individual tendr\'ia una TDD de 6.8\%, mayor que el 5\% que permite la norma. En el dise\~no de la tabla se impuso $\ITDD^{\max}=4\%$, para dejar margen respecto de ese valor.
 
-La \'ultima restricci\'on,~\eqref{eq:ch5_cont}, limita a $\Delta\gamma_{\max}$ el cambio de cada \'angulo entre \'indices de modulaci\'on consecutivos de la tabla, separados por $\Delta M=0.01$. % TODO: indicar el valor de Delta gamma_max (no se reporta en el paper).
+La \'ultima restricci\'on,~\eqref{eq:ch5_cont}, limita a $\Delta\gamma_{\max}$ el cambio de cada \'angulo entre \'indices de modulaci\'on consecutivos del barrido. Se us\'o $\Delta\gamma_{\max}=\SI{0.002}{\radian}$ con pasos de $\Delta M=0.001$, es decir, un cambio de hasta \SI{0.02}{\radian} entre dos \'indices de la tabla, separados por 0.01.
 Sin ella, un peque\~no cambio de $M$ puede llevar al \textit{solver} a un m\'inimo local distinto, y ese salto de los \'angulos producir\'ia un transitorio de corriente que el controlador $dq$ no alcanza a compensar. A lo largo de $\varphi$ no se exige continuidad, porque este \'angulo depende de las referencias de potencia y cambia con menos frecuencia que $M$.
 
 \subsection{Car\'acter del problema}
