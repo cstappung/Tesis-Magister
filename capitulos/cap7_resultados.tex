@@ -2,7 +2,7 @@
 % CAPITULO 7 - VALIDACION EN SIMULACION Y EN EL PROTOTIPO
 % ============================================================================
 
-Este cap\'itulo eval\'ua el RT-OPP en simulaci\'on y en un prototipo de \SI{10}{\kilo\watt}, y lo compara con dos modulaciones de portadora que tambi\'en cumplen IEEE~519. Primero se describen el montaje y las condiciones de la comparaci\'on. Luego se presentan las formas de onda medidas, la distorsi\'on de la corriente de red y las p\'erdidas, seg\'un el modelo y seg\'un la medici\'on. Por \'ultimo se muestra la compensaci\'on de arm\'onicos de red.
+Este cap\'itulo eval\'ua el RT-OPP en simulaci\'on y en un prototipo de \SI{10}{\kilo\watt}, y lo compara con dos modulaciones de portadora que tambi\'en cumplen IEEE~519. Primero se describen el montaje, las placas del convertidor y las condiciones de la comparaci\'on. Luego se presentan las formas de onda medidas, la distorsi\'on de la corriente de red y las p\'erdidas, seg\'un el modelo y seg\'un la medici\'on. Por \'ultimo se muestra la compensaci\'on de arm\'onicos de red.
 
 %------------------------------------------------------------------------------
 \section{Montaje experimental}\label{sec:ch7_setup}
@@ -38,6 +38,47 @@ La Figura~\ref{fig:ch7_setup} muestra el montaje y la Tabla~\ref{tab:ch7_equipos
 Las p\'erdidas se obtienen como la diferencia entre la potencia de entrada $P_{\mathrm{in}}$, medida en el lado de continua, y la potencia de salida $P_{\mathrm{out}}$, medida en los bornes de alterna del convertidor, antes del filtro. Por lo tanto, no incluyen las p\'erdidas del filtro y son comparables con las del modelo.
 
 Ambas potencias se midieron con un analizador Hioki PW6001, de alta precisi\'on. Las sondas de corriente se compensaron en fase, porque introducen un peque\~no retardo que altera la potencia activa medida. Esta compensaci\'on es importante en los arm\'onicos de conmutaci\'on, donde la potencia reactiva es alta y un desfase de d\'ecimas de grado basta para cambiar el valor de las p\'erdidas. El desfase de cada sonda se midi\'o en el mismo montaje y se corrigi\'o en el analizador.
+
+%------------------------------------------------------------------------------
+\section{Dise\~no de las placas}\label{sec:ch7_placas}
+%------------------------------------------------------------------------------
+
+El convertidor se construy\'o con cuatro tipos de placas de circuito impreso. La placa de potencia y la del bus de continua conducen la corriente, los \textit{drivers} disparan los interruptores y la placa de control distribuye las se\~nales. Las tres primeras se dise\~naron en este trabajo, y la de control fue dise\~nada por \'Alvaro Ortiz para este proyecto.
+
+\subsection{Placa de potencia y bus de continua}
+
+La placa de potencia re\'une las tres fases (Figura~\ref{fig:ch7_placa_potencia}). Los m\'odulos se montan en la cara inferior, donde se apoyan en el disipador, y cada uno tiene su \textit{driver} en la cara superior. El dise\~no busca reducir la inductancia par\'asita entre los condensadores y los m\'odulos, porque los dispositivos de SiC conmutan muy r\'apido y esa inductancia produce una sobretensi\'on en cada conmutaci\'on. Para ello, P, O y N ocupan tres capas de igual forma, una sobre otra. La corriente vuelve as\'i muy cerca del camino de ida, y sus campos magn\'eticos se cancelan en gran parte. Con el mismo fin, la placa lleva condensadores de pel\'icula en la entrada y condensadores cer\'amicos junto a cada m\'odulo.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_placa_potencia.pdf}
+  \caption[Placa de potencia]{Placa de potencia. (a) Vista superior. (b)--(d) Cobre de las capas de N, O y P, vistas desde arriba.}
+  \label{fig:ch7_placa_potencia}
+\end{figure}
+
+El bus de continua est\'a en una placa aparte (Figura~\ref{fig:ch7_bus_control}(a)). Tiene doce condensadores de pel\'icula, seis entre P y O y seis entre O y N, que suman \SI{600}{\micro\farad} en cada mitad. P, O y N tambi\'en ocupan aqu\'i capas superpuestas.
+
+\subsection{\textit{Drivers} de compuerta}
+
+Cada \textit{driver} dispara los cuatro interruptores de una fase (Figura~\ref{fig:ch7_placa_driver}). Como las compuertas no tienen una referencia com\'un, cada interruptor usa un canal aislado, con su propia fuente y su propio circuito integrado de disparo. El cobre de cada canal queda separado de los dem\'as y del lado de control, y bajo los componentes que cruzan la aislaci\'on hay ranuras que alargan el camino sobre la superficie de la placa. Cada canal detecta adem\'as los cortocircuitos a partir de la tensi\'on del interruptor encendido, e informa a la placa de control si est\'a listo o en falla.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.88\textwidth]{figures/fig_placa_driver.pdf}
+  \caption[\textit{Driver} de una fase]{\textit{Driver} de una fase. (a) Vista superior. (b) Zonas de cobre de los cuatro canales aislados y del lado de control.}
+  \label{fig:ch7_placa_driver}
+\end{figure}
+
+\subsection{Placa de control}
+
+La placa de control recibe por fibra \'optica las se\~nales de disparo y de habilitaci\'on (Figura~\ref{fig:ch7_bus_control}(b)). La fibra a\'isla el sistema de control de la etapa de potencia y evita que el ruido de las conmutaciones altere los disparos. A partir de seis se\~nales, un dispositivo l\'ogico programable (FPGA) genera las de los doce interruptores, y tambi\'en re\'une el estado de los \textit{drivers}.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/fig_placas_bus_control.pdf}
+  \caption[Placas del bus de continua y de control]{(a) Placa del bus de continua, con la ubicaci\'on de los condensadores. (b) Placa de control.}
+  \label{fig:ch7_bus_control}
+\end{figure}
 
 %------------------------------------------------------------------------------
 \section{Modulaciones de comparaci\'on}\label{sec:ch7_referencias}
@@ -178,6 +219,7 @@ La compensaci\'on se prob\'o en el prototipo a \SI{5}{\kilo\watt}, con una tensi
 
 Al habilitar la compensaci\'on, el optimizador recibe la referencia arm\'onica del observador y ajusta los \'angulos para que la tensi\'on del convertidor cancele los arm\'onicos de la red. En aproximadamente un per\'iodo fundamental, es decir, unas 20 iteraciones, la corriente vuelve a ser casi sinusoidal. El quinto arm\'onico baja de 25.3 a 2.0\% y el s\'eptimo de 14.2 a 2.7\%, frente a un l\'imite de 4\%. La TDD baja a 3.9\% y todos los arm\'onicos hasta el orden 50 quedan dentro de su l\'imite.
 
+\enlargethispage{1.5\baselineskip}
 En otro ensayo a \SI{5}{\kilo\watt}, con solo un quinto arm\'onico de 8\% en la tensi\'on de red, la compensaci\'on redujo la corriente de quinto arm\'onico a cerca de un tercio y las p\'erdidas medidas de 13.23 a \SI{12.40}{\watt}, un 6.3\%. La reducci\'on se debe a que disminuye el rizado de corriente que produce ese arm\'onico de bajo orden, y con \'el las p\'erdidas del convertidor.
 
 %------------------------------------------------------------------------------

@@ -1,4 +1,4 @@
-"""Figuras del Cap. 7. Las Figs. 7.5 a 7.9 de la tesis se generan ahora en MATLAB con los datos originales
+"""Figuras del Cap. 7. Las figuras de perdidas (mapas, mediciones, modelo y medicion) y la de compensacion de la tesis se generan ahora en MATLAB con los datos originales
 (scripts en el PC del laboratorio); f_mapas, f_medicion, f_modelo_medicion y f_compensacion quedan solo como referencia y no se ejecutan. Los datos de datos_cap7.json.gz son los de las figuras del articulo:
 mapas de perdidas del modelo tomados de su SVG (poligonos en ampere) y TDD y espectros medidos sobre las imagenes.
 Las Figs. de medicion usan los paneles originales del articulo (medicion_*_paper.png)."""
