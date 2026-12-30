@@ -422,4 +422,3 @@ Basada en la review de Zhang, Chen y Xu (IEEE TPEL, 2025) anotada por el autor.
 - **Hipótesis:** más específica. Nombra el tipo de inversor y las modulaciones con que se compara.
 - **Diagramación:** Tabla 2.2 ajustada al ancho del texto y pie de página de la 84 sin superposición. Revisadas las 115 páginas.
 - **Citas:** "et al." desde la primera cita con tres o más autores (norma DIIPEI). Se completan los autores de Yang (2019), Buccella (2023) e Ibanez-Hidalgo (2024b), las siglas de los congresos quedan en mayúsculas y se corrige el símbolo de ohm en la hoja de datos de Wolfspeed.
-- **Normas UC:** título del PDF igual al de la portada, permiso de reproducción bajo la línea ©, Tabla 4.2 citada antes de aparecer e imágenes a 300 dpi como máximo.

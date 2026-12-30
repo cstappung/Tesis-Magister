@@ -546,8 +546,7 @@
   \hspace{100pt}%
   \parbox[t]{.75\textwidth}{
   \noindent
-  \copyrightline\par\vskip2pt\noindent
-  {\footnotesize Se autoriza la reproducci\'on total o parcial, con fines acad\'emicos, por cualquier medio o procedimiento, incluyendo la cita bibliogr\'afica del documento.\par}}%end parbox
+  \copyrightline}%end parbox
 \endgroup
 \clearpage  \thispagestyle{empty}
 %%
