@@ -353,6 +353,7 @@ def bloques_capitulo(tex, cap, lab):
     while i < len(lineas):
         l = lineas[i]
         st = l.strip()
+        if re.match(r'\\(sub)?section', st): st = re.sub(r'\\(?:textit|emph|textbf)\{([^{}]*)\}', r'\1', st)
         m = re.match(r'\\(section|subsection)\*?\{([^}]*)\}', st)
         if m:
             cerrar_parrafo()
