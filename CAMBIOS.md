@@ -423,3 +423,4 @@ Basada en la review de Zhang, Chen y Xu (IEEE TPEL, 2025) anotada por el autor.
 - **Diagramación:** Tabla 2.2 ajustada al ancho del texto y pie de página de la 84 sin superposición. Revisadas las 115 páginas.
 - **Citas:** "et al." desde la primera cita con tres o más autores (norma DIIPEI). Se completan los autores de Yang (2019), Buccella (2023) e Ibanez-Hidalgo (2024b), las siglas de los congresos quedan en mayúsculas y se corrige el símbolo de ohm en la hoja de datos de Wolfspeed.
 - **Cita de David et al. (2022):** se quita de los Caps. 1 y 2. Las frases quedan iguales, sin cita.
+- **Recuadros:** se quitan los ocho recuadros azules. El texto queda igual, como párrafo normal.
