@@ -70,9 +70,6 @@ r,g,b=hb('capa3_Vcc'); l,o=comp((g>130)&(b>150)&(r<120),200,2); R.append(('(d) I
 r,g,b=hb('pistas_inferior',True); l,o=comp((b>190)&(r<90)&(g<90),200,2); R.append(('(e) Inferior',pinta(l,[(o[0],cP),(o[1],c33)]+[(i,cS) for i in o[2:5]]+[(i,cSe) for i in o[5:]])))
 for i,(t,p) in enumerate(R):
     p=p[36:1700,36:2590]; x,_=base(f,.02+i*1.495,.8,1.42,p.shape); x.imshow(np.asarray(Image.fromarray(p).resize((600,int(600*p.shape[0]/p.shape[1])),Image.LANCZOS)),extent=(0,p.shape[1],p.shape[0],0)); x.add_patch(Rectangle((0,0),p.shape[1],p.shape[0],fc='none',ec='k',lw=.7,clip_on=False)); x.text(p.shape[1]/2,p.shape[0]*1.06,t,ha='center',va='top',fontsize=9)
-le=f.add_axes([0,.01,1,.075]); le.axis('off'); le.set_xlim(0,5.93); le.set_ylim(0,2)
-for k,(c,t) in enumerate([(cP,'P'),(cO,'O'),(cN,'N'),(cS,'salidas a, b y c'),(cG,'tierra de señales'),(c12,'12 V'),(c33,'3.3 V'),(cSe,'señales y pads')]):
-    x0=(.75,1.75,2.75,3.85)[k%4] if k<4 else (.35,1.95,2.85,3.85)[k%4]; y0=1.28 if k<4 else .28; le.add_patch(Rectangle((x0,y0),.2,.42,fc=c,ec='k',lw=.4)); le.text(x0+.27,y0+.21,t,fontsize=8,va='center')
 sv(f,'fig_placa_potencia')
 
 # ---------------- 2. driver
