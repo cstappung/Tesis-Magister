@@ -12,7 +12,7 @@ La hip\'otesis se confirma. Con igual cumplimiento de IEEE~519, el RT-OPP tuvo m
 
 El cumplimiento tambi\'en se mantiene con una red distorsionada. Con quinto y s\'eptimo arm\'onicos de 8\% y und\'ecimo y decimotercero de 4\% en la tensi\'on de red, el optimizador redujo la TDD de 29.5 a 3.9\%, bajo el l\'imite de 5\%, en aproximadamente un per\'iodo fundamental. Esto se logra con un costo computacional bajo, ya que el optimizador ocupa cerca del 30\% de cada per\'iodo de control del OP4510.
 
-Los cinco objetivos espec\'ificos se cumplieron. La Tabla~\ref{tab:ch8_objetivos} indica el resultado de cada uno y el cap\'itulo donde se desarrolla.
+Los seis objetivos espec\'ificos se cumplieron. La Tabla~\ref{tab:ch8_objetivos} indica el resultado de cada uno y el cap\'itulo donde se desarrolla.
 
 \begin{table}[!htbp]
   \centering
@@ -27,11 +27,13 @@ Los cinco objetivos espec\'ificos se cumplieron. La Tabla~\ref{tab:ch8_objetivos
     \addlinespace
     \raggedright 2. Modelar las p\'erdidas del T-Type e incorporarlas al problema & \raggedright Expresiones anal\'iticas de conducci\'on y conmutaci\'on en funci\'on de los \'angulos & \ref{ch4} \\
     \addlinespace
-    \raggedright 3. Dise\~nar el montaje experimental & \raggedright Prototipo SiC de \SI{10}{\kilo\watt} con filtro LCL, emulador de red y medici\'on de p\'erdidas & \ref{ch7} \\
+    \raggedright 3. Desarrollar el optimizador en l\'inea y la compensaci\'on de arm\'onicos & \raggedright Una iteraci\'on cada \SI{1}{\milli\second}. Con red distorsionada, la TDD baja de 29.5 a 3.9\% en cerca de un per\'iodo fundamental & \ref{ch6} y~\ref{ch7} \\
     \addlinespace
-    \raggedright 4. Implementar en tiempo real el OPP y el control de corriente & \raggedright Optimizador y control en ejes $dq$ en el OP4510, con un per\'iodo de control de \SI{200}{\micro\second} & \ref{ch6} \\
+    \raggedright 4. Dise\~nar el montaje experimental & \raggedright Prototipo SiC de \SI{10}{\kilo\watt} con filtro LCL, emulador de red y medici\'on de p\'erdidas & \ref{ch7} \\
     \addlinespace
-    \raggedright 5. Validar y comparar con modulaciones de portadora & \raggedright P\'erdidas medidas en ocho puntos y compensaci\'on de arm\'onicos de red & \ref{ch7} \\
+    \raggedright 5. Implementar en tiempo real el optimizador y el control de corriente & \raggedright Optimizador y control en ejes $dq$ en el OP4510, con un per\'iodo de control de \SI{200}{\micro\second} & \ref{ch6} \\
+    \addlinespace
+    \raggedright 6. Validar y comparar con modulaciones de portadora & \raggedright P\'erdidas medidas en ocho puntos y compensaci\'on de arm\'onicos de red & \ref{ch7} \\
     \bottomrule
   \end{tabular}
 \end{table}

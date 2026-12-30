@@ -65,20 +65,21 @@ La hip\'otesis se considerar\'a cumplida si, en las mismas condiciones de operac
 \section{Objetivos}\label{sec:ch1_objetivos}
 %------------------------------------------------------------------------------
 
-Para verificar la hip\'otesis se plantea un objetivo general y cinco objetivos espec\'ificos, que corresponden a las etapas necesarias para alcanzarlo.
+Para verificar la hip\'otesis se plantea un objetivo general y seis objetivos espec\'ificos, que corresponden a las etapas necesarias para alcanzarlo.
 
 \subsection{Objetivo general}
 
-Desarrollar un esquema de modulaci\'on OPP multipolar en tiempo real para un inversor T-Type de tres niveles, que minimice las p\'erdidas totales de conversi\'on y mantenga la TDD dentro de los l\'imites de la norma IEEE~519.
+Desarrollar un esquema de modulaci\'on OPP multipolar en tiempo real para un inversor T-Type de tres niveles, que minimice las p\'erdidas totales de conversi\'on y mantenga la TDD dentro de los l\'imites de la norma IEEE~519, incluso ante una red con distorsi\'on arm\'onica de fondo.
 
 \subsection{Objetivos espec\'ificos}
 
 \begin{enumerate}[label=\textbf{OE\arabic*.}, leftmargin=*]
   \item Formular el problema de optimizaci\'on del OPP multipolar empleando t\'ecnicas que reduzcan el costo computacional, como el \'angulo virtual.
   \item Modelar las p\'erdidas de conducci\'on y conmutaci\'on de un inversor T-Type con dispositivos SiC e incorporarlas al problema de optimizaci\'on.
+  \item Desarrollar un optimizador en l\'inea que ajuste los \'angulos del patr\'on durante la operaci\'on, para minimizar las p\'erdidas y compensar los arm\'onicos de la tensi\'on de red dentro de los l\'imites de IEEE~519.
   \item Dise\~nar un montaje para pruebas experimentales de un inversor T-Type de tres niveles.
-  \item Implementar en tiempo real el OPP y un control de corriente en ejes directo y en cuadratura ($dq$) para operar el inversor.
-  \item Validar experimentalmente el esquema, comparando sus p\'erdidas y TDD con las de modulaciones basadas en portadora.
+  \item Implementar en tiempo real el optimizador y un control de corriente en ejes directo y en cuadratura ($dq$) para operar el inversor.
+  \item Validar experimentalmente el esquema, comparando sus p\'erdidas y TDD con las de modulaciones basadas en portadora y evaluando la compensaci\'on de arm\'onicos de red.
 \end{enumerate}
 
 %------------------------------------------------------------------------------
@@ -90,7 +91,7 @@ Las contribuciones de la tesis son cuatro:
 \begin{itemize}
   \item Una formulaci\'on del OPP multipolar con simetr\'ia de media onda en la que la restricci\'on entera de nivel se reemplaza por dos desigualdades lineales en los \'angulos. El problema resultante es un programa no lineal continuo, que puede resolverse con rapidez mediante \textit{solvers} locales.
   \item Un modelo anal\'itico de las p\'erdidas de conducci\'on y de conmutaci\'on del inversor T-Type de tres niveles con dispositivos SiC, expresado directamente en funci\'on de los \'angulos virtuales y, por lo tanto, continuo y diferenciable.
-  \item Una optimizaci\'on en tiempo real del OPP basada en un programa cuadr\'atico secuencial con una iteraci\'on de Gauss--Newton por actualizaci\'on, cuya funci\'on objetivo combina la TDD de corriente y las p\'erdidas.
+  \item Una optimizaci\'on en tiempo real del OPP basada en un programa cuadr\'atico secuencial con una iteraci\'on de Gauss--Newton por actualizaci\'on, cuya funci\'on objetivo combina la TDD de corriente y las p\'erdidas, e incorpora la compensaci\'on de los arm\'onicos de red estimados por un observador.
   \item La validaci\'on experimental del esquema completo, patrones fuera de l\'inea y optimizaci\'on en l\'inea, en un convertidor T-Type SiC de \SI{10}{\kilo\watt} y \SI{750}{\volt} conectado a la red en ambiente de laboratorio.
 \end{itemize}
 
