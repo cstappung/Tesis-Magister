@@ -415,3 +415,4 @@ Basada en la review de Zhang, Chen y Xu (IEEE TPEL, 2025) anotada por el autor.
 ## Ronda 25: diseño de las placas
 - **Cap. 7:** sección nueva sobre las placas del prototipo, con tres figuras hechas a partir de las vistas de Altium.
 - **Cap. 5:** valor del límite de continuidad de los ángulos, 0.002 rad por cada paso de 0.001 en M.
+- **Comentarios del autor sobre la sección de placas:** nombres de las placas, texto más corto, montaje a presión de los módulos y las cuatro capas de cobre de la placa del conversor con cada plano rotulado.
