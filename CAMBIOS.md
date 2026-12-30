@@ -419,3 +419,5 @@ Basada en la review de Zhang, Chen y Xu (IEEE TPEL, 2025) anotada por el autor.
 
 ## Ronda 26: comentarios del profesor guía
 - **Objetivos:** objetivo específico nuevo sobre el optimizador en línea y la compensación de armónicos de red. Pasan de cinco a seis, y se ajustan el objetivo general, las contribuciones y la tabla de cumplimiento del Cap. 8.
+- **Hipótesis:** más específica. Nombra el tipo de inversor y las modulaciones con que se compara.
+- **Diagramación:** Tabla 2.2 ajustada al ancho del texto y pie de página de la 84 sin superposición. Revisadas las 115 páginas.
