@@ -43,40 +43,42 @@ Ambas potencias se midieron con un analizador Hioki PW6001, de alta precisi\'on.
 \section{Dise\~no de las placas}\label{sec:ch7_placas}
 %------------------------------------------------------------------------------
 
-El convertidor se construy\'o con cuatro tipos de placas de circuito impreso. La placa de potencia y la del bus de continua conducen la corriente, los \textit{drivers} disparan los interruptores y la placa de control distribuye las se\~nales. Las tres primeras se dise\~naron en este trabajo, y la de control fue dise\~nada por \'Alvaro Ortiz para este proyecto.
+Para el prototipo se dise\~naron cuatro placas. La placa del conversor T-Type de tres fases y la placa de bus DC conducen la corriente, la placa de \textit{gate drivers}, adaptada al m\'odulo, dispara los transistores y la placa de control distribuye las se\~nales. Esta \'ultima se dise\~n\'o a partir de una placa anterior de \'Alvaro Ortiz, colaborador del laboratorio PecLab.
 
-\subsection{Placa de potencia y bus de continua}
+\subsection{Placa del conversor T-Type de tres fases}
 
-La placa de potencia re\'une las tres fases (Figura~\ref{fig:ch7_placa_potencia}). Los m\'odulos se montan en la cara inferior, donde se apoyan en el disipador, y cada uno tiene su \textit{driver} en la cara superior. El dise\~no busca reducir la inductancia par\'asita entre los condensadores y los m\'odulos, porque los dispositivos de SiC conmutan muy r\'apido y esa inductancia produce una sobretensi\'on en cada conmutaci\'on. Para ello, P, O y N ocupan tres capas de igual forma, una sobre otra. La corriente vuelve as\'i muy cerca del camino de ida, y sus campos magn\'eticos se cancelan en gran parte. Con el mismo fin, la placa lleva condensadores de pel\'icula en la entrada y condensadores cer\'amicos junto a cada m\'odulo.
+La placa del conversor re\'une las tres fases (Figura~\ref{fig:ch7_placa_potencia}). Los m\'odulos se montan en la cara inferior, donde se apoyan en el disipador, y cada uno tiene su placa de \textit{gate drivers} en la cara superior. Como los pines de los m\'odulos entran a presi\'on en la placa (\textit{press-fit}), esta se mand\'o a fabricar con una precisi\'on mayor que la habitual. La placa lleva adem\'as condensadores de pel\'icula en la entrada y condensadores cer\'amicos junto a cada m\'odulo.
 
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_placa_potencia.pdf}
-  \caption[Placa de potencia]{Placa de potencia. (a) Vista superior. (b)--(d) Cobre de las capas de N, O y P, vistas desde arriba.}
+  \caption[Placa del conversor T-Type de tres fases]{Placa del conversor T-Type de tres fases. (a) Vista superior. (b)--(e) Cobre de cada capa, visto desde arriba.}
   \label{fig:ch7_placa_potencia}
 \end{figure}
 
-El bus de continua est\'a en una placa aparte (Figura~\ref{fig:ch7_bus_control}(a)). Tiene doce condensadores de pel\'icula, seis entre P y O y seis entre O y N, que suman \SI{600}{\micro\farad} en cada mitad. P, O y N tambi\'en ocupan aqu\'i capas superpuestas.
+\subsection{Placa de bus DC}
 
-\subsection{\textit{Drivers} de compuerta}
+La placa de bus DC (Figura~\ref{fig:ch7_bus_control}(a)) tiene doce condensadores de pel\'icula, seis entre P y O y seis entre O y N, que suman \SI{600}{\micro\farad} en cada mitad.
 
-Cada \textit{driver} dispara los cuatro interruptores de una fase (Figura~\ref{fig:ch7_placa_driver}). Como las compuertas no tienen una referencia com\'un, cada interruptor usa un canal aislado, con su propia fuente y su propio circuito integrado de disparo. El cobre de cada canal queda separado de los dem\'as y del lado de control, y bajo los componentes que cruzan la aislaci\'on hay ranuras que alargan el camino sobre la superficie de la placa. Cada canal detecta adem\'as los cortocircuitos a partir de la tensi\'on del interruptor encendido, e informa a la placa de control si est\'a listo o en falla.
+\subsection{Placa de \textit{gate drivers}}
+
+Cada placa de \textit{gate drivers} controla los cuatro transistores de una fase (Figura~\ref{fig:ch7_placa_driver}). Como las compuertas no tienen una referencia com\'un, cada transistor usa un canal aislado, con su propia fuente y su propio \textit{gate driver}, y el cobre de cada canal queda separado de los dem\'as y del lado de control. La placa no solo recibe las se\~nales de compuerta (\textit{gate}), sino que tambi\'en env\'ia a la placa de control las se\~nales de listo (\textit{ready}) y de falla (\textit{fault}) de cada transistor.
 
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=0.88\textwidth]{figures/fig_placa_driver.pdf}
-  \caption[\textit{Driver} de una fase]{\textit{Driver} de una fase. (a) Vista superior. (b) Zonas de cobre de los cuatro canales aislados y del lado de control.}
+  \caption[Placa de \textit{gate drivers}]{Placa de \textit{gate drivers} de una fase. (a) Vista superior. (b) Zonas de cobre de cada transistor y del lado de control.}
   \label{fig:ch7_placa_driver}
 \end{figure}
 
 \subsection{Placa de control}
 
-La placa de control recibe por fibra \'optica las se\~nales de disparo y de habilitaci\'on (Figura~\ref{fig:ch7_bus_control}(b)). La fibra a\'isla el sistema de control de la etapa de potencia y evita que el ruido de las conmutaciones altere los disparos. A partir de seis se\~nales, un dispositivo l\'ogico programable (FPGA) genera las de los doce interruptores, y tambi\'en re\'une el estado de los \textit{drivers}.
+La placa de control recibe por fibra \'optica las se\~nales de disparo y de habilitaci\'on (Figura~\ref{fig:ch7_bus_control}(b)). Con ellas, un dispositivo l\'ogico programable (FPGA) controla las 12 compuertas del conversor. La placa tambi\'en recibe las se\~nales de listo y de falla, y las muestra con luces de estado.
 
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=0.9\textwidth]{figures/fig_placas_bus_control.pdf}
-  \caption[Placas del bus de continua y de control]{(a) Placa del bus de continua, con la ubicaci\'on de los condensadores. (b) Placa de control.}
+  \caption[Placas de bus DC y de control]{(a) Placa de bus DC, con la ubicaci\'on de los condensadores. (b) Placa de control.}
   \label{fig:ch7_bus_control}
 \end{figure}
 

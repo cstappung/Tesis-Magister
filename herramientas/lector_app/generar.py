@@ -203,7 +203,7 @@ SIGLAS = [
     ('MOSFET', 'mósfet'), ('MATLAB', 'Mátlab'), ('OPP', 'o pe pe'), ('TDD', 'te de de'), ('LUT', 'lut'),
     ('NPC', 'ene pe ce'), ('SiC', 'carburo de silicio'), ('IGBT', 'i ge be te'), ('IGCT', 'i ge ce te'),
     ('SHE', 'ese hache e'), ('SHC', 'ese hache ce'), ('LCL', 'ele ce ele'), ('PWM', 'pe uve doble eme'),
-    ('PLL', 'pe ele ele'), ('FPGA', 'efe pe ge a'), ('drivers', 'dráivers'), ('driver', 'dráiver'), ('dq', 'de cu'), ('SQP', 'ese cu pe'), ('GN', 'ge ene'), ('OE', 'objetivo específico '),
+    ('PLL', 'pe ele ele'), ('FPGA', 'efe pe ge a'), ('drivers', 'dráivers'), ('driver', 'dráiver'), ('gate', 'gueit'), ('ready', 'redi'), ('fault', 'folt'), ('press-fit', 'pres fit'), ('PecLab', 'Peclab'), ('dq', 'de cu'), ('SQP', 'ese cu pe'), ('GN', 'ge ene'), ('OE', 'objetivo específico '),
     ('Ipopt', 'ai-pop-ti'), ('SPEC', 'spec'), ('SI', 'ese i'),
 ]
 
