@@ -6,4 +6,4 @@ Total: 1 pendientes.
 
 ## capitulos/cap1_introduccion.tex
 
-- [capitulos/cap1_introduccion.tex:104](capitulos/cap1_introduccion.tex#L104) indicar el estado de envio del articulo de revista y los coautores.
+- [capitulos/cap1_introduccion.tex:103](capitulos/cap1_introduccion.tex#L103) indicar el estado de envio del articulo de revista y los coautores.
